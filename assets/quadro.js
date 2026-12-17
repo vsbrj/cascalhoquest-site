@@ -164,7 +164,10 @@
   }
 
   const params = new URLSearchParams(location.search);
-  const routine = params.get('rotina') === 'tela' ? 'tela' : 'escola';
+  const requested = params.get('rotina');
+  const routine = moments.some(input => input.value === requested) ? requested : 'escola';
+  if (/^[012]$/.test(params.get('faixa'))) age.value = params.get('faixa');
+  if (params.get('objetivo') === 'casa') goal.value = 'casa';
   const mask = params.get('itens');
   items = suggestions(routine);
   if (/^[01]{3}$/.test(mask) && mask !== '000') {

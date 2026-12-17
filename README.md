@@ -34,3 +34,11 @@ Para avaliar o percurso em sessões acompanhadas, diferencie clique na demonstra
 ## Recursos
 
 Ilustrações do projeto original. Arquivos latinos WOFF2 de Fredoka, Nunito Sans e Pixelify Sans distribuídos por [Fontsource](https://github.com/fontsource/font-files). Licenças SIL OFL em `assets/fonts/`.
+
+## Descoberta e acompanhamento
+
+[Central de guias](https://vsbrj.github.io/cascalhoquest-site/guias/) · [Mapa das páginas](https://vsbrj.github.io/cascalhoquest-site/sitemap.xml)
+
+Após cada publicação, a etapa de diagnóstico consulta a raiz da hospedagem e confirma a URL canônica das páginas. Ela não representa visitas reais dos rastreadores. A ferramenta de inspeção do Google e o Bing Webmaster Tools exigem propriedade verificada pelo responsável.
+
+Para avaliar descoberta, acompanhar semanalmente impressões e cliques por consulta e página no Search Console, além das páginas citadas e citações no relatório de desempenho de IA do Bing, quando disponível. Comparar períodos de 28 dias e registrar a data de cada alteração. Distinguir visitas de citações e conferir o contexto de cada resposta antes de atribuir um resultado à mudança.

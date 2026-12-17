@@ -16,7 +16,9 @@ TEST = r"""<!doctype html><meta charset="utf-8"><body><output>Pendente</output>
 <script>
 const output = document.querySelector('output');
 const pages = ['', 'quadro-de-rotina/?rotina=tela&itens=101', 'rotina-antes-da-escola/',
-               'tempo-de-tela/', 'educacao-financeira-infantil/', 'avatar/'];
+               'tempo-de-tela/', 'educacao-financeira-infantil/', 'avatar/', 'guias/', 'tarefas-infantis-por-idade/',
+               'recompensas-para-criancas/', 'aplicativo-de-tarefas-infantis/',
+               'quadro-de-rotina/?rotina=noite&faixa=0&objetivo=casa'];
 
 function check(condition, message) {
   if (!condition) throw new Error(message);
@@ -80,6 +82,21 @@ function exercise(frame) {
     click('#approve');
     get('#result');
     check(!all('#spend').length, 'Oferta de gasto com moedas desativadas');
+  } else if (frame.dataset.page.includes('rotina=noite')) {
+    check(get('#q-age').value === '0' && get('#q-goal').value === 'casa' &&
+          get('#q-times [value=noite]').checked, 'Modelo incorreto');
+  } else if (frame.dataset.page === 'recompensas-para-criancas/') {
+    let prints = 0;
+    frame.contentWindow.print = () => prints++;
+    check(all('.ideas button').length === 18, 'Faltam ideias');
+    click('.ideas button');
+    get('#prazo').value = 'Amanhã';
+    get('#prazo').dispatchEvent(new Event('change'));
+    check(get('#frase').textContent.startsWith('Amanhã'), 'Data incorreta');
+    click('#imprimir');
+    check(prints === 1, 'Falha na impressão do acordo');
+  } else if (frame.dataset.page === 'tarefas-infantis-por-idade/') {
+    check(all('.kits li').length === 72 && all('.kits a').length === 24, 'Modelos incompletos');
   } else if (frame.dataset.page.startsWith('quadro-de-rotina/')) {
     let prints = 0;
     frame.contentWindow.print = () => { prints++; };
@@ -195,7 +212,7 @@ def main():
             status = re.search(r"<output>(.*?)</output>", result.stdout, re.S)
             if result.returncode or not status or status[1] != "OK":
                 raise SystemExit(status[1] if status else result.stderr[-1500:] or "Chrome sem resposta")
-            print("Chrome: seis páginas, demonstração e quadro verificados em 360 e 1280 px.")
+            print("Chrome: dez páginas, demonstração e quadro verificados em 360 e 1280 px.")
             pdf = Path(profile) / "quadro.pdf"
             run([
                 chrome, "--headless", "--disable-gpu", "--no-first-run", "--no-pdf-header-footer",

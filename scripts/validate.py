@@ -90,3 +90,31 @@ locations = [n.text for n in ElementTree.parse(ROOT/"sitemap.xml").findall(".//{
 assert sorted(locations) == sorted(p.canonical for p in pages.values() if p.canonical)
 assert "Sitemap: " + BASE + "sitemap.xml" in (ROOT/"robots.txt").read_text()
 print(f"{len(locations)} páginas, estúdio, arquivos locais, âncoras, metadados e sitemap validados.")
+
+# O conteúdo público precisa ser descoberto por links HTML sem execução de scripts.
+reachable = {"index.html"}
+todo = ["index.html"]
+while todo:
+    path = todo.pop()
+    for ref in pages[path].references:
+        url = urljoin(BASE + path, ref)
+        if not url.startswith(BASE):
+            continue
+        target = urlsplit(url[len(BASE):]).path
+        if not target or target.endswith("/"):
+            target += "index.html"
+        if target in pages and target not in reachable:
+            reachable.add(target)
+            todo.append(target)
+assert set(pages) == reachable, set(pages) - reachable
+for path, parser in pages.items():
+    if not parser.canonical:
+        continue
+    graph = parser.schemas[0]["@graph"]
+    assert graph[2]["@type"] == "WebSite"
+    assert graph[1]["isPartOf"]["@id"] == graph[2]["@id"]
+    if path != "index.html":
+        trail = graph[3]["itemListElement"]
+        assert trail[-1]["item"] == parser.canonical
+        assert all(item["item"] in locations for item in trail)
+print("Todas as páginas têm links internos e dados estruturados coerentes.")
