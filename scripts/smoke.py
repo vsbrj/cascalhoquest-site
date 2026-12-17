@@ -192,6 +192,10 @@ def main():
                 f"--user-data-dir={profile}", "--virtual-time-budget=6000", "--dump-dom",
                 f"http://127.0.0.1:{server.server_port}/test",
             ], capture_output=True, text=True, timeout=60, cwd=ROOT)
+            status = re.search(r"<output>(.*?)</output>", result.stdout, re.S)
+            if result.returncode or not status or status[1] != "OK":
+                raise SystemExit(status[1] if status else result.stderr[-1500:] or "Chrome sem resposta")
+            print("Chrome: seis páginas, demonstração e quadro verificados em 360 e 1280 px.")
             pdf = Path(profile) / "quadro.pdf"
             run([
                 chrome, "--headless", "--disable-gpu", "--no-first-run", "--no-pdf-header-footer",
@@ -199,15 +203,17 @@ def main():
                 f"http://127.0.0.1:{server.server_port}{PREFIX}quadro-de-rotina/imprimir",
             ], capture_output=True, check=True, timeout=45, cwd=ROOT)
             data = pdf.read_bytes()
-            if len(re.findall(rb"/Type\s*/Page\b", data)) != 1:
-                raise SystemExit("O quadro de seis itens deve caber em uma página")
+            pages = len(re.findall(rb"/Type\s*/Page\b", data))
+            if which("pdfinfo"):
+                info = run(["pdfinfo", pdf], capture_output=True, text=True, check=True).stdout
+                pages = int(re.search(r"Pages:\s+(\d+)", info)[1])
+                print(next(line for line in info.splitlines() if line.startswith("Page size:")))
+            if pages != 1:
+                raise SystemExit(f"Esperava uma página para seis itens. PDF com {pages} páginas e {len(data)} bytes.")
             print("Quadro com seis itens e sete dias impresso em uma página.")
         finally:
             server.shutdown()
-    status = re.search(r"<output>(.*?)</output>", result.stdout, re.S)
-    if result.returncode or not status or status[1] != "OK":
-        raise SystemExit(status[1] if status else result.stderr[-1500:] or "Chrome sem resposta")
-    print("Chrome: seis páginas, demonstração e quadro verificados em 360 e 1280 px.")
+
 
 
 if __name__ == "__main__":
