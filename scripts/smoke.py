@@ -1,0 +1,214 @@
+"""Percorre a cópia local do site em subpasta com o Chrome do runner, sem instalar pacotes."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from shutil import which
+from subprocess import run
+from tempfile import TemporaryDirectory
+from threading import Thread
+from urllib.parse import urlsplit
+import re
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PREFIX = "/cascalhoquest-site/"
+TEST = r"""<!doctype html><meta charset="utf-8"><body><output>Pendente</output>
+<script>
+const output = document.querySelector('output');
+const pages = ['', 'quadro-de-rotina/?rotina=tela&itens=101', 'rotina-antes-da-escola/',
+               'tempo-de-tela/', 'educacao-financeira-infantil/', 'avatar/'];
+
+function check(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+function exercise(frame) {
+  const doc = frame.contentDocument;
+  const all = selector => doc.querySelectorAll(selector);
+  const get = selector => {
+    const element = doc.querySelector(selector);
+    check(element, 'Elemento ausente: ' + selector);
+    return element;
+  };
+  const click = selector => {
+    const element = get(selector);
+    check(!element.disabled, 'Controle desativado: ' + selector);
+    element.click();
+  };
+  const fits = () => {
+    const {scrollWidth, clientWidth} = doc.documentElement;
+    check(scrollWidth <= clientWidth + 1, 'Rolagem horizontal: ' + scrollWidth + ' > ' + clientWidth);
+  };
+
+  get('h1');
+  fits();
+  if (frame.dataset.page === '') {
+    if (frame.width === '360') {
+      click('#toggle');
+      get('#toggle[aria-expanded=true]');
+      fits();
+      click('#toggle');
+    }
+    click('#cenarios [data-mode="tela"]');
+    check(all('#screen [data-task]:checked').length === 3, 'Rotina inicial incompleta');
+    all('#screen [data-task]')[1].click();
+    click('#screen #next');
+    check(all('#screen [data-done]').length === 2, 'Seleção de missões incorreta');
+    // Reconsultar após cada clique porque a tela pode ser redesenhada.
+    all('#screen [data-done]')[0].click();
+    all('#screen [data-done]')[1].click();
+    click('#screen #next');
+    click('[data-review]');
+    click('#approve');
+    check(get('#next').disabled && !all('#spend').length, 'Uma pendência liberou a recompensa');
+    click('[data-done]:not(:checked)');
+    click('#next');
+    click('#approve');
+    fits();
+    get('#spend');
+    click('#save-coins');
+    get('#result');
+    const board = new URL(get('#levar').href);
+    check(board.pathname === '/cascalhoquest-site/quadro-de-rotina/' &&
+          board.searchParams.get('rotina') === 'tela' && board.searchParams.get('itens') === '101',
+          'O quadro perdeu a seleção da demonstração');
+    click('#cenarios [data-mode="escola"]');
+    click('#coins');
+    click('#next');
+    for (const task of all('[data-done]')) task.click();
+    click('#next');
+    click('#approve');
+    get('#result');
+    check(!all('#spend').length, 'Oferta de gasto com moedas desativadas');
+  } else if (frame.dataset.page.startsWith('quadro-de-rotina/')) {
+    let prints = 0;
+    frame.contentWindow.print = () => { prints++; };
+    check(all('#q-body tr').length === 2 && get('#q-times [value=tela]').checked,
+          'O quadro ignorou a rotina recebida');
+    const field = get('#q-list input');
+    field.value = 'Escolher o próximo jogo';
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    check(get('#q-body th').textContent === field.value, 'A prévia não reflete a edição');
+    click('#q-body button');
+    click('#q-list [data-action=down]');
+    click('#q-weekend');
+    check(all('#q-days th').length === 8, 'Faltam dias na semana completa');
+    get('#q-body tr:nth-child(2) [aria-pressed=true]');
+    click('#q-add');
+    click('#q-print');
+    check(prints === 0, 'Impressão liberada com item vazio');
+    click('#q-list li:last-child [data-action=remove]');
+    click('#q-print');
+    check(prints === 1, 'A impressão não foi solicitada uma única vez');
+  } else if (frame.dataset.page.startsWith('educacao-financeira')) {
+    const select = get('[name=saldo]');
+    select.value = '0';
+    select.dispatchEvent(new Event('input', {bubbles:true}));
+    check(get('output').textContent.includes('5 semanas'), 'Prazo incorreto para saldo zero');
+    select.value = '50';
+    select.dispatchEvent(new Event('input', {bubbles:true}));
+    check(get('output').textContent.includes('já cobre'), 'Meta atingida não reconhecida');
+  } else if (frame.dataset.page === 'avatar/') {
+    const studio = get('#estudio').contentDocument;
+    const girl = studio.querySelector('#model-menina');
+    girl.click();
+    check(girl.getAttribute('aria-pressed') === 'true', 'O avatar não mudou');
+  }
+  fits();
+}
+
+for (const width of [360, 1280]) {
+  for (const page of pages) {
+    const frame = document.createElement('iframe');
+    frame.width = width;
+    frame.height = 800;
+    frame.dataset.page = page;
+    frame.src = '/cascalhoquest-site/' + page;
+    document.body.append(frame);
+  }
+}
+window.addEventListener('load', async () => {
+  for (const frame of document.querySelectorAll('iframe')) {
+    try {
+      await frame.contentDocument.fonts.ready;
+      exercise(frame);
+    } catch (error) {
+      output.textContent = frame.width + 'px ' + frame.src + ' — ' + error.message;
+      return;
+    }
+  }
+  output.textContent = 'OK';
+});
+</script>""".encode()
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        path = urlsplit(self.path).path
+        if path == "/test":
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(TEST)))
+            self.end_headers()
+            self.wfile.write(TEST)
+        elif path == PREFIX + "quadro-de-rotina/imprimir":
+            page = (ROOT / "quadro-de-rotina/index.html").read_bytes()
+            setup = b"""<script>
+            window.addEventListener('load', () => {
+              document.querySelector('#q-weekend').click();
+              document.querySelector('#q-times [value=noite]').click();
+              document.querySelectorAll('#q-list input').forEach(el => {
+                el.value = 'W'.repeat(48);
+                el.dispatchEvent(new Event('input', {bubbles: true}));
+              });
+            });
+            </script>"""
+            page = page.replace(b"</body>", setup + b"</body>")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(page)))
+            self.end_headers()
+            self.wfile.write(page)
+        elif path.startswith(PREFIX):
+            self.path = "/" + path[len(PREFIX):]
+            super().do_GET()
+        else:
+            self.send_error(404)
+
+    def log_message(self, *args):
+        pass
+
+
+def main():
+    chrome = which("google-chrome") or which("chromium")
+    if not chrome:
+        raise SystemExit("Chrome ou Chromium não encontrado")
+    handler = partial(Handler, directory=ROOT)
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, TemporaryDirectory() as profile:
+        Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            result = run([
+                chrome, "--headless", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
+                f"--user-data-dir={profile}", "--virtual-time-budget=6000", "--dump-dom",
+                f"http://127.0.0.1:{server.server_port}/test",
+            ], capture_output=True, text=True, timeout=60, cwd=ROOT)
+            pdf = Path(profile) / "quadro.pdf"
+            run([
+                chrome, "--headless", "--disable-gpu", "--no-first-run", "--no-pdf-header-footer",
+                f"--user-data-dir={profile}", f"--print-to-pdf={pdf}", "--virtual-time-budget=2000",
+                f"http://127.0.0.1:{server.server_port}{PREFIX}quadro-de-rotina/imprimir",
+            ], capture_output=True, check=True, timeout=45, cwd=ROOT)
+            data = pdf.read_bytes()
+            if len(re.findall(rb"/Type\s*/Page\b", data)) != 1:
+                raise SystemExit("O quadro de seis itens deve caber em uma página")
+            print("Quadro com seis itens e sete dias impresso em uma página.")
+        finally:
+            server.shutdown()
+    status = re.search(r"<output>(.*?)</output>", result.stdout, re.S)
+    if result.returncode or not status or status[1] != "OK":
+        raise SystemExit(status[1] if status else result.stderr[-1500:] or "Chrome sem resposta")
+    print("Chrome: seis páginas, demonstração e quadro verificados em 360 e 1280 px.")
+
+
+if __name__ == "__main__":
+    main()

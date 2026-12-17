@@ -1,35 +1,92 @@
+"""Verifica as páginas e seus links no mesmo caminho usado no GitHub Pages."""
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "https://vsbrj.github.io/cascalhoquest-site/"
+
 
 class SiteParser(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.tags = set()
+        self.tags = []
         self.ids = set()
         self.references = []
+        self.meta = {}
+        self.canonical = None
+        self.schemas = []
+        self.in_schema = False
 
     def handle_starttag(self, tag, attrs):
-        self.tags.add(tag)
+        self.tags.append(tag)
         values = dict(attrs)
-        if values.get("id"):
+        if "id" in values:
+            assert values["id"] not in self.ids, f"ID duplicado {values['id']}"
             self.ids.add(values["id"])
-        for attribute in ("src", "href"):
-            if values.get(attribute):
-                self.references.append(values[attribute])
+        if tag == "img":
+            assert "alt" in values and "width" in values and "height" in values, values
+        if tag == "meta":
+            self.meta[values.get("property") or values.get("name")] = values.get("content")
+        if tag == "link" and values.get("rel") == "canonical":
+            self.canonical = values["href"]
+        if tag == "script" and values.get("type") == "application/ld+json":
+            self.in_schema = True
+        for attr in ("src", "href", "srcset"):
+            if values.get(attr):
+                self.references.append(values[attr])
 
-root = Path(__file__).resolve().parent.parent
-page = root / "index.html"
-parser = SiteParser()
-parser.feed(page.read_text(encoding="utf-8"))
-assert {"html", "head", "title", "body"} <= parser.tags, "Estrutura HTML incompleta"
-for ref in parser.references:
-    url = urlsplit(ref)
-    if url.scheme or url.netloc:
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_schema = False
+
+    def handle_data(self, data):
+        if self.in_schema:
+            self.schemas.append(json.loads(data))
+
+
+pages = {}
+for page in [ROOT / "index.html", *ROOT.glob("*/index.html"), ROOT / "assets/estudio.html"]:
+    if page.parent.name == "site" and page.parent != ROOT:
         continue
-    if url.path:
-        target = root / url.path.removeprefix("/")
-        assert target.exists(), f"Arquivo local ausente: {ref}"
-    elif url.fragment:
-        assert url.fragment in parser.ids, f"Âncora ausente: {ref}"
-print("Validação HTML concluída.")
+    parser = SiteParser()
+    content = page.read_text(encoding="utf-8")
+    parser.feed(content)
+    parser.close()
+    path = page.relative_to(ROOT).as_posix()
+    pages[path] = parser
+    assert {"html", "head", "title", "body"} <= set(parser.tags), path
+    assert not re.search(r"CascalhoQuest|CascalhoPlay|crescerbrincando\.com\.br", content.replace(BASE, ""), re.I), path
+    if path == "assets/estudio.html":
+        assert parser.meta["robots"] == "noindex"
+        continue
+    expected = BASE + path.removesuffix("index.html")
+    assert parser.tags.count("h1") == 1, path
+    assert parser.meta["description"] and parser.meta["og:title"], path
+    assert parser.canonical == parser.meta["og:url"] == expected, path
+    assert parser.schemas[0]["@graph"][1]["url"] == expected, path
+    parser.references.append(parser.meta["og:image"])
+
+for path, parser in pages.items():
+    for ref in parser.references:
+        address = urljoin(BASE + path, ref)
+        if not address.startswith(BASE):
+            assert ref.startswith("https://"), (path, ref)
+            continue
+        url = urlsplit(address[len(BASE):])
+        target = url.path + ("index.html" if not url.path or url.path.endswith("/") else "")
+        assert (ROOT / target).is_file(), f"Arquivo local ausente {path} {ref}"
+        if url.fragment:
+            assert url.fragment in pages[target].ids, f"Âncora ausente {path} {ref}"
+
+for css in (ROOT / "assets").glob("*.css"):
+    for ref in re.findall(r'url\([\'"]?([^\'")]+)', css.read_text(encoding="utf-8")):
+        assert (css.parent / ref).is_file(), (css, ref)
+
+locations = [n.text for n in ElementTree.parse(ROOT/"sitemap.xml").findall(".//{*}loc")]
+assert sorted(locations) == sorted(p.canonical for p in pages.values() if p.canonical)
+assert "Sitemap: " + BASE + "sitemap.xml" in (ROOT/"robots.txt").read_text()
+print(f"{len(locations)} páginas, estúdio, arquivos locais, âncoras, metadados e sitemap validados.")

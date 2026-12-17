@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quadro de rotina infantil para imprimir grátis | Crescer Brincando</title>
+<meta name="description" content="Monte um quadro semanal de tarefas por idade e momento do dia. Edite os combinados e imprima ou salve em PDF no navegador, sem cadastro.">
+<meta name="theme-color" content="#113d36">
+<meta name="application-name" content="Crescer Brincando">
+<link rel="icon" href="../assets/icon.png">
+<link rel="canonical" href="https://vsbrj.github.io/cascalhoquest-site/quadro-de-rotina/">
+<meta property="og:site_name" content="Crescer Brincando">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quadro de rotina infantil para imprimir grátis | Crescer Brincando">
+<meta property="og:description" content="Monte um quadro semanal de tarefas por idade e momento do dia. Edite os combinados e imprima ou salve em PDF no navegador, sem cadastro.">
+<meta property="og:url" content="https://vsbrj.github.io/cascalhoquest-site/quadro-de-rotina/">
+<meta property="og:image" content="https://vsbrj.github.io/cascalhoquest-site/assets/capa.jpg">
+<meta property="og:image:alt" content="Aventureiros com mochilas a caminho de uma cidade de blocos">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://vsbrj.github.io/cascalhoquest-site/#organizacao", "name": "Crescer Brincando", "url": "https://vsbrj.github.io/cascalhoquest-site/", "logo": "https://vsbrj.github.io/cascalhoquest-site/assets/icon.png"}, {"@type": "WebApplication", "url": "https://vsbrj.github.io/cascalhoquest-site/quadro-de-rotina/", "name": "Quadro de rotina infantil para imprimir grátis | Crescer Brincando", "description": "Monte um quadro semanal de tarefas por idade e momento do dia. Edite os combinados e imprima ou salve em PDF no navegador, sem cadastro.", "inLanguage": "pt-BR", "publisher": {"@id": "https://vsbrj.github.io/cascalhoquest-site/#organizacao"}, "image": "https://vsbrj.github.io/cascalhoquest-site/assets/capa.jpg", "applicationCategory": "EducationalApplication", "operatingSystem": "Navegador web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}]}</script>
+<link rel="preload" href="../assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/quadro.css">
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/quadro.js"></script>
+</head>
+<body id="inicio">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../" aria-label="Crescer Brincando, início"><img width="52" height="52" src="../assets/icon.png" alt=""><span>Crescer <b>Brincando</b></span></a>
+    <nav id="menu" aria-label="Principal"><a href="../#como-funciona">Como funciona</a><a href="../quadro-de-rotina/" aria-current="page">Quadro de rotina</a><a href="../#guias">Guias</a><a href="../avatar/">Criar avatar</a><a href="../#duvidas">Dúvidas</a></nav>
+    <a class="btn compact" href="../#demonstracao"><svg class="ico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 13 8-13 8z" fill="currentColor"/></svg> Ver demonstração</a>
+    <button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu" hidden><svg class="ico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap q-page" aria-labelledby="q-title">
+  <div class="q-intro">
+    <img src="../assets/missoes.webp" width="145" height="76" alt="">
+    <div>
+      <h1 id="q-title">Quadro de rotina infantil para imprimir</h1>
+      <p>Escolham juntos o que fazer, editem a lista e imprimam uma folha por semana. É grátis e sem cadastro.</p>
+    </div>
+  </div>
+
+  <div class="q-columns">
+    <div class="q-editor" id="q-editor" hidden>
+      <h2>Escolha as sugestões</h2>
+      <div class="q-filters">
+        <label>Idade
+          <select id="q-age">
+            <option value="0">5 a 7 anos</option>
+            <option value="1" selected>8 a 11 anos</option>
+            <option value="2">12 anos ou mais</option>
+          </select>
+        </label>
+        <label>Objetivo
+          <select id="q-goal">
+            <option value="rotina">Organizar a rotina</option>
+            <option value="casa">Colaborar em casa</option>
+          </select>
+        </label>
+      </div>
+      <fieldset id="q-times">
+        <legend>Momentos do dia</legend>
+        <label><input type="checkbox" value="escola" checked> Antes da escola</label>
+        <label><input type="checkbox" value="tarde"> Depois da aula</label>
+        <label><input type="checkbox" value="tela"> Fim do jogo</label>
+        <label><input type="checkbox" value="noite"> Antes de dormir</label>
+      </fieldset>
+
+      <div class="q-heading">
+        <h2>Edite os combinados</h2>
+        <span id="q-count"></span>
+      </div>
+      <p class="q-small">A ordem é livre. Usem frases curtas, sem nomes ou dados pessoais.</p>
+      <ol id="q-list"></ol>
+      <template id="q-row">
+        <li>
+          <input type="text" maxlength="48" autocomplete="off" placeholder="Escreva o combinado" required>
+          <button type="button" data-action="up" title="Mover para cima"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11l6-6 6 6M12 5v14"/></svg></button>
+          <button type="button" data-action="down" title="Mover para baixo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 13l6 6 6-6M12 19V5"/></svg></button>
+          <button type="button" data-action="remove" title="Remover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></svg></button>
+        </li>
+      </template>
+      <button class="q-add" id="q-add" type="button">+ Adicionar combinado</button>
+      <p id="q-status" role="status"></p>
+      <p class="q-small">As edições ficam só nesta página e se perdem ao recarregar. Salve em PDF para guardar sua versão.</p>
+    </div>
+
+    <div class="q-preview">
+      <noscript><p>Este modelo está pronto para imprimir pelo navegador. Ative o JavaScript para editar os combinados.</p></noscript>
+      <div class="q-heading" id="q-tools" hidden>
+        <h2>Prévia da folha</h2>
+        <label><input id="q-weekend" type="checkbox"> Incluir sábado e domingo</label>
+      </div>
+      <div class="q-paper">
+        <div class="q-brand">Crescer Brincando</div>
+        <h2 id="q-name">Antes da escola</h2>
+        <p>Semana de ____ / ____ a ____ / ____</p>
+        <table aria-labelledby="q-name">
+          <thead id="q-days"><tr><th scope="col">Combinado</th><th scope="col">Seg</th><th scope="col">Ter</th><th scope="col">Qua</th><th scope="col">Qui</th><th scope="col">Sex</th></tr></thead>
+          <tbody id="q-body">
+            <tr><th scope="row">Preparar a mochila</th><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Separar o uniforme</th><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Encher a garrafinha</th><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="q-note">Marquem o que fizeram. Um dia em branco pode ser folga ou mudança de planos.</p>
+        <h3>No fim da semana, conversem</h3>
+        <p class="q-question">O que ficou mais fácil de lembrar?</p>
+        <p class="q-question">Em que parte ainda precisamos de ajuda?</p>
+        <p class="q-question">Qual combinado vamos manter ou mudar?</p>
+      </div>
+
+      <div class="q-actions" id="q-actions" hidden>
+        <button class="btn" type="button" id="q-print">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>
+          Imprimir ou salvar em PDF
+        </button>
+        <p class="q-small">Na janela de impressão, escolha papel A4. Para baixar, selecione “Salvar como PDF” se o aparelho oferecer a opção.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="q-next">Quer ver como a família confere cada missão no aplicativo? <a href="../#demonstracao">Ver uma demonstração →</a></p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap end">
+    <div><a class="brand" href="../" aria-label="Crescer Brincando, início"><img width="52" height="52" src="../assets/icon.png" alt=""><span>Crescer <b>Brincando</b></span></a><p>Pequenas missões. Grandes mundos.</p></div>
+    <div><strong>Experimente</strong><a href="../#demonstracao">Demonstração</a><a href="../quadro-de-rotina/">Quadro para imprimir</a><a href="../avatar/">Estúdio de avatares</a></div>
+    <div><strong>Guias para famílias</strong><a href="../rotina-antes-da-escola/">Antes da escola</a><a href="../tempo-de-tela/">Tempo de tela</a><a href="../educacao-financeira-infantil/">Educação financeira</a></div>
+    <div><strong>Sobre o projeto</strong><a href="../#duvidas">Perguntas frequentes</a><a href="../#privacidade">Dados e privacidade</a><a href="#inicio">Voltar ao topo ↑</a></div>
+  </div>
+</footer>
+</body>
+</html>

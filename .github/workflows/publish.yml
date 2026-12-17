@@ -1,4 +1,4 @@
-name: Validar e publicar CascalhoQuest
+name: Validar e publicar Crescer Brincando
 
 on:
   pull_request:
@@ -15,13 +15,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validar página e referências locais
+      - name: Validar páginas, metadados e referências locais
         run: python3 scripts/validate.py
+      - name: Conferir demonstração e quadro em duas larguras de tela
+        run: python3 scripts/smoke.py
       - name: Preparar site
         if: github.event_name != 'pull_request'
         run: |
           mkdir -p site
-          cp index.html site/index.html
+          cp index.html sitemap.xml robots.txt site/
+          cp -R assets avatar quadro-de-rotina rotina-antes-da-escola tempo-de-tela educacao-financeira-infantil site/
           touch site/.nojekyll
       - name: Gerar artefato
         if: github.event_name != 'pull_request'

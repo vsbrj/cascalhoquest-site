@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(fonts/nunito-sans.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17573f"><title>Crescer Brincando • Estúdio de Avatares</title>
+<style>
+:root{--ink:#14364f;--muted:#607c93;--blue:#287de9;--blue2:#36b5ed;--green:#2cbf8f;--yellow:#ffcc48;--white:#fff;--border:#dcecf4;--shadow:0 20px 60px rgba(20,75,115,.1)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:ui-rounded,'Nunito Sans',Nunito,'Trebuchet MS',system-ui,sans-serif;background:radial-gradient(ellipse at 15% 15%,#fdfcde 0,transparent 30%),radial-gradient(ellipse at 80% 2%,#cff6ff 0,transparent 29%),linear-gradient(155deg,#edfaff,#f6fcff 60%,#ecfff6);min-height:100vh}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #0d85ea;outline-offset:3px}.shell{max-width:1320px;margin:auto;padding:0 24px 50px}.topbar{min-height:84px;display:flex;align-items:center;gap:16px;justify-content:space-between}.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#153e65;font-size:24px;font-weight:950;letter-spacing:-1.5px}.logo-symbol{position:relative;width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#4cc7fb,#237beb);box-shadow:inset -4px -5px 0 rgba(12,67,143,.18),0 7px 14px rgba(42,142,226,.16);transform:rotate(-9deg)}.logo-symbol:before,.logo-symbol:after{content:'';position:absolute;background:#fff;border-radius:4px;width:9px;height:9px;top:11px}.logo-symbol:before{left:9px}.logo-symbol:after{right:9px}.logo-symbol i{position:absolute;background:var(--yellow);width:13px;height:5px;border-radius:4px;bottom:8px;left:13px}.logo span b{color:var(--green)}.topnote{font-size:13px;font-weight:800;color:#38718a;display:flex;align-items:center;gap:9px;background:#ffffffb8;padding:10px 15px;border-radius:999px;border:1px solid #dceff5}.topnote i{width:8px;height:8px;background:#23c98e;border-radius:50%;box-shadow:0 0 0 4px #d3f7e8}.headline{text-align:center;max-width:800px;margin:12px auto 25px}.eyebrow{font-size:11px;font-weight:900;letter-spacing:2px;color:#2e9d95;text-transform:uppercase}.headline h1{font-size:clamp(33px,4vw,53px);line-height:1.09;letter-spacing:-2px;margin:8px 0 9px;font-weight:950}.headline h1 em{font-style:normal;color:#2589e9}.headline p{font-size:15px;color:#5d7a8c;margin:0;line-height:1.6}.workspace{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(345px,.9fr);gap:22px;align-items:stretch}.stage{position:relative;overflow:hidden;min-height:650px;border-radius:32px;background:radial-gradient(ellipse at 50% 51%,#ffffffcf 0%,transparent 40%),linear-gradient(167deg,#bfefff 2%,#dff8fb 47%,#f9fff3 85%);border:3px solid #fff;box-shadow:var(--shadow)}.stage:before{content:'';position:absolute;inset:0;background-image:linear-gradient(90deg,#ffffff62 1px,transparent 1px),linear-gradient(#ffffff62 1px,transparent 1px);background-size:42px 42px;opacity:.17;mask-image:linear-gradient(0deg,#0009,transparent 80%);pointer-events:none}.scene-label{position:absolute;top:23px;left:24px;z-index:2;display:flex;align-items:center;gap:9px;border-radius:16px;background:#ffffffd9;backdrop-filter:blur(12px);border:1px solid #fff;padding:11px 13px;box-shadow:0 8px 20px #3588a017;color:#2b6685;font-size:12px;font-weight:900;letter-spacing:.3px}.scene-label .spark{color:#e5a923;font-size:17px}.orbit-hint{position:absolute;top:25px;right:23px;z-index:2;border-radius:14px;background:#ffffffae;border:1px solid #fff;padding:11px 13px;color:#4c8aa2;font-weight:800;font-size:12px}.scene-canvas{width:100%;height:100%;position:absolute;inset:0;touch-action:pan-y;cursor:grab}.scene-canvas.dragging{cursor:grabbing;touch-action:none}.stage-float{position:absolute;z-index:0;pointer-events:none;opacity:.8}.island-a{width:56px;height:56px;top:21%;left:8%;transform:rotate(-20deg);border-radius:10px;background:linear-gradient(135deg,#fff6b9,#ffc23f);box-shadow:inset -7px -9px 0 #e7a92b77,0 18px 35px #a7c69f53}.island-b{width:35px;height:35px;top:37%;right:12%;transform:rotate(17deg);border-radius:8px;background:linear-gradient(135deg,#82e7aa,#2dbd8b);box-shadow:inset -6px -7px 0 #219d756e}.scene-footer{position:absolute;left:20px;right:20px;bottom:20px;z-index:3;display:flex;justify-content:space-between;align-items:end;gap:10px}.character-card{display:flex;align-items:center;gap:10px;background:#fffffff0;border-radius:17px;padding:10px 16px;box-shadow:0 8px 25px #3d8da01a;border:1px solid #fff}.character-card .face-icon{width:36px;height:36px;border-radius:12px;background:#e4f5fd;display:grid;place-items:center;font-size:19px}.character-card strong{display:block;font-size:14px}.character-card small{display:block;font-size:11px;color:#7995a2}.stage-controls{display:flex;gap:7px}.iconbtn{min-width:42px;height:42px;display:grid;place-items:center;border:1px solid #fff;border-radius:14px;background:#ffffffed;color:#2e6a85;box-shadow:0 6px 17px #2e7c9e15;font-size:20px;transition:transform .18s,background .18s}.iconbtn:hover{transform:translateY(-2px);background:#fff}.panel{background:#ffffffef;border:1px solid #fff;border-radius:30px;box-shadow:var(--shadow);padding:26px 27px;display:flex;flex-direction:column;gap:16px;min-height:650px}.panel-header{display:flex;justify-content:space-between;align-items:center;gap:10px}.panel-header h2{margin:0;font-size:26px;line-height:1.1;letter-spacing:-.9px}.panel-header small{display:block;margin-top:7px;color:#8095a3;font-size:12px}.chip{padding:8px 10px;border-radius:11px;background:#e9fff4;color:#16936a;font-size:11px;font-weight:900;white-space:nowrap}.tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;border-radius:15px;background:#f1f7fa;padding:5px}.tabs::-webkit-scrollbar{display:none}.tab{flex:1;min-width:max-content;background:transparent;border:0;padding:11px 9px;border-radius:12px;color:#6d8c9f;font-size:12px;font-weight:900}.tab.active{background:#fff;color:#167ee0;box-shadow:0 3px 10px #2475a312}.subheading{font-size:11px;color:#748c9e;font-weight:900;letter-spacing:.9px;text-transform:uppercase;margin:7px 0 11px}.color-grid{display:flex;flex-wrap:wrap;gap:12px}.swatch{width:44px;height:44px;flex:none;border-radius:15px;border:3px solid #fff;background:var(--swatch);box-shadow:0 0 0 1px #dcebf2,0 3px 6px #32698313;position:relative;transition:transform .18s}.swatch:hover{transform:translateY(-3px)}.swatch.selected{box-shadow:0 0 0 3px var(--blue),0 6px 14px #2e8ee333}.swatch.selected:after{content:'✓';position:absolute;bottom:-5px;right:-6px;color:#fff;background:var(--blue);width:17px;height:17px;line-height:17px;text-align:center;font-size:12px;border-radius:50%;border:2px solid #fff}.style-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stylebtn{background:#f5faff;border:2px solid #edf5f9;border-radius:14px;min-height:80px;padding:11px 8px;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:7px;transition:transform .18s,border .18s}.stylebtn:hover{transform:translateY(-2px)}.stylebtn.selected{border-color:#298cf0;background:#eaf5ff}.stylebtn .emoji{font-size:26px;line-height:1}.stylebtn .glyph{display:block;width:35px;height:31px;border-radius:13px 13px 7px 7px;background:#4b3430;box-shadow:inset -5px 0 0 #2d2324;position:relative}.stylebtn .glyph:after{content:'';position:absolute;bottom:-6px;width:20px;height:13px;border-radius:10px;background:#dbac85;left:7px;z-index:-1}.stylebtn .glyph.curly{border-radius:40% 50% 40% 40%;height:32px;box-shadow:8px -4px 0 -5px #4b3430,-7px -4px 0 -5px #4b3430}.stylebtn .glyph.long{height:40px;border-radius:11px 11px 4px 4px}.stylebtn .glyph.spiky{clip-path:polygon(0 30%,8% 0,31% 25%,54% 0,70% 25%,100% 2%,100% 100%,0 100%)}.stylebtn .glyph.braids:before{content:'';position:absolute;width:8px;height:27px;background:#4b3430;border-radius:5px;left:-6px;top:11px;box-shadow:39px 0 #4b3430}.stylebtn span:last-child{font-size:11px;font-weight:850;color:#426276}.panel-content{flex:1}.helper{background:#f1fbff;border:1px solid #dff1f8;border-radius:14px;padding:12px 13px;font-size:12px;line-height:1.5;color:#6a8d9d}.panel-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.action{border:0;border-radius:15px;min-height:49px;padding:12px 15px;font-weight:900;font-size:13px;display:flex;align-items:center;gap:8px;justify-content:center;transition:transform .18s,filter .18s}.action:hover{transform:translateY(-2px);filter:brightness(1.02)}.primary{color:#fff;background:linear-gradient(115deg,#208fe7,#2279e9);box-shadow:0 9px 20px #297de42e}.secondary{color:#2878a0;background:#eaf7fd}.random{color:#176c52;background:#e6fff1}.yellow{color:#6a530d;background:#fff5cf}.note{margin:16px 4px 0;text-align:center;color:#738c9e;font-size:12px;line-height:1.5}.floating-mark{font-size:13px;background:linear-gradient(95deg,#f7fef6,#f1f8ff);padding:12px;border-radius:16px;border:1px solid #dcebf4;color:#527c92;margin-top:10px}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,100px);opacity:0;pointer-events:none;transition:transform .28s,opacity .28s;z-index:100;color:#fff;background:#174361;padding:13px 18px;border-radius:15px;font-size:13px;font-weight:800;box-shadow:0 14px 30px #143f6a33}.toast.show{transform:translate(-50%,0);opacity:1}.footer-mini{display:flex;justify-content:space-between;gap:15px;margin-top:18px;color:#8aa3af;font-size:11px;font-weight:700}.footer-mini span strong{color:#3d96a3}.badge-accent{display:inline-flex;padding:3px 7px;border-radius:7px;background:#fff0bb;color:#9c7814;font-size:10px;font-weight:950}
+@media(max-width:1000px){.workspace{grid-template-columns:1fr;max-width:740px;margin:auto}.stage{min-height:550px}.panel{min-height:0}.shell{max-width:800px}}@media(max-width:570px){.shell{padding:0 12px 28px}.topbar{min-height:67px}.logo{font-size:21px}.topnote{font-size:10px;padding:7px 9px}.headline{margin:14px 0 20px}.headline h1{letter-spacing:-1.5px;font-size:32px}.headline p{font-size:13px;padding:0 12px}.workspace{gap:13px}.stage{min-height:440px;border-radius:22px}.scene-label{top:14px;left:13px;font-size:10px;padding:9px}.orbit-hint{top:15px;right:12px;font-size:10px;padding:9px}.scene-footer{left:10px;right:10px;bottom:11px}.character-card{padding:8px 10px}.character-card strong{font-size:11px}.character-card small{font-size:9px}.character-card .face-icon{height:28px;width:28px}.iconbtn{min-width:36px;height:36px;font-size:17px;border-radius:10px}.panel{padding:20px 16px;border-radius:23px;gap:12px}.panel-header h2{font-size:23px}.stylebtn{min-height:73px}.footer-mini{flex-direction:column;align-items:center;text-align:center;gap:5px}.action{font-size:12px}.tabs{gap:1px}.tab{font-size:11px;padding:10px 8px}.topnote{max-width:165px;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* V3 — seleção de personagem e roupas; paleta azul, verde, amarelo e branco */
+.character-switch{background:linear-gradient(125deg,#f0faff,#f5fff6);border:1px solid #dceef2;border-radius:18px;padding:12px 13px 11px;margin:0 0 3px}
+.character-switch-header{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:9px}
+.character-switch-header strong{font-size:13px;color:#224b67}.character-switch-header small{font-size:10px;font-weight:850;color:#338f80;background:#e6fff3;padding:4px 8px;border-radius:30px}
+.character-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.character-option{border:2px solid #e1edf5;background:#fff;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;text-align:left;min-height:60px;color:#27435a;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.character-option:hover{transform:translateY(-1px);border-color:#67c7e9}
+.character-option[aria-pressed="true"]{border-color:#268fe8;background:#ecf9ff;box-shadow:0 0 0 3px #b6ebff79}
+.character-option[data-model="menina"][aria-pressed="true"]{border-color:#27b88e;background:#eefff8;box-shadow:0 0 0 3px #b6ffdf79}
+.character-option .character-symbol{font-size:27px;line-height:1;display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:linear-gradient(145deg,#fff3b6,#e4faff)}
+.character-option[data-model="menina"] .character-symbol{background:linear-gradient(145deg,#e4fff4,#dcecff)}
+.character-option b{display:block;font-size:14px}.character-option small{display:block;margin-top:2px;font-size:11px;color:#728b9a}
+.character-switch-tip{margin:9px 2px 0;font-size:10px;color:#6a8697;line-height:1.4}
+.stage[data-model="menina"]{background:radial-gradient(ellipse at 50% 48%,#fffffff0 0%,transparent 45%),linear-gradient(160deg,#d1f9ee 0%,#d8f4ff 56%,#fff8e4 100%)}
+.stage[data-model="menina"] .scene-label{color:#168a6a}
+@media(max-width:570px){.character-switch{padding:10px}.character-option{padding:8px;min-height:58px}.character-option .character-symbol{font-size:25px;width:33px;height:33px}.character-option b{font-size:13px}}
+
+
+/* Modo integrado ao site público, mantendo o editor isolado e completamente funcional. */
+body{min-height:0;background:transparent!important}
+.shell{max-width:none;padding:0 5px 8px}
+.topbar,.headline,.bottom-note,.footer{display:none!important}
+.workspace{grid-template-columns:minmax(0,1.07fr) minmax(355px,.93fr);gap:16px;align-items:stretch}
+.stage{border-radius:25px;min-height:700px}
+.panel{padding:21px;min-height:700px;border-radius:25px}
+.panel-header h2{font-size:23px}
+@media(max-width:970px){.workspace{grid-template-columns:1fr;max-width:680px;margin:auto}.stage{min-height:510px}.panel{min-height:0}}
+@media(max-width:570px){.stage{min-height:438px}.workspace{gap:11px}.panel{padding:15px}.shell{padding:0 3px 6px}}
+
+/* Crescer Brincando Avatar Studio V4 — voxel forest visual layer (functional 3D renderer unchanged) */
+:root {
+  --forest:#1b6747; --forest-dark:#0e3c2c; --leaf:#43ab75;
+  --blue:#317fc8; --blue2:#5ba6e7; --green:#27875b;
+  --yellow:#ffcf55; --ink:#1c4936; --muted:#5b796c;
+  --border:#c7dec9; --shadow:0 8px 0 rgba(23,98,50,.10),0 20px 42px rgba(14,64,37,.12);
+}
+body {
+ background:
+  linear-gradient(90deg,rgba(22,104,50,.03) 1px,transparent 1px) 0 0/33px 33px,
+  linear-gradient(rgba(22,104,50,.03) 1px,transparent 1px) 0 0/33px 33px,
+  radial-gradient(ellipse at 16% 5%,#edffdb,transparent 33%),
+  radial-gradient(ellipse at 88% 15%,#e6f3ff,transparent 44%),
+  linear-gradient(155deg,#f8fff5,#ecf7ee);
+}
+.logo {color:var(--forest-dark)}
+.logo-symbol {
+ border:2px solid var(--forest-dark);border-radius:8px;
+ background:linear-gradient(140deg,#8cdfa8,#2aa16a 50%,#136445);
+ box-shadow:inset 3px 3px 0 #c2f4cc,inset -4px -4px 0 #0f5137,0 5px 0 #0f4832;
+}
+.logo span b{color:var(--blue)}
+.topnote{border:2px solid #b9d7bc;border-radius:7px;background:#f7fff6;color:#346b49;box-shadow:0 4px 0 #c8e3c8}
+.topnote i{border-radius:2px;background:var(--yellow);box-shadow:4px 0 #ffeb9c}
+.headline h1{color:var(--forest-dark)}
+.headline h1 em{color:var(--blue)}
+.eyebrow{color:var(--forest)}
+.stage {
+ border:3px solid #79b18e;border-bottom:9px solid #328058;
+ border-radius:13px;
+ background:radial-gradient(ellipse at 50% 42%,#ffffff 0,#f5fffa 24%,transparent 53%),linear-gradient(155deg,#c9efff,#d7f1dc 66%,#f3f7cf);
+ box-shadow:0 16px 0 rgba(21,96,55,.08),0 24px 40px rgba(10,69,44,.12);
+}
+.stage:before{background-image:linear-gradient(90deg,#ffffff62 1px,transparent 1px),linear-gradient(#ffffff62 1px,transparent 1px);background-size:32px 32px;opacity:.35}
+.stage[data-model="menina"]{background:radial-gradient(ellipse at 50% 42%,#ffffff 0,#f8fff5 24%,transparent 53%),linear-gradient(155deg,#d7f1ff,#daf5df 66%,#fff2c9)}
+.scene-label{border-radius:6px;border:2px solid #c2e3c7;background:#fbfff9;box-shadow:0 5px 0 #b7d7bd;color:var(--forest-dark)}
+.orbit-hint{color:#3e765b}
+.stage-float{border-radius:4px}
+.scene-footer{background:linear-gradient(180deg,transparent,#d7edcf70)}
+.character-card{border-radius:7px;border:2px solid #d3e5d1;border-bottom:5px solid #a6d0af;background:#fffefa}
+.character-card .face-icon{border-radius:5px}
+.stage-controls .iconbtn,.iconbtn {border:2px solid #a6cfb5;border-radius:7px;background:#fffef9;color:var(--forest-dark);box-shadow:0 4px 0 #bedac1}
+.iconbtn:hover{background:#e7f5e6;transform:translateY(2px);box-shadow:0 2px 0 #bedac1}
+.panel{
+ border:3px solid #9ec9a8;border-bottom:8px solid #4e9467;
+ border-radius:13px;background:#fffefb;
+ box-shadow:0 16px 0 rgba(21,96,55,.08),0 24px 40px rgba(10,69,44,.12);
+}
+.panel-header h2{color:var(--forest-dark)}
+.panel-header small{color:#64816d}
+.chip{border-radius:6px;border:1px solid #a4d7ad;background:#e0f5e2;color:var(--forest-dark)}
+.character-switch{border-radius:8px;border:2px solid #c8e1ce;background:#f2faef}
+.character-switch-header strong{color:var(--forest-dark)}
+.character-option {
+ border-radius:7px;border:2px solid #c7e2ce;
+ background:#fff;
+ box-shadow:0 4px 0 #d3e6d6;
+}
+.character-option:hover{border-color:#7cb991;background:#f7fff6}
+.character-option[aria-pressed="true"],.character-option[data-model="menina"][aria-pressed="true"] {
+ border:2px solid #1b8454;background:#e7f6e7;
+ box-shadow:0 4px 0 #6db38a;
+}
+.tabs{border:2px solid #d6e5d7;border-radius:8px;background:#edf4ea;padding:4px;gap:3px}
+.tab{border-radius:5px;color:#577466}
+.tab.active{border:1px solid #9dcaad;border-bottom:3px solid #4f9970;background:var(--forest);color:#fff;box-shadow:inset 0 2px 0 #6dd69a}
+.tab.active:hover{background:#1e7750}
+.subheading{color:#436a50}
+.swatch{border-radius:7px;border:2px solid #d2e1d3;box-shadow:0 3px 0 #c2d5c4}
+.swatch.selected{border-color:#225b40;box-shadow:0 0 0 3px #a5dcac,0 4px 0 #77ab86}
+.stylebtn{border-radius:7px;border:2px solid #d7e6d6;border-bottom:4px solid #bdd6c1;background:#fafff8}
+.stylebtn:hover{background:#e8f6ec;border-color:#99c6a6}
+.stylebtn.selected{border:2px solid #36855a;border-bottom:5px solid #1f6945;background:#e2f4e5;box-shadow:0 3px 0 #b8ddbe}
+.helper{color:#6a8a72}
+.action{border-radius:7px;border:2px solid transparent;box-shadow:0 5px 0 #bac9bb;min-height:45px;transition:transform .17s,box-shadow .17s}
+.action:hover{transform:translateY(2px)}
+.action.primary{background:linear-gradient(180deg,#309e67,#1c754c);border-color:#0e4631;color:#fff;box-shadow:inset 0 2px 0 #8ee0aa,0 6px 0 #0e4830}
+.action.secondary{background:#f9fff8;border-color:#a7cdb0;color:#225e3e;box-shadow:0 5px 0 #bbd9c1}
+.action.random{background:linear-gradient(180deg,#4c9be0,#2978c3);border-color:#1d5c9a;color:#fff;box-shadow:inset 0 2px 0 #aed9ff,0 5px 0 #174f8f}
+.action.yellow{background:linear-gradient(180deg,#ffe58e,#ffc947);border-color:#b7821c;color:#47370e;box-shadow:inset 0 2px 0 #ffefb1,0 5px 0 #a46f14}
+.note{border-radius:6px;background:#edf9ed;border:1px solid #c6e5ce;color:#3f7257}
+.floating-mark{border-radius:3px}
+.footer-mini{color:#4d765e}
+.toast{border-radius:7px;border:2px solid #95cba3;border-bottom:5px solid #4d9566}
+@media(max-width:700px){.stage{border-bottom-width:7px}.panel{border-bottom-width:6px}.character-option{box-shadow:0 3px 0 #d3e6d6}}
+@media(prefers-reduced-motion:reduce){.action,.iconbtn{transition:none}}
+
+</style><style id="eduplay-font-pixel-v5">
+/* CTAs do Estúdio de Avatares. Mantém editores, swatches e seletores com leitura convencional. */
+:root { --font-game: 'Pixelify Sans', 'Courier New', monospace; }
+.panel-actions .action.random,
+.panel-actions .action.secondary,
+.panel-actions .action.primary,
+.panel-actions .action.yellow {
+  font-family:var(--font-game);
+  font-weight:700;
+  letter-spacing:.01em;
+  line-height:1.08;
+  font-size:18px;
+  min-height:57px;
+  white-space:normal;
+  text-align:center;
+  text-wrap:balance;
+}
+@media(max-width:570px) {
+  .panel-actions .action.random,
+  .panel-actions .action.secondary,
+  .panel-actions .action.primary,
+  .panel-actions .action.yellow { font-size:15px; min-height:51px; padding:9px 7px; gap:4px; }
+}
+@media(max-width:360px) {
+  .panel-actions .action.random,
+  .panel-actions .action.secondary,
+  .panel-actions .action.primary,
+  .panel-actions .action.yellow { font-size:14px; padding:8px 6px; }
+}
+</style>
+<style>
+.workspace, .stage, .panel, .character-option {min-width:0}
+@media(max-width:500px){
+ .workspace{grid-template-columns:minmax(0,1fr)}
+ .character-option{padding:5px;gap:4px}
+ .character-option .character-symbol{width:22px;font-size:19px}
+ .panel{padding:10px}
+ .character-switch{padding:8px}
+ .panel-header .chip{display:none}
+ .panel-actions button {overflow-wrap:anywhere;min-width:0}
+ .footer-mini {display:none}
+}
+</style></head><body>
+<div class="shell"><main class="workspace"><section class="stage" id="avatar-stage" data-model="menino" aria-label="Prévia interativa tridimensional do avatar"><div class="scene-label"><span class="spark">✦</span> MEU PERSONAGEM 3D</div><div class="orbit-hint">↔ Arraste para girar</div><div class="stage-float island-a"></div><div class="stage-float island-b"></div><canvas id="avatar-canvas" class="scene-canvas" aria-label="Avatar tridimensional, arraste para girar" tabindex="0"></canvas><div class="scene-footer"><div class="character-card"><div class="face-icon">⭐</div><div><strong id="avatar-character-label">Explorador original</strong><small>Feito do seu jeito</small></div></div><div class="stage-controls"><button class="iconbtn" id="turn-left" aria-label="Girar para a esquerda" title="Girar para a esquerda">↶</button><button class="iconbtn" id="turn-right" aria-label="Girar para a direita" title="Girar para a direita">↷</button><button class="iconbtn" id="celebrate" aria-label="Comemorar com o avatar" title="Comemorar">🙌</button></div></div></section>
+<section class="panel"><div class="panel-header"><div><h2>Seu personagem. <span style="color:#25a78b">Suas regras.</span></h2><small>Misture cores, estilos e acessórios!</small></div><div class="chip">✦ Avatar Studio</div></div><div class="character-switch" aria-label="Escolher personagem inicial">
+<div class="character-switch-header"><strong>Quem vai viver a aventura?</strong><small>Os dois podem usar tudo!</small></div>
+<div class="character-options" role="group" aria-label="Escolha o personagem">
+<button type="button" id="model-menino" class="character-option" data-model="menino" aria-pressed="true"><span class="character-symbol" aria-hidden="true">🧑</span><span><b>Menino</b><small>Explorador</small></span></button>
+<button type="button" id="model-menina" class="character-option" data-model="menina" aria-pressed="false"><span class="character-symbol" aria-hidden="true">👧</span><span><b>Menina</b><small>Exploradora</small></span></button>
+</div><p class="character-switch-tip">Comece com um dos personagens e personalize livremente. Cabelos, roupas e acessórios são para todos.</p></div><nav class="tabs" id="tabs" aria-label="Escolher parte do avatar"></nav><div class="panel-content" id="editor" aria-live="polite"></div><div class="helper">💡 <strong>Dica:</strong> experimente sem medo! Todas as características básicas são gratuitas. Este editor é uma demonstração.</div><div class="panel-actions"><button class="action random" id="randomize">✦ Surpreenda-me</button><button class="action secondary" id="reset">↻ Recomeçar</button><button class="action primary" id="save">✓ Guardar visual</button><button class="action yellow" id="download">⇩ Salvar imagem</button></div><div class="floating-mark">🌱 <strong>Feito para explorar.</strong> O avatar poderá acompanhar a criança nas missões e na Minha Cidade.</div></section></main><div class="footer-mini"><span>Protótipo interativo — sem conta ou coleta de dados pessoais</span><span><strong>Crescer Brincando</strong> · Pequenas missões. Grandes mundos.</span></div></div><div class="toast" id="toast" role="status"></div>
+<script>
+/* Estúdio de avatar autossuficiente: visualização 3D procedural por projeção Canvas.\n   O componente React/Three.js de produção é fornecido separadamente neste pacote. */
+(()=>{
+'use strict';
+const palettes={skin:[['Mel','#CB895A'],['Chocolate','#835138'],['Clara','#F2CBA8'],['Dourada','#E8AA6F'],['Retinta','#5C392E']],hair:[['Escuro','#25313F'],['Castanho','#76452D'],['Dourado','#F6B92F'],['Ruivo','#B96736'],['Azul','#2876BE'],['Verde','#2B8A69']],shirt:[['Azul céu','#318DF2'],['Verde','#28BD92'],['Amarelo','#FAD148'],['Branco','#F2F8F8'],['Coral','#F58761'],['Roxo','#8F80DB']],pants:[['Jeans','#426C9C'],['Marinho','#293D5B'],['Areia','#D9C5A3'],['Grafite','#343F55']],shoes:[['Branco','#F9FCFE'],['Amarelo','#FFD34D'],['Azul','#2464B9'],['Verde','#1F9E77']],eyes:[['Castanhos','#6E4934'],['Azuis','#238BD2'],['Verdes','#319B71'],['Mel','#B17A2E']]};
+const categories=[['pele','Pele'],['cabelo','Cabelo'],['roupas','Roupas'],['olhos','Olhos'],['extras','Extras']];
+const styles=[['Cachos','curly'],['Curto','short'],['Longo','long'],['Espetado','spiky'],['Tranças','braids']];
+const accessories=[['Nenhum','✨'],['Boné','🧢'],['Óculos','👓'],['Mochila','🎒'],['Fones','🎧'],['Coroa','👑']];
+const presets={
+ menino:{model:'menino',skin:0,hair:1,shirt:0,pants:0,shoes:0,eyes:0,hairstyle:'Cachos',accessory:'Mochila',outfit:'Jaqueta',expression:'Feliz'},
+ menina:{model:'menina',skin:3,hair:1,shirt:1,pants:0,shoes:2,eyes:2,hairstyle:'Tranças',accessory:'Nenhum',outfit:'Túnica',expression:'Feliz'}
+};
+const defaults={...presets.menino};
+const profiles={menino:{...presets.menino},menina:{...presets.menina}};
+let c={...defaults};
+try{
+ const saved=JSON.parse(localStorage.getItem('eduplay-avatar-demo-v3')||'null');
+ if(saved && typeof saved==='object'){
+  if(saved.profiles && typeof saved.profiles==='object')for(const m of ['menino','menina'])if(saved.profiles[m] && typeof saved.profiles[m]==='object')profiles[m]={...presets[m],...saved.profiles[m],model:m};
+  const model=saved.selected==='menina'?'menina':'menino';c={...profiles[model]};
+ }
+}catch(_){/* localStorage indisponível */}
+const costumes=[['Jaqueta','🧥'],['Túnica','🧵']];
+let tab='cabelo',yaw=-.26,targetYaw=-.26,celebrateUntil=0,dragging=false,lastX=0,disposed=false,reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas=document.getElementById('avatar-canvas'),ctx=canvas.getContext('2d'),editor=document.getElementById('editor'),tabs=document.getElementById('tabs');let w=700,h=650,dpr=1,shapes=[];
+function hexToRGB(hex){const t=String(hex||'#999999').trim();if(t.startsWith('rgb')){const m=t.match(/[\d.]+/g)||[];return [0,1,2].map(i=>Number(m[i]||153));}const h=t.replace('#','');return [0,2,4].map(n=>parseInt(h.slice(n,n+2),16)||0);}
+function shade(hex,bright){const rgb=hexToRGB(hex);return 'rgb('+rgb.map(v=>Math.max(0,Math.min(255,Math.round(v*bright)))).join(',')+')';}
+function nameOf(field){return palettes[field][c[field]]?.[0]||''}
+function clr(field){return palettes[field][c[field]]?.[1]||'#888888'}
+function box(x,y,z,bw,bh,bd,color,opt={}){shapes.push({x,y,z,w:bw,h:bh,d:bd,color,...opt});}
+function cubeBand(x,y,z,sz,color){box(x,y,z,sz,sz,sz,color)}
+function build(){shapes=[];const skin=clr('skin'),hair=clr('hair'),shirt=clr('shirt'),pants=clr('pants'),shoes=clr('shoes'),eyes=clr('eyes');const isGirl=c.model==='menina';
+const dark='#283D52',light='#FFFFFF',stitch='#D7ECF4',shadow='#1E3148',gold='#F6CE4D';
+// Tiny toy-like proportions, well-defined silhouette.
+box(0,1.53,0,.94,.98,.6,shirt); // torso
+box(0,1.75,.322,.75,.045,.022,shade(shirt,.88));box(0,1.14,.319,.83,.06,.04,shade(shirt,.78));
+box(0,1.69,.345,.06,.63,.022,stitch);box(0,1.93,.35,.095,.085,.023,gold);
+// Pockets, seams and embroidered explorer badge
+box(-.26,1.40,.338,.29,.18,.025,shade(shirt,.88));box(.26,1.40,.338,.29,.18,.025,shade(shirt,.88));
+box(.30,1.78,.352,.18,.19,.026,light);box(.30,1.80,.372,.11,.12,.012,gold);box(.30,1.81,.389,.05,.055,.015,'#3CBDA0');
+if(c.outfit==='Túnica'){
+ box(0,1.09,0,1.06,.31,.66,shirt);box(0,.92,.00,1.12,.075,.70,shade(shirt,.77));
+ box(-.31,1.08,.342,.03,.21,.02,shade(shirt,1.11));box(.31,1.08,.342,.03,.21,.02,shade(shirt,1.11));
+ box(0,1.11,.35,.22,.09,.023,gold);
+}
+// Legs, cuffs and shoes
+for(const side of [-1,1]){const x=.245*side;box(x,.73,0,.37,.73,.43,pants,{joint:'leg',side});box(x,.42,.0,.39,.10,.45,shade(pants,.82),{joint:'leg',side});box(x,.22,.17,.43,.27,.66,shoes,{joint:'leg',side});box(x,.105,.21,.45,.07,.69,shade(shoes,.82),{joint:'leg',side});box(x,.29,.49,.27,.04,.03,stitch,{joint:'leg',side});for(const z of [.55,.60])box(x,.27,z,.18,.028,.021,shade(shoes,.68),{joint:'leg',side});}
+// Arms, cuffs and hands, with pivots for animation
+for(const side of [-1,1]){const x=.65*side;box(x,1.72,0,.35,.66,.45,shirt,{joint:'arm',side});box(x,1.37,0,.36,.11,.46,shade(shirt,.83),{joint:'arm',side});box(x,1.19,0,.3,.29,.38,skin,{joint:'arm',side});box(x+.035*side,1.17,.214,.12,.11,.02,shade(skin,1.08),{joint:'arm',side});}
+// Neck and oversized head are a cohesive character identity
+box(0,2.12,0,.30,.25,.37,skin);box(0,2.62,0,1.16,1.13,.92,skin,{joint:'head'});
+for(const side of [-1,1]){box(.615*side,2.61,.0,.17,.29,.28,skin,{joint:'head'});box(.63*side,2.62,.148,.09,.14,.018,shade(skin,.9),{joint:'head'});}
+// Eyebrows, eyes, highlights, rosy cheeks
+for(const side of [-1,1]){const x=.255*side;box(x,2.73,.63,.27,.08,.02,hair,{joint:'head'});box(x,2.59,.635,.248,.28,.042,light,{joint:'head'});box(x+.02*side,2.58,.667,.151,.205,.035,eyes,{joint:'head'});box(x+.03*side,2.58,.698,.09,.135,.022,shadow,{joint:'head'});box(x-.03*side,2.64,.724,.063,.062,.022,light,{joint:'head'});box(x+.06*side,2.54,.721,.03,.032,.012,light,{joint:'head'});box(.445*side,2.37,.61,.16,.075,.018,shade(skin,.92),{joint:'head'});}
+box(0,2.44,.63,.15,.12,.11,shade(skin,.97),{joint:'head'});
+if(isGirl){
+ for(const side of [-1,1]){
+  box(side*.405,2.67,.652,.10,.035,.04,shade(hair,.88),{joint:'head',rz:-side*.25});
+  box(side*.435,2.705,.643,.055,.025,.028,shade(hair,.84),{joint:'head',rz:-side*.32});
+ }
+}
+// curved warm smile, dimensional lip pieces
+box(0,2.27,.617,.28,.123,.031,shadow,{joint:'head'});box(0,2.309,.64,.20,.032,.015,light,{joint:'head'});box(0,2.222,.638,.15,.028,.015,'#DB7773',{joint:'head'});for(const sx of [-1,1])box(sx*.155,2.316,.617,.043,.036,.018,shadow,{joint:'head'});
+// Main hair: crown and distinct cuts
+const hs=c.hairstyle;
+if(hs==='Cachos'){
+box(0,3.19,-.05,1.21,.22,1.04,hair,{joint:'head'});
+for(let row=0;row<2;row++)for(let i=0;i<6;i++){const x=-.56+i*.22;box(x,3.25+row*.17,.22-row*.10,.25,.24,.30,shade(hair,(i+row)%3===0?1.09:1),{joint:'head',rz:(i-2)*.045});}
+for(const side of [-1,1])for(let i=0;i<3;i++)box(.58*side,3.07-i*.15,.07,.23,.23,.40,shade(hair,i%2===0?1.02:.9),{joint:'head'});
+}else if(hs==='Curto'){
+box(0,3.20,-.04,1.2,.23,.98,hair,{joint:'head'});box(-.19,3.30,.25,.87,.2,.50,shade(hair,1.07),{joint:'head'});box(-.28,3.06,.46,.43,.25,.18,hair,{joint:'head'});for(const side of [-1,1])box(side*.56,3.04,0,.12,.32,.72,hair,{joint:'head'});
+}else if(hs==='Longo'){
+box(0,3.19,-.02,1.23,.25,1.0,hair,{joint:'head'});box(0,2.70,-.47,1.20,1.4,.27,shade(hair,.94),{joint:'head'});for(const side of [-1,1])box(.56*side,2.63,.13,.2,1.18,.72,hair,{joint:'head'});box(-.2,3.03,.48,.75,.23,.15,shade(hair,1.08),{joint:'head'});
+}else if(hs==='Espetado'){
+box(0,3.19,-.02,1.22,.18,1.0,hair,{joint:'head'});for(let i=0;i<5;i++)box(-.52+i*.255,3.36+(i%2)*.11,.04,.22,.33,.56,shade(hair,i%2?1.1:.95),{joint:'head',rz:(2-i)*.24});box(-.33,3.04,.46,.33,.23,.13,hair,{joint:'head'});
+}else{ // Tranças
+box(0,3.17,-.02,1.18,.25,1.02,hair,{joint:'head'});box(0,3.05,.40,.70,.20,.17,shade(hair,1.09),{joint:'head'});for(const side of [-1,1]){
+ box(.62*side,3.01,.37,.23,.27,.33,hair,{joint:'head'});
+ for(let i=0;i<5;i++)box(.71*side,2.85-i*.23,.32,.24,.24,.31,shade(hair,i%2?1.10:.94),{joint:'head',rz:side*(i%2?.07:-.05)});
+ box(.71*side,1.85,.33,.27,.09,.34,gold,{joint:'head'});
+}}
+// Small golden hair clip: independent from the hairstyle, hidden under hats.
+if(isGirl && c.accessory!=='Boné' && c.accessory!=='Fones'){
+ box(-.45,3.16,.472,.20,.11,.045,gold,{joint:'head'});box(-.45,3.16,.499,.055,.085,.02,'#FFFFFF',{joint:'head'});
+}
+// Accessory layer
+if(c.accessory==='Boné'){box(0,3.32,0,1.22,.26,1.10,shirt,{joint:'head'});box(0,3.18,.58,1.03,.11,.62,shade(shirt,.79),{joint:'head'});box(0,3.47,.12,.26,.06,.07,gold,{joint:'head'});}
+if(c.accessory==='Óculos'){for(const side of [-1,1]){const x=side*.255;box(x,2.6,.57,.34,.045,.05,dark,{joint:'head'});box(x,2.43,.57,.34,.045,.05,dark,{joint:'head'});for(const dx of [-.17,.17])box(x+dx,2.52,.57,.045,.19,.05,dark,{joint:'head'});}box(0,2.53,.57,.17,.05,.05,dark,{joint:'head'});}
+if(c.accessory==='Mochila'){box(0,1.54,-.46,.76,.91,.35,gold);box(0,1.75,-.65,.65,.06,.04,shade(gold,.7));box(0,1.26,-.66,.47,.25,.05,shade(gold,.85));for(const s of [-1,1]){box(s*.31,1.68,.30,.10,.64,.07,shade(gold,.78));}}
+if(c.accessory==='Fones'){for(const s of [-1,1]){box(s*.66,2.66,.025,.22,.53,.45,shirt,{joint:'head'});box(s*.74,2.65,.075,.12,.30,.27,dark,{joint:'head'});}box(0,3.40,-.06,1.3,.12,.54,shirt,{joint:'head'});}
+if(c.accessory==='Coroa'){box(0,3.47,-.035,1.14,.26,.82,gold,{joint:'head'});for(let i=-2;i<=2;i++)box(i*.23,3.68-(Math.abs(i)===1?.09:0),.11,.2,.24,.25,shade(gold,1.07),{joint:'head'});box(0,3.46,.385,.14,.14,.025,'#3A96DB',{joint:'head'});}
+}
+const faces=[[[4,5,6,7],[0,0,1]],[[1,0,3,2],[0,0,-1]],[[5,1,2,6],[1,0,0]],[[0,4,7,3],[-1,0,0]],[[7,6,2,3],[0,1,0]],[[0,1,5,4],[0,-1,0]]];
+function makeVertices(s,poseTime){const v=[];for(const [x,y,z] of [[-.5,-.5,-.5],[.5,-.5,-.5],[.5,.5,-.5],[-.5,.5,-.5],[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]]){
+let xx=x*s.w,yy=y*s.h,zz=z*s.d;if(s.rz){const a=s.rz;[xx,yy]=[xx*Math.cos(a)-yy*Math.sin(a),xx*Math.sin(a)+yy*Math.cos(a)];}xx+=s.x;yy+=s.y;zz+=s.z;
+if(s.joint==='arm'){const pX=.60*s.side,pY=2.02;const wave=poseTime>0?Math.sin(poseTime*7)*.16+2.35:0;const a=s.side*(poseTime>0?wave:Math.sin(performance.now()*.0011+s.side)*.04)+(s.side*.07);const dx=xx-pX,dy=yy-pY;[xx,yy]=[pX+dx*Math.cos(a)-dy*Math.sin(a),pY+dx*Math.sin(a)+dy*Math.cos(a)];}
+if(s.joint==='leg'&&poseTime>0){yy+=Math.max(0,Math.sin(poseTime*7))*.06;}
+if(s.joint==='head'&&!reduceMotion){const v=Math.sin(performance.now()*.0009)*.025;xx+=v;}
+v.push([xx,yy,zz]);}
+return v;}
+function viewport(){const rect=canvas.getBoundingClientRect(),nextDpr=Math.min(2,window.devicePixelRatio||1);if(rect.width!==w||rect.height!==h||nextDpr!==dpr){w=rect.width;h=rect.height;dpr=nextDpr;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);} }
+function projection(point){const [x,y,z]=point;let X=x*Math.cos(yaw)+z*Math.sin(yaw),Z=z*Math.cos(yaw)-x*Math.sin(yaw);const tilt=.22;const Y=(y-1.8)*Math.cos(tilt)-Z*Math.sin(tilt);const D=(y-1.8)*Math.sin(tilt)+Z*Math.cos(tilt);const perspective=7.8/(7.8-D);const scale=Math.min(w/(w<480?4.04:3.75),h/(w<480?4.57:4.40));return {x:w*.50+X*scale*perspective,y:h*.51-Y*scale*perspective,z:D,k:perspective};}
+function paintPoly(points,color){ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);for(let j=1;j<points.length;j++)ctx.lineTo(points[j].x,points[j].y);ctx.closePath();ctx.fillStyle=color;ctx.fill();}
+function render(time){if(disposed)return;viewport();ctx.clearRect(0,0,w,h);if(Math.abs(yaw-targetYaw)>.001)yaw+=(targetYaw-yaw)*.17;
+// Light-pool at ground level, beneath the avatar
+let ground=projection([0,.03,0]);ctx.save();ctx.translate(ground.x,ground.y+10);ctx.scale(1,.27);const grd=ctx.createRadialGradient(0,0,5,0,0,Math.min(w*.43,240));grd.addColorStop(0,'rgba(57,135,139,.24)');grd.addColorStop(1,'rgba(57,135,139,0)');ctx.fillStyle=grd;ctx.beginPath();ctx.arc(0,0,Math.min(w*.43,240),0,Math.PI*2);ctx.fill();ctx.restore();
+// 3D fixed toy stand
+const stageShapes=[{x:0,y:.015,z:0,w:2.66,h:.21,d:2.46,color:'#4BB999'},{x:0,y:.132,z:0,w:2.55,h:.09,d:2.35,color:'#DDFEF4'},{x:0,y:-.10,z:0,w:2.69,h:.09,d:2.49,color:'#257C8A'}];
+let all=[];let poseTime=celebrateUntil>time?(celebrateUntil-time)/1000:0;let bob=reduceMotion?0:Math.sin(time*.0015)*.026;let jump=poseTime>0?Math.max(0,Math.sin(poseTime*7))*.11:0;
+for(let i=0;i<stageShapes.length+shapes.length;i++){const s=i<3?stageShapes[i]:shapes[i-3];let vertices=makeVertices(s,poseTime);if(i>=3)vertices=vertices.map(([x,y,z])=>[x,y+bob+jump,z]);const pv=vertices.map(projection);for(const [idx,n] of faces){const view=[n[0]*Math.cos(yaw)+n[2]*Math.sin(yaw),n[1],n[2]*Math.cos(yaw)-n[0]*Math.sin(yaw)];const visible=view[2]*Math.cos(.22)+view[1]*Math.sin(.22);if(visible<.02)continue;const pts=idx.map(n=>pv[n]);const depth=pts.reduce((sum,p)=>sum+p.z,0)/4;const lit=Math.max(.48,Math.min(1.16,.71+Math.max(0,view[0]*-.5+view[1]*.56+view[2]*.56)*.34));all.push({pts,depth,color:shade(s.color,lit),type:i<3?'stage':'avatar'});}}
+all.sort((a,b)=>a.depth-b.depth);for(const face of all){paintPoly(face.pts,face.color);if(face.type==='avatar'){ctx.strokeStyle='rgba(22,52,71,.045)';ctx.lineWidth=.65;ctx.stroke();}}
+// floating sparkles subtly accompany animation, never block the avatar
+if(!reduceMotion){for(let i=0;i<6;i++){const t=time*.00035+i*2.3;const px=w*(.19+(i%3)*.31)+Math.sin(t)*8,py=h*(.16+Math.floor(i/3)*.48)+Math.cos(t*.83)*8;ctx.fillStyle=i%2?'rgba(255,202,48,.78)':'rgba(49,180,154,.56)';const r=2.6+i%3;ctx.beginPath();ctx.moveTo(px,py-r*2);ctx.lineTo(px+r*.48,py-r*.46);ctx.lineTo(px+r*2,py);ctx.lineTo(px+r*.48,py+r*.46);ctx.lineTo(px,py+r*2);ctx.lineTo(px-r*.48,py+r*.46);ctx.lineTo(px-r*2,py);ctx.lineTo(px-r*.48,py-r*.46);ctx.closePath();ctx.fill();}}
+requestAnimationFrame(render);}
+function mkButton(label,callback,selected=false,title=''){let b=document.createElement('button');b.type='button';b.className='swatch'+(selected?' selected':'');b.style.setProperty('--swatch',callback.color||'#fff');b.setAttribute('aria-label',title||label);b.setAttribute('aria-pressed',selected);b.title=title||label;b.onclick=callback.fn;return b;}
+function renderUI(){
+ for(const m of ['menino','menina'])document.getElementById('model-'+m).setAttribute('aria-pressed',String(c.model===m));
+ const stage=document.getElementById('avatar-stage');stage.dataset.model=c.model;
+ document.getElementById('avatar-character-label').textContent=c.model==='menina'?'Exploradora original':'Explorador original';
+ tabs.innerHTML='';for(const [id,label] of categories){const b=document.createElement('button');b.type='button';b.className='tab'+(tab===id?' active':'');b.textContent=label;b.setAttribute('aria-current',String(tab===id));b.onclick=()=>{tab=id;renderUI()};tabs.appendChild(b);}editor.innerHTML='';const addTitle=(s)=>{const p=document.createElement('p');p.className='subheading';p.textContent=s;editor.appendChild(p)};const colors=(field,title)=>{addTitle(title);const row=document.createElement('div');row.className='color-grid';palettes[field].forEach(([name,color],i)=>{row.appendChild(mkButton(name,{color,fn:()=>{c[field]=i;build();renderUI()}},c[field]===i,name));});editor.appendChild(row);};const tileSet=(values,field,title,hairstyle=false)=>{addTitle(title);let row=document.createElement('div');row.className='style-grid';values.forEach(([name,visual])=>{let btn=document.createElement('button');btn.type='button';btn.className='stylebtn'+(c[field]===name?' selected':'');btn.setAttribute('aria-pressed',c[field]===name);const el=document.createElement('span');if(hairstyle){el.className='glyph '+visual;}else{el.className='emoji';el.textContent=visual;}let l=document.createElement('span');l.textContent=name;btn.append(el,l);btn.onclick=()=>{c[field]=name;build();renderUI()};row.appendChild(btn)});editor.appendChild(row);};
+if(tab==='pele')colors('skin','Escolha seu tom de pele');if(tab==='cabelo'){tileSet(styles,'hairstyle','Qual penteado combina com você?',true);colors('hair','Cor do cabelo');}if(tab==='roupas'){tileSet(costumes,'outfit','Qual roupa você prefere?');colors('shirt','Cor da camiseta');colors('pants','Cor da calça');colors('shoes','Cor dos tênis');}if(tab==='olhos')colors('eyes','A cor dos seus olhos');if(tab==='extras')tileSet(accessories,'accessory','Escolha seu acessório');}
+let toastTimer=0;function showToast(msg){const toast=document.getElementById('toast');toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2500)}
+canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;canvas.classList.add('dragging');canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(dragging){targetYaw+=(e.clientX-lastX)*.012;lastX=e.clientX;}});function release(){dragging=false;canvas.classList.remove('dragging')}canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);
+canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){targetYaw+=e.key==='ArrowLeft'?-.22:.22;e.preventDefault()}});
+document.getElementById('turn-left').onclick=()=>targetYaw-=Math.PI/4;document.getElementById('turn-right').onclick=()=>targetYaw+=Math.PI/4;
+document.getElementById('celebrate').onclick=()=>{celebrateUntil=performance.now()+1900;showToast('🎉 Seu personagem está comemorando!')};
+function switchModel(model){
+ if(c.model===model)return;
+ profiles[c.model]={...c};c={...profiles[model],model};targetYaw=-.26;
+ build();renderUI();showToast(model==='menina'?'🌿 Sua exploradora está pronta!':'🌟 Seu explorador está pronto!');
+}
+document.getElementById('model-menino').addEventListener('click',()=>switchModel('menino'));
+document.getElementById('model-menina').addEventListener('click',()=>switchModel('menina'));
+document.getElementById('reset').onclick=()=>{c={...presets[c.model]};targetYaw=-.26;build();renderUI();showToast('Visual inicial restaurado!')};
+document.getElementById('randomize').onclick=()=>{for(const k of Object.keys(palettes))c[k]=Math.floor(Math.random()*palettes[k].length);c.hairstyle=styles[Math.floor(Math.random()*styles.length)][0];c.accessory=accessories[Math.floor(Math.random()*accessories.length)][0];c.outfit=costumes[Math.floor(Math.random()*costumes.length)][0];build();renderUI();celebrateUntil=performance.now()+1500;showToast('✦ Descobrimos uma nova combinação!')};
+document.getElementById('save').onclick=()=>{try{
+ profiles[c.model]={...c};localStorage.setItem('eduplay-avatar-demo-v3',JSON.stringify({version:3,selected:c.model,profiles}));
+ showToast('✓ Seu visual foi guardado neste navegador!');
+}catch(_){showToast('Seu navegador não permitiu salvar o visual.')}};
+document.getElementById('download').onclick=()=>{try{const a=document.createElement('a');a.download='crescer-brincando-avatar-'+c.model+'.png';a.href=canvas.toDataURL('image/png');a.click();showToast('Imagem do avatar preparada!')}catch(_){showToast('Não foi possível exportar a imagem.')}};
+build();renderUI();requestAnimationFrame(render);
+})();
+</script><script>
+(function(){let previous=0;function report(){const h=Math.ceil(document.body.scrollHeight);if(Math.abs(h-previous)>2){previous=h;window.parent.postMessage({kind:'avatar-resize',height:h}, location.origin === 'null' ? '*' : location.origin);}}
+new ResizeObserver(report).observe(document.body);window.addEventListener('load',report);window.addEventListener('resize',report);setTimeout(report,300);})();
+</script></body></html>
