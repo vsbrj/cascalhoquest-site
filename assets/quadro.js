@@ -56,6 +56,7 @@
   const list = byId('list');
   const add = byId('add');
   const print = byId('print');
+  const download = byId('download');
   const days = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
   const limit = 6;
   let items = [];
@@ -120,6 +121,7 @@
     });
     byId('body').replaceChildren(...rows);
     print.disabled = !items.length;
+    if (download) download.disabled = !items.length;
   }
 
   function render(message = '') {
@@ -229,6 +231,114 @@
     markReady();
     window.cbEvent?.('impressao_solicitada');
     window.print();
+  });
+
+  // A folha é desenhada localmente; o PDF contém uma imagem A4 de alta resolução.
+  // O modo de impressão original continua disponível para texto selecionável.
+  function pdfFromJpeg(jpeg, width, height) {
+    const parts = [];
+    let offset = 0;
+    const starts = [0];
+    const addPart = part => { parts.push(part); offset += typeof part === 'string' ? part.length : part.byteLength; };
+    const object = (id, body) => { starts[id] = offset; addPart(id + ' 0 obj\n' + body + '\nendobj\n'); };
+    addPart('%PDF-1.4\n');
+    object(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    object(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+    object(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+    starts[4] = offset;
+    addPart('4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + width + ' /Height ' + height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg.byteLength + ' >>\nstream\n');
+    addPart(jpeg); addPart('\nendstream\nendobj\n');
+    const draw = 'q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n';
+    object(5, '<< /Length ' + draw.length + ' >>\nstream\n' + draw + 'endstream');
+    const xref = offset;
+    addPart('xref\n0 6\n0000000000 65535 f \n' + starts.slice(1).map(n => String(n).padStart(10, '0') + ' 00000 n \n').join('') +
+      'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+
+  function buildPdf() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1190; canvas.height = 1684;
+    const c = canvas.getContext('2d');
+    if (!c) throw new Error('Canvas indisponível');
+    const ink = '#113d36', green = '#086a4c', soft = '#e6f5eb';
+    c.fillStyle = '#fff'; c.fillRect(0, 0, 1190, 1684);
+    const text = (value, x, y, size = 28, bold = false, color = ink) => {
+      c.font = (bold ? '700 ' : '400 ') + size + 'px Arial, sans-serif';
+      c.fillStyle = color; c.textBaseline = 'top'; c.fillText(value, x, y);
+    };
+    const wrapped = (value, x, y, maxWidth, size, lineHeight) => {
+      c.font = '700 ' + size + 'px Arial, sans-serif';
+      let line = '', baseline = y;
+      for (const char of value) {
+        if (line && c.measureText(line + char).width > maxWidth) {
+          text(line.trimEnd(), x, baseline, size, true); baseline += lineHeight; line = '';
+        }
+        line += char;
+      }
+      if (line) text(line.trimEnd(), x, baseline, size, true);
+    };
+    const border = (x, y, w, h) => { c.strokeStyle = '#9dbcb0'; c.lineWidth = 2; c.strokeRect(x, y, w, h); };
+    c.fillStyle = green; c.fillRect(60, 58, 1070, 22);
+    text('MISSÃO CRESCER', 64, 102, 24, true, green);
+    text(byId('name').textContent, 64, 151, 51, true);
+    text('Semana de ____ / ____ a ____ / ____', 64, 228, 28);
+    const week = days.slice(0, byId('weekend').checked ? 7 : 5);
+    const x = 64, y = 300, total = 1062, first = 460, col = (total - first) / week.length;
+    const header = 70, rowH = 120;
+    c.fillStyle = soft; c.fillRect(x, y, total, header);
+    border(x, y, first, header); text('Combinado', x + 16, y + 22, 27, true);
+    week.forEach((day, j) => {
+      const left = x + first + j * col;
+      border(left, y, col, header); text(day.slice(0, 3), left + 10, y + 22, 25, true);
+    });
+    items.forEach((item, i) => {
+      const top = y + header + i * rowH;
+      if (i % 2 === 1) { c.fillStyle = '#f8fbf8'; c.fillRect(x, top, total, rowH); }
+      border(x, top, first, rowH);
+      wrapped(item.text.trim(), x + 16, top + 16, first - 32, 25, 30);
+      week.forEach((day, j) => {
+        const left = x + first + j * col, bx = left + (col - 36) / 2, by = top + (rowH - 36) / 2;
+        border(left, top, col, rowH); border(bx, by, 36, 36);
+        if (item.checks.has(day)) {
+          c.strokeStyle = green; c.lineWidth = 5; c.beginPath();
+          c.moveTo(bx + 6, by + 19); c.lineTo(bx + 15, by + 28); c.lineTo(bx + 31, by + 8); c.stroke();
+        }
+      });
+    });
+    let bottom = y + header + items.length * rowH + 36;
+    text('Um dia em branco pode ser folga ou mudança de planos.', 64, bottom, 25);
+    bottom += 60; text('No fim da semana, conversem:', 64, bottom, 34, true, green);
+    for (const question of ['O que ficou mais fácil de lembrar?', 'Em que parte ainda precisamos de ajuda?', 'Qual combinado vamos manter ou mudar?']) {
+      bottom += 70; text(question, 64, bottom, 26); c.strokeStyle = '#9dbcb0'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(64, bottom + 42); c.lineTo(1126, bottom + 42); c.stroke();
+    }
+    text('missaocrescer.com.br • ferramentas gratuitas para famílias', 64, 1600, 23, false, green);
+    const data = canvas.toDataURL('image/jpeg', .94).split(',')[1];
+    if (!data) throw new Error('Não foi possível criar a folha');
+    const jpeg = Uint8Array.from(atob(data), char => char.charCodeAt(0));
+    return pdfFromJpeg(jpeg, canvas.width, canvas.height);
+  }
+
+  download?.addEventListener('click', () => {
+    const status = byId('download-status');
+    const empty = items.findIndex(item => !item.text.trim());
+    if (!items.length || empty !== -1) {
+      status.textContent = 'Preencha ou remova os combinados em branco antes de baixar.';
+      if (empty !== -1) list.children[empty].querySelector('input').focus();
+      return;
+    }
+    try {
+      const url = URL.createObjectURL(buildPdf());
+      const link = document.createElement('a');
+      link.href = url; link.download = 'missao-crescer-quadro-de-rotina.pdf';
+      document.body.append(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      markReady();
+      status.textContent = 'PDF gerado. Confira os downloads do seu navegador.';
+    } catch (error) {
+      status.textContent = 'Não foi possível gerar o PDF neste aparelho. Use a opção Imprimir.';
+    }
   });
 
   render();
