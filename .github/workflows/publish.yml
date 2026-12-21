@@ -1,4 +1,4 @@
-name: Validar e publicar Crescer Brincando
+name: Validar e publicar Missão Crescer
 
 on:
   pull_request:
@@ -18,22 +18,24 @@ jobs:
       - name: Validar páginas, metadados e referências locais
         run: python3 scripts/validate.py
       - name: Conferir demonstração e quadro em duas larguras de tela
-        run: python3 scripts/smoke.py
+        run: |
+          python3 scripts/smoke.py
+          python3 scripts/smoke.py --legacy
       - name: Preparar site
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_CUSTOM_DOMAIN_READY == 'true'
         run: |
           mkdir -p site
           cp index.html sitemap.xml robots.txt site/
           cp -R assets guias tarefas-infantis-por-idade recompensas-para-criancas aplicativo-de-tarefas-infantis avatar quadro-de-rotina rotina-antes-da-escola tempo-de-tela educacao-financeira-infantil site/
           touch site/.nojekyll
       - name: Gerar artefato
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_CUSTOM_DOMAIN_READY == 'true'
         uses: actions/upload-pages-artifact@v4
         with:
           path: site
   publish:
     needs: validate
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_CUSTOM_DOMAIN_READY == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
