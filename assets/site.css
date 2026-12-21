@@ -254,3 +254,9 @@ iframe {display:block;width:100%;border:none}
   body:has(#acordo:not([hidden])) .guide>:not(#acordo),#acordo :is(label,button,#ideia) {display:none}
   #acordo:after {content:"Missão combinada ___________________________________";display:block;margin-top:2em}
 }
+
+.mc-consent {position:fixed;z-index:50;bottom:12px;left:12px;width:min(430px,100% - 24px);max-height:85vh;overflow:auto;padding:16px;background:white;color:#113d36;border:1px solid #c6dcd1;border-radius:14px;box-shadow:0 5px 24px #113d3633;font-size:15px;line-height:1.4}
+.mc-consent p {margin:5px 0 10px;font-size:inherit}
+.mc-consent button {border-radius:8px;background:#12563c;color:white;padding:10px;border:0;font:inherit;cursor:pointer;margin-top:4px}
+.mc-settings {display:block;color:white;background:none;border:0;text-decoration:underline;font:inherit;font-size:.92rem;padding:0;margin-top:10px;cursor:pointer}
+@media print {.mc-consent,.mc-settings {display:none!important}}

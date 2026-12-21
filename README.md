@@ -1,6 +1,6 @@
 # Missão Crescer
 
-Site de apresentação do aplicativo em desenvolvimento. A demonstração e as ferramentas são gratuitas e funcionam no navegador. Não há cadastro, lista de espera, pagamentos ou envio de dados para serviços de marketing.
+Site de apresentação do aplicativo em desenvolvimento. A demonstração e as ferramentas são gratuitas e funcionam no navegador. Não há cadastro, lista de espera, pagamentos ou anúncios.
 
 [Abrir o site](https://missaocrescer.com.br/) · [Quadro semanal](https://missaocrescer.com.br/quadro-de-rotina/) · [Avatar](https://missaocrescer.com.br/avatar/)
 
@@ -27,9 +27,9 @@ O endereço canônico planejado é `https://missaocrescer.com.br/` na raiz do ho
 
 ## Privacidade e avaliação
 
-O evento local `cb:acao` serve para acompanhar um teste de uso no próprio navegador. Sua carga contém o nome da ação e o canal de origem de uma lista restrita. O site não armazena esses eventos, não lê a lista de contatos e não envia as edições do quadro. O compartilhamento depende de uma ação do visitante e usa somente o novo endereço canônico. O canal UTM é lido da URL da página atual (sem persistência entre páginas). A chave interna de salvamento de avatar e a interface de eventos foram mantidas; dados locais do domínio antigo não podem ser lidos pelo domínio novo.
+O evento local `cb:acao` serve para acompanhar um teste de uso no próprio navegador. Sua carga contém o nome da ação e o canal de origem de uma lista restrita. Somente após consentimento do responsável, o GA4 recebe visualizações e nomes de ações de uma lista fechada. A tag não é carregada no estúdio incorporado. A escolha pode ser alterada no rodapé. Não há envio de edições ou contatos. O compartilhamento depende de uma ação do visitante e usa somente o novo endereço canônico. O canal UTM é lido da URL da página atual (sem persistência entre páginas). A chave interna de salvamento de avatar e a interface de eventos foram mantidas; dados locais do domínio antigo não podem ser lidos pelo domínio novo.
 
-Para avaliar o percurso em sessões acompanhadas, diferencie clique na demonstração, início, aprovação, conclusão, acesso ao quadro, primeira marcação ou pedido válido de impressão e solicitação de impressão. O pedido de impressão não confirma que o PDF foi salvo. Não há contagem automática de visitas, pessoas ou assinaturas.
+Para avaliar o percurso em sessões acompanhadas, diferencie clique na demonstração, início, aprovação, conclusão, acesso ao quadro, primeira marcação ou pedido válido de impressão e solicitação de impressão. O pedido de impressão não confirma que o PDF foi salvo. Os relatórios de visitas cobrem somente quem aceita a medição. Não há confirmação de assinatura.
 
 ## Recursos
 
