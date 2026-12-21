@@ -63,11 +63,7 @@ for page in [ROOT / "index.html", *ROOT.glob("*/index.html"), ROOT / "assets/est
     pages[path] = parser
     assert {"html", "head", "title", "body"} <= set(parser.tags), path
     assert not re.search(r"CascalhoQuest|CascalhoPlay|crescerbrincando\.com\.br|vsbrj\.github\.io|crescer-brincando-avatar", content, re.I), path
-    # O nome anterior só é permitido como alias de transição, nunca como logotipo ou título.
-    brand_content = re.sub(r'"alternateName": "Crescer Brincando"', '', content)
-    if path == "index.html":
-        brand_content = re.sub(r'<details><summary>O Missão Crescer é o antigo Crescer Brincando\?</summary>.*?</details>', '', brand_content)
-    assert OLD_BRAND not in brand_content and "Crescer <b>Brincando</b>" not in brand_content, path
+    assert OLD_BRAND.casefold() not in content.casefold() and "Crescer <b>Brincando</b>" not in content, path
     if path == "assets/estudio.html":
         assert parser.meta["robots"] == "noindex"
         assert BRAND in content and parser.canonical is None
@@ -131,7 +127,7 @@ for path, parser in pages.items():
     graph = parser.schemas[0]["@graph"]
     assert graph[0]["@type"] == "Organization" and graph[2]["@type"] == "WebSite"
     for node in (graph[0], graph[2]):
-        assert node["name"] == BRAND and node["alternateName"] == OLD_BRAND, path
+        assert node["name"] == BRAND, path
         assert node["url"] == BASE and node["@id"].startswith(BASE + "#"), path
     assert graph[0]["logo"].startswith(BASE), path
     assert graph[1]["publisher"]["@id"] == graph[0]["@id"], path

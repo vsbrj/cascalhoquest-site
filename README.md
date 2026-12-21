@@ -16,7 +16,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Abra [a cópia local](http://127.0.0.1:8000/). O teste de interface requer Google Chrome ou Chromium na busca de executáveis e usa um servidor local temporário. O GitHub Actions valida cada pull request e publica apenas após as verificações na branch `main`. O workflow consulta o domínio configurado no Pages e mantém as URLs públicas anteriores no artefato enquanto não houver associação. Só o HTML público, os diretórios das páginas, os recursos, o sitemap e o arquivo de rastreamento entram no pacote.
 
-O endereço canônico planejado é `https://missaocrescer.com.br/` na raiz do host. A navegação e os recursos continuam relativos para funcionar também em uma cópia na subpasta anterior. O GitHub Pages é publicado por Actions; a associação do domínio é feita em Settings → Pages e não por um arquivo CNAME no repositório. Consulte [o roteiro de migração](docs/migracao-missao-crescer.md) antes de habilitar a publicação.
+O endereço canônico é `https://missaocrescer.com.br/` na raiz do host. A navegação e os recursos continuam relativos para funcionar também em uma cópia na subpasta anterior. O GitHub Pages é publicado por Actions; a associação do domínio é feita em Settings → Pages e não por um arquivo CNAME no repositório. Consulte [o roteiro de migração](docs/migracao-missao-crescer.md) para verificar a publicação.
 
 ## Páginas e testes manuais
 
