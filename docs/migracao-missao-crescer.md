@@ -2,7 +2,11 @@
 
 Roteiro de publicação aprovado em 21/12/2026.
 
-## Diagnóstico
+## Ativação em 21/12/2026
+
+O GitHub Pages confirmou a associação de `missaocrescer.com.br`, a verificação DNS e o HTTPS obrigatório. Para uma republicação completa, iniciar uma **nova execução** em Actions → Run workflow na main. Repetir a etapa de preparação na mesma execução pode criar dois artefatos `github-pages` e impedir a publicação. Validar o resultado no job discovery antes de distribuir os links.
+
+## Diagnóstico anterior à ativação
 
 - Base auditada: `main`, commit `5de155fa43951cb9a632e015fc4587be061926bd` (17/12/2026). Site estático com GitHub Actions e 10 páginas indexáveis. O estúdio incorporado é noindex.
 - Consulta pública Google Public DNS em 21/12/2026: NS `boyd.ns.cloudflare.com.` e `pola.ns.cloudflare.com.`; A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; AAAA `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`; `www` CNAME `vsbrj.github.io.`. TTL público dos A/AAAA/CNAME: 300 s. Os valores coincidem com os recomendados pelo GitHub Pages. MX: `0 .` (null MX, não anunciado para recebimento de e-mail). Não alterar MX/TXT ou configurar e-mail nesta entrega.
