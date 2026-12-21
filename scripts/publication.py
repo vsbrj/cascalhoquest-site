@@ -32,6 +32,7 @@ def verify_legacy():
         parser.feed(page)
         assert parser.canonical == parser.og_url == url and "Missão Crescer" in page
         print("OK", url)
+    return True
 
 
 if __name__ == "__main__":
