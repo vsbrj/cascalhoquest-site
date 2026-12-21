@@ -1,0 +1,45 @@
+"""Publicar com URLs da origem realmente associada ao projeto no Pages."""
+from pathlib import Path
+import sys
+from urllib.request import urlopen
+
+BASE = "https://missaocrescer.com.br/"
+LEGACY = "https://vsbrj.github.io/cascalhoquest-site/"
+
+
+def prepare(host, folder):
+    if host == "missaocrescer.com.br":
+        with urlopen(BASE, timeout=15) as response:
+            if response.status != 200 or response.geturl() != BASE or b'id="demonstracao"' not in response.read():
+                raise RuntimeError("Verifique o site e HTTPS antes de publicar")
+        return
+    if host:
+        raise ValueError("Domínio inesperado no Pages")
+    print("Pages sem domínio próprio. Manter URLs do projeto até a associação.")
+    for path in [*folder.rglob("index.html"), folder/"robots.txt", folder/"sitemap.xml"]:
+        path.write_text(path.read_text().replace(BASE, LEGACY))
+
+
+def verify_legacy():
+    from discovery import fetch, locations, Head
+    urls = locations(Path("sitemap.xml").read_text())
+    expected = [url.replace(BASE, LEGACY) for url in urls]
+    assert locations(fetch(LEGACY+"sitemap.xml")) == expected
+    assert LEGACY+"sitemap.xml" in fetch(LEGACY+"robots.txt")
+    for url in expected:
+        parser = Head()
+        page = fetch(url)
+        parser.feed(page)
+        assert parser.canonical == parser.og_url == url and "Missão Crescer" in page
+        print("OK", url)
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "prepare":
+        prepare(sys.argv[2], Path("site"))
+    elif sys.argv[1] == "verify-legacy":
+        from discovery import retry
+        if not retry(verify_legacy):
+            sys.exit("Verifique a publicação temporária no Pages")
+    else:
+        sys.exit("Operação desconhecida")

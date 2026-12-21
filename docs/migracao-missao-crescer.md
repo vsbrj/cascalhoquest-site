@@ -1,6 +1,6 @@
 # Migração controlada: Missão Crescer
 
-**Proposta para revisão — 21/12/2026 — sem publicação ou alterações de infraestrutura.**
+Roteiro de publicação aprovado em 21/12/2026.
 
 ## Diagnóstico
 
@@ -43,10 +43,10 @@ O redirecionamento servidor-a-servidor é responsabilidade do GitHub Pages após
 ## Roteiro de corte (somente após aprovação)
 
 1. Registrar baseline dos relatórios Search Console/Bing, sitemaps, cliques/impressões por página e URL antiga; guardar configuração Pages e zona DNS (sem expor tokens).
-2. Revisar o PR e confirmar que testes CI passaram. Manter `PAGES_CUSTOM_DOMAIN_READY` ausente ou diferente de `true`. Fazer merge autorizado; o workflow ficará impedido de publicar enquanto a variável não for habilitada.
+2. Revisar o PR e confirmar que testes CI passaram. Ao fazer merge, o workflow publica a marca no endereço ativo. Sem domínio associado, somente o artefato mantém URLs antigas. Se houver outro domínio ou falhar a validação HTTPS da nova origem, a publicação para antes do deploy.
 3. Em GitHub → Settings do usuário → Pages, verificar domínio por TXT _github-pages-challenge-vsbrj conforme o valor gerado pelo GitHub; não inventar valor. Manter TXT de verificação. Revisar DNS Cloudflare e não usar proxy/wildcard. Manter registros de e-mail independentes (iCloud+, se configurado futuramente).
 4. Em [Settings → Pages do repositório](https://github.com/vsbrj/cascalhoquest-site/settings/pages), confirmar Source GitHub Actions, associar `missaocrescer.com.br` como Custom domain. Aguardar DNS check, emissão do certificado, habilitar Enforce HTTPS. A associação pode redirecionar as URLs antigas antes da publicação; fazer em janela controlada, sem anunciar o domínio até validação. Não alterar outros sites do usuário.
-5. Só então definir a variável de repositório **PAGES_CUSTOM_DOMAIN_READY=true** em Settings → Secrets and variables → Actions → Variables; executar manualmente o workflow em `main`. A partir daí, a automação de publicação normal em main é retomada.
+5. Após a associação, executar o workflow manualmente em `main` para publicar todas as URLs novas.
 6. Validar a etapa discovery: 10/10 canônicas, sitemap e robots na raiz, ausência de bloqueio por meta/X-Robots-Tag, 301/308 para as 10 antigas e 10 www, parâmetros. Confirmar também HTTP → HTTPS, site com e sem www, imagens, fontes, compartilhamento e deep links em mobile. Não anunciar se qualquer item falhar. Subir novamente após corrigir (a etapa discovery apenas diagnostica; não reverte).
 7. Verificar nova propriedade de domínio no Google Search Console pelo TXT, enviar o sitemap novo, inspecionar as 10 URLs. Manter propriedade anterior e observar cobertura. **Não usar Change of Address para todo vsbrj.github.io**: origem é apenas a subpasta de um host potencialmente compartilhado; a ferramenta é restrita a propriedades de domínio/subdomínio. Usar redirecionamentos, inspeção e sitemap novo. Adicionar/verificar o domínio no Bing Webmaster Tools; enviar sitemap. Conferir regras e citações quando o relatório estiver disponível.
 8. Atualizar links de bios, materiais, QR codes, assinaturas, campanhas, postagens fixadas e documentação/segundo cérebro após validação. Evitar distribuir links antes do go-live.
@@ -68,7 +68,7 @@ UTM é lida localmente no ingresso de cada página; não há persistência entre
 
 ## Rollback
 
-Antes de divulgar o domínio: se teste falhar, interromper publicidade/campanhas, remover ou mudar a variável de deploy para false e corrigir. A variável **não** retira uma publicação existente. Se for preciso voltar a servir o conteúdo antigo, reverter o commit de migração e publicar o snapshot anterior somente após restaurar a configuração anterior de Pages; avaliar DNS junto com o titular para não deixar registros apontando para Pages sem domínio associado (risco de takeover). Não deixar sitemap e canônicas contraditórios. Se a migração já estiver indexada, preferir corrigir no novo domínio em vez de reverter às pressas, preservar o domínio registrado e seus redirects. Não fazer rollback automático, que poderia afetar outros serviços.
+Antes de divulgar o domínio: se teste falhar, interromper publicidade/campanhas, suspender novos deploys e corrigir. Se for preciso voltar a servir o conteúdo antigo, reverter o commit de migração e publicar o snapshot anterior somente após restaurar a configuração anterior de Pages; avaliar DNS junto com o titular para não deixar registros apontando para Pages sem domínio associado (risco de takeover). Não deixar sitemap e canônicas contraditórios. Se a migração já estiver indexada, preferir corrigir no novo domínio em vez de reverter às pressas, preservar o domínio registrado e seus redirects. Não fazer rollback automático, que poderia afetar outros serviços.
 
 ## Referências técnicas
 
