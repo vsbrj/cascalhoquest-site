@@ -147,3 +147,10 @@
   .q-paper h3 { margin-top: 5mm; font-size: 15pt; }
   .q-question { font-size: 12pt; padding: 2mm 0 7mm; }
 }
+
+.q-models { margin-bottom: 22px; }
+.q-models > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.q-models a { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; background: white; text-decoration: none; font-size: .92rem; }
+.q-models a:hover { border-color: var(--green); }
+.q-page #q-download { font-size: 1rem; font-weight: 850; color: white; background: var(--green); width: 100%; justify-content: center; margin-top: 10px; }
+@media print { .q-models { display: none !important; } }
