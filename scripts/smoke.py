@@ -1,4 +1,4 @@
-"""Percorre a cópia local do site em subpasta com o Chrome do runner, sem instalar pacotes."""
+"""Percorre a cópia local do site na raiz ou subpasta anterior com o Chrome do runner, sem instalar pacotes."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -8,14 +8,17 @@ from tempfile import TemporaryDirectory
 from threading import Thread
 from urllib.parse import urlsplit
 import re
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PREFIX = "/cascalhoquest-site/"
+PREFIX = "/cascalhoquest-site/" if "--legacy" in sys.argv else "/"
 TEST = r"""<!doctype html><meta charset="utf-8"><body><output>Pendente</output>
 <script>
 const output = document.querySelector('output');
-const pages = ['', 'quadro-de-rotina/?rotina=tela&itens=101', 'rotina-antes-da-escola/',
+const prefix = '__SITE_PREFIX__';
+const base = 'https://missaocrescer.com.br/';
+const pages = ['', '?utm_source=instagram', 'quadro-de-rotina/?rotina=tela&itens=101', 'rotina-antes-da-escola/',
                'tempo-de-tela/', 'educacao-financeira-infantil/', 'avatar/', 'guias/', 'tarefas-infantis-por-idade/',
                'recompensas-para-criancas/', 'aplicativo-de-tarefas-infantis/',
                'quadro-de-rotina/?rotina=noite&faixa=0&objetivo=casa'];
@@ -43,6 +46,8 @@ function exercise(frame) {
   };
 
   get('h1');
+  check(get('.brand').textContent.trim() === 'Missão Crescer', 'Marca incorreta');
+  check(get('link[rel=canonical]').href.startsWith(base), 'Canônica antiga');
   fits();
   if (frame.dataset.page === '') {
     if (frame.width === '360') {
@@ -71,7 +76,7 @@ function exercise(frame) {
     click('#save-coins');
     get('#result');
     const board = new URL(get('#levar').href);
-    check(board.pathname === '/cascalhoquest-site/quadro-de-rotina/' &&
+    check(board.pathname === prefix + 'quadro-de-rotina/' &&
           board.searchParams.get('rotina') === 'tela' && board.searchParams.get('itens') === '101',
           'O quadro perdeu a seleção da demonstração');
     click('#cenarios [data-mode="escola"]');
@@ -82,6 +87,17 @@ function exercise(frame) {
     click('#approve');
     get('#result');
     check(!all('#spend').length, 'Oferta de gasto com moedas desativadas');
+  } else if (frame.dataset.page === '?utm_source=instagram') {
+    let detail;
+    doc.addEventListener('cb:acao', e => { detail = e.detail; });
+    frame.contentWindow.cbEvent('inicio_demo_escola');
+    check(detail.name === 'inicio_demo_escola' && detail.channel === 'instagram', 'Canal UTM alterado');
+    let shared;
+    Object.defineProperty(frame.contentWindow.navigator, 'share', {
+      value: payload => { shared = payload; return Promise.resolve(); }, configurable: true
+    });
+    click('.share');
+    check(shared.url === base && shared.title.includes('Missão Crescer'), 'Link compartilhado incorreto');
   } else if (frame.dataset.page.includes('rotina=noite')) {
     check(get('#q-age').value === '0' && get('#q-goal').value === 'casa' &&
           get('#q-times [value=noite]').checked, 'Modelo incorreto');
@@ -140,7 +156,7 @@ for (const width of [360, 1280]) {
     frame.width = width;
     frame.height = 800;
     frame.dataset.page = page;
-    frame.src = '/cascalhoquest-site/' + page;
+    frame.src = prefix + page;
     document.body.append(frame);
   }
 }
@@ -156,7 +172,7 @@ window.addEventListener('load', async () => {
   }
   output.textContent = 'OK';
 });
-</script>""".encode()
+</script>""".replace("__SITE_PREFIX__", PREFIX).encode()
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -212,7 +228,7 @@ def main():
             status = re.search(r"<output>(.*?)</output>", result.stdout, re.S)
             if result.returncode or not status or status[1] != "OK":
                 raise SystemExit(status[1] if status else result.stderr[-1500:] or "Chrome sem resposta")
-            print("Chrome: dez páginas, demonstração e quadro verificados em 360 e 1280 px.")
+            print("Chrome: dez páginas, funil, UTM, compartilhamento e quadro verificados em 360 e 1280 px.")
             pdf = Path(profile) / "quadro.pdf"
             run([
                 chrome, "--headless", "--disable-gpu", "--no-first-run", "--no-pdf-header-footer",

@@ -1,4 +1,4 @@
-"""Verifica as páginas e seus links no mesmo caminho usado no GitHub Pages."""
+"""Verifica a migração da marca, metadados e links no domínio canônico."""
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -7,7 +7,10 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://vsbrj.github.io/cascalhoquest-site/"
+BASE = "https://missaocrescer.com.br/"
+BRAND = "Missão Crescer"
+OLD_BRAND = "Crescer Brincando"
+OLD_URL = "https://vsbrj.github.io/cascalhoquest-site/"
 
 
 class SiteParser(HTMLParser):
@@ -59,13 +62,25 @@ for page in [ROOT / "index.html", *ROOT.glob("*/index.html"), ROOT / "assets/est
     path = page.relative_to(ROOT).as_posix()
     pages[path] = parser
     assert {"html", "head", "title", "body"} <= set(parser.tags), path
-    assert not re.search(r"CascalhoQuest|CascalhoPlay|crescerbrincando\.com\.br", content.replace(BASE, ""), re.I), path
+    assert not re.search(r"CascalhoQuest|CascalhoPlay|crescerbrincando\.com\.br|vsbrj\.github\.io|crescer-brincando-avatar", content, re.I), path
+    # O nome anterior só é permitido como alias de transição, nunca como logotipo ou título.
+    brand_content = re.sub(r'"alternateName": "Crescer Brincando"', '', content)
+    if path == "index.html":
+        brand_content = re.sub(r'<details><summary>O Missão Crescer é o antigo Crescer Brincando\?</summary>.*?</details>', '', brand_content)
+    assert OLD_BRAND not in brand_content and "Crescer <b>Brincando</b>" not in brand_content, path
     if path == "assets/estudio.html":
         assert parser.meta["robots"] == "noindex"
+        assert BRAND in content and parser.canonical is None
         continue
     expected = BASE + path.removesuffix("index.html")
     assert parser.tags.count("h1") == 1, path
-    assert parser.meta["description"] and parser.meta["og:title"], path
+    assert parser.meta["description"] and BRAND in parser.meta["og:title"], path
+    assert parser.meta["application-name"] == parser.meta["og:site_name"] == BRAND, path
+    assert "Missão <b>Crescer</b>" in content, path
+    for attr in ("title", "description", "image", "image:alt"):
+        assert parser.meta["twitter:" + attr] == parser.meta["og:" + attr], (path, attr)
+    assert parser.meta["twitter:card"] == "summary_large_image", path
+    assert parser.meta["og:image"].startswith(BASE), path
     assert parser.canonical == parser.meta["og:url"] == expected, path
     assert parser.schemas[0]["@graph"][1]["url"] == expected, path
     parser.references.append(parser.meta["og:image"])
@@ -88,7 +103,10 @@ for css in (ROOT / "assets").glob("*.css"):
 
 locations = [n.text for n in ElementTree.parse(ROOT/"sitemap.xml").findall(".//{*}loc")]
 assert sorted(locations) == sorted(p.canonical for p in pages.values() if p.canonical)
-assert "Sitemap: " + BASE + "sitemap.xml" in (ROOT/"robots.txt").read_text()
+assert len(locations) == 10 and len(set(locations)) == 10, locations
+assert all(url.startswith(BASE) for url in locations)
+assert (ROOT/"robots.txt").read_text().strip() == "User-agent: *\nAllow: /\nSitemap: " + BASE + "sitemap.xml"
+assert OLD_URL not in (ROOT/"sitemap.xml").read_text()
 print(f"{len(locations)} páginas, estúdio, arquivos locais, âncoras, metadados e sitemap validados.")
 
 # O conteúdo público precisa ser descoberto por links HTML sem execução de scripts.
@@ -111,7 +129,16 @@ for path, parser in pages.items():
     if not parser.canonical:
         continue
     graph = parser.schemas[0]["@graph"]
-    assert graph[2]["@type"] == "WebSite"
+    assert graph[0]["@type"] == "Organization" and graph[2]["@type"] == "WebSite"
+    for node in (graph[0], graph[2]):
+        assert node["name"] == BRAND and node["alternateName"] == OLD_BRAND, path
+        assert node["url"] == BASE and node["@id"].startswith(BASE + "#"), path
+    assert graph[0]["logo"].startswith(BASE), path
+    assert graph[1]["publisher"]["@id"] == graph[0]["@id"], path
+    assert graph[1]["@id"] == parser.canonical + "#conteudo", path
+    if graph[1]["@type"] == "Article":
+        assert graph[1]["author"]["@id"] == graph[0]["@id"] and graph[1]["datePublished"] == "2026-12-17", path
+    assert graph[1]["image"] == parser.meta["og:image"], path
     assert graph[1]["isPartOf"]["@id"] == graph[2]["@id"]
     if path != "index.html":
         trail = graph[3]["itemListElement"]
