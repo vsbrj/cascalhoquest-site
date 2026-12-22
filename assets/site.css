@@ -260,3 +260,24 @@ iframe {display:block;width:100%;border:none}
 .mc-consent button {border-radius:8px;background:#12563c;color:white;padding:10px;border:0;font:inherit;cursor:pointer;margin-top:4px}
 .mc-settings {display:block;color:white;background:none;border:0;text-decoration:underline;font:inherit;font-size:.92rem;padding:0;margin-top:10px;cursor:pointer}
 @media print {.mc-consent,.mc-settings {display:none!important}}
+.p1-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.p1-steps>div,.p1-call{background:white;border:1px solid #c8e2d4;border-radius:18px;padding:16px}
+.p1-steps i{display:block;background:var(--img) var(--x) var(--y)/500% 200% no-repeat;width:105px;height:105px;margin:0 auto 10px}
+.guide .p1-steps p{font-size:1rem;margin:6px 0 0}
+.p1-call{border-left:6px solid var(--sun);margin-block:16px}
+.p1-call strong,.p1-steps strong{font:600 1.2rem/1.2 var(--round)}
+.p1-call a{font-weight:800;color:var(--green)}
+@media(max-width:660px){.p1-steps{grid-template-columns:1fr}.p1-steps i{float:left;margin:0 12px 4px 0;width:76px;height:76px}}
+.paper-models{scroll-margin-top:80px;background:white;padding:clamp(12px,2vw,24px);border:2px solid var(--green);border-radius:20px;margin-bottom:24px}
+.paper-models summary{font:600 1.3rem var(--round);cursor:pointer;color:var(--green)}
+.q-page .paper-models p{font-size:.95rem;margin:12px 0}
+.paper-models a{color:var(--green)}
+.paper-grid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2fr);gap:18px;align-items:start}
+#kit-edit-lines{max-height:420px;overflow:auto;padding:8px 5px}
+#kit-edit-lines label{display:flex;align-items:center;gap:6px;margin:6px 0}
+#kit-edit-lines canvas{width:42px;height:42px}
+#kit-land{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+#kit-land-pdf{width:100%;margin-top:8px;justify-content:center;border:none;color:var(--ink);font-weight:850}
+@media screen{.q-page .kit-jump{grid-template-columns:1fr 1fr 1fr 1.2fr}}
+@media(max-width:760px){.paper-grid{grid-template-columns:minmax(0,1fr)}#kit-edit-lines{max-height:220px}.q-page .kit-jump a{font-size:clamp(.66rem,2.7vw,.85rem);padding-inline:1px;overflow-wrap:anywhere}}
+@media print{.paper-models{display:none!important}}

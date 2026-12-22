@@ -177,6 +177,22 @@ async function exercise(frame) {
     const original = win.URL.createObjectURL;
     win.URL.createObjectURL = blob => { saved = blob; return 'blob:test-kit'; };
     doc.addEventListener('click', event => { if (event.target.matches('a[download]')) event.preventDefault(); });
+    const models=get('#modelos'),layout=get('#kit-layout');
+    models.open=true;
+    for(const id of ['pequenos','escola','autonomia','rotina','conquistas','estudos']){
+      layout.value=id;
+      layout.dispatchEvent(new Event('change'));
+      check(all('#kit-edit-lines input').length===(id==='estudos'?7:id==='conquistas'?10:12),'Modelo A4 incompleto');
+      fits();
+    }
+    const first=get('#kit-edit-lines input');
+    first.value='Revisar o caderno';
+    first.dispatchEvent(new Event('input'));
+    click('#kit-land-pdf');
+    for(let i=0;i<400 && !saved;i++)await fetch('/wait-pdf',{cache:'no-store'});
+    check(saved && new TextDecoder().decode(await saved.arrayBuffer()).includes('/MediaBox [0 0 841.89 595.28]'),'PDF horizontal inválido');
+    saved=undefined;
+    models.open=false;
     click('#kit-week-pdf');
     for(let i=0;i<400 && !saved;i++)await fetch('/wait-pdf',{cache:'no-store'});
     check(saved && new TextDecoder().decode(await saved.arrayBuffer()).includes('/Count 1 /Kids'),'PDF semanal inválido');

@@ -55,7 +55,7 @@
   </div>
 
   <nav class="kit-jump" aria-label="Ferramentas de rotina">
-    <a href="#personalizar">Personalizar</a><a href="#kit-visual">Montar kit</a><a href="#quadro-semanal">Editar quadro semanal</a>
+    <a href="#personalizar">Personalizar</a><a href="#modelos">Modelos A4</a><a href="#kit-visual">Montar kit</a><a href="#quadro-semanal">Editar quadro semanal</a>
   </nav>
   <div id="personalizar" class="profile" hidden>
     <div><h2>Quem vai cumprir as missões?</h2>
@@ -67,6 +67,29 @@
       <label><input type="radio" name="personagem" value="girl"><canvas width="128" height="128" aria-hidden="true"></canvas>Menina</label>
     </fieldset>
   </div>
+  <details id="modelos" class="paper-models">
+    <summary>Modelos para imprimir em A4 horizontal</summary>
+    <p>Escolha uma folha e ajuste os textos. Use <a href="#personalizar">Personalizar</a> para trocar o nome e o personagem. As estrelas e os espaços em branco são para preencher à mão.</p>
+    <div class="paper-grid">
+      <div>
+        <label>Modelo<select id="kit-layout">
+          <option value="pequenos">Manhã e noite · 5 a 7 anos</option>
+          <option value="escola">Manhã e noite · 8 a 11 anos</option>
+          <option value="autonomia">Manhã e noite · 12 anos ou mais</option>
+          <option value="rotina">Minha rotina semanal</option>
+          <option value="conquistas">Minhas conquistas</option>
+          <option value="estudos">Minha aventura escolar</option>
+        </select></label>
+        <div id="kit-edit-lines"></div>
+      </div>
+      <div>
+        <canvas id="kit-land" width="1754" height="1240" aria-label="Prévia do modelo horizontal"></canvas>
+        <button class="btn" type="button" id="kit-land-pdf">Baixar modelo em PDF</button>
+        <p id="kit-land-status" role="status"></p>
+        <p>Para reutilizar, coloque a folha em uma capa transparente e marque por cima com caneta apagável.</p>
+      </div>
+    </div>
+  </details>
   <section class="kit-section" id="kit-visual" aria-labelledby="kit-title">
     <div class="kit-hero">
       <div><p class="kit-tag">MISSÕES FORA DA TELA</p><h2 id="kit-title">Kit de rotina visual infantil em PDF</h2>
