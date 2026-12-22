@@ -81,7 +81,7 @@
     if (enabled && allowed.has(e.detail?.name)) tag('event',e.detail.name,{send_to:id});
   });
   // Somente IDs públicos fixos. Não ler texto, nome, saldo ou configurações da família.
-  const models = new Set(["rotina-infantil-3-a-4-anos", "rotina-infantil-5-a-7-anos", "rotina-infantil-8-a-11-anos", "rotina-infantil-12-anos-ou-mais", "rotina-matinal-infantil", "rotina-noturna-infantil", "rotina-infantil-de-ferias", "quadro-semanal-infantil-em-branco", "quadro-diario-infantil-em-branco", "quadro-semanal-economia-de-tinta", "colecao-quadros-de-rotina"]);
+  const models = new Set(["rotina-infantil-3-a-4-anos", "rotina-infantil-5-a-7-anos", "rotina-infantil-8-a-11-anos", "rotina-infantil-12-anos-ou-mais", "rotina-matinal-infantil", "rotina-noturna-infantil", "rotina-infantil-de-ferias", "quadro-semanal-infantil-em-branco", "quadro-diario-infantil-em-branco", "quadro-semanal-economia-de-tinta", "colecao-quadros-de-rotina","meu-primeiro-cofrinho","metas-financeiras","tabela-de-mesada"]);
   const actions = {'kit-land-pdf':'modelo_a4_clique','rv-pdf':'rotina_visual_clique','kit-week-pdf':'semanal_pdf_clique'};
   document.addEventListener('click', e => {
     if (!enabled) return;
