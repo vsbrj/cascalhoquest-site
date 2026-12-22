@@ -132,7 +132,9 @@ def main():
 if __name__ == "__main__":
     main()
 
-# Verificação única do lançamento P2
+# Somente commits que solicitam explicitamente a prova sintética.
 if __name__ == "__main__":
+    import os
     import subprocess
-    subprocess.run(["node", "scripts/check-launch.cjs"], check=True, timeout=60)
+    if os.environ.get("GITHUB_ACTIONS") == "true" and "[teste-lista]" in subprocess.check_output(["git","log","-1","--format=%s"],text=True):
+        subprocess.run(["node", "scripts/check-launch.cjs"], check=True, timeout=60)

@@ -40,7 +40,7 @@ Ajustes: retirar tipos SoftwareApplication/WebApplication enquanto não houver a
 | tarefas domésticas para crianças | 30 | n/d | /tarefas-infantis-por-idade/ |
 | app rotina infantil | 20 | n/d | / |
 
-Volumes são estimativas, os termos podem se sobrepor e não devem ser somados como tráfego potencial. Position Tracking bloqueado pela cota de sites do plano atual. Acompanhar consultas no GSC e repetir auditoria após publicação. 
+Volumes são estimativas, os termos podem se sobrepor e não devem ser somados como tráfego potencial. Position Tracking bloqueado pela cota de sites do plano atual. Acompanhar consultas no GSC e repetir auditoria após publicação.
 
 ### Concorrência orgânica preliminar (resultados públicos, sem ranking/volume de domínio comprovado pelo Semrush)
 
@@ -79,3 +79,26 @@ Com consentimento, acompanhar abrir_materiais, abrir_aplicativo, ver_cidade, sim
 As páginas de mesada infantil, cofrinho infantil, jogos de educação financeira e atividades de educação financeira infantil levam às ferramentas e aos PDFs gratuitos. Avaliar no Search Console consultas e cliques por página. Nas sessões com consentimento, acompanhar downloads por modelo, personalização do quadro e as ações cidade_construir e cidade_rodada. Cliques não comprovam impressão ou uso pela família.
 
 A cidade é uma demonstração local com moedas fictícias. A lista de lançamento é opcional e exclusiva para adultos. O formulário usa a função mc-lancamento do Supabase. A inscrição não dispara e-mails. O cancelamento usa o código privado do navegador ou do link pessoal. Não enviar esse código ou endereços ao Analytics.
+
+## P2 · Distribuição e validação em 22/12/2026
+
+As consultas de rotina diária e rotina infantil da auditoria de 21/12 orientam os exemplos em /rotina-diaria-infantil/. A hipótese sobre figuras para quem ainda não lê é atendida pelo guia /cartoes-de-rotina/. O editor continua em /quadro-de-rotina/. A oficina /educadores/ destina-se a escolas e profissionais. O kit /assets/divulgacao.html gera peças e URLs de campanha. Não usar identificadores de família em links.
+
+### Medição
+
+O painel mc_painel_canais no Supabase agrupa os últimos 30 dias de calendário de São Paulo. Uma visita é uma sessão por aba com consentimento, renovada após 30 minutos de inatividade ou uma nova origem identificada. O campo pdf registra clique em PDF ou geração no editor, demo indica conclusão, cidade indica construção, compartilhar indica intenção de compartilhar e aviso indica pedido aceito, inclusive duplicado. Cada ação conta no máximo uma vez por sessão. pct_pedidos divide aviso por visita. Bloqueadores, visitas de teste e sessões na virada da janela afetam as taxas. O painel não deduplica pessoas e não deve orientar gastos com amostras pequenas. O GA4 mede eventos separadamente.
+
+mc_painel_produto apresenta totais independentes por resposta nos últimos 30 dias e inscrições ativas acumuladas, incluindo pessoas sem consentimento para estatísticas. Uma avaliação por envio. Respostas voluntárias podem se repetir. Compare a participação de cada opção apenas com a soma da mesma pergunta. Trate preços como intenção declarada. Não reconstruir perfis, cruzar respostas com contatos ou atribuir uma avaliação pendente a um material já usado.
+
+### Relacionamento
+
+A lista launch-v1 permite apenas o aviso de lançamento. Nada de campanhas intermediárias, convite para teste ou compartilhamento de contatos. Antes da abertura, conferir a disponibilidade pública, deduplicar a lista ativa, respeitar cancelamentos, revisar o endereço de destino e obter autorização de envio. Após o aviso, encerrar a finalidade e remover os endereços que não tenham outra autorização. Para novidades recorrentes, coletar consentimento próprio.
+
+**Rascunho de lançamento**
+Assunto sugerido — O Missão Crescer abriu para famílias
+
+Você pediu um aviso quando o Missão Crescer estivesse disponível. Já é possível conhecer o aplicativo em [endereço verificado no lançamento]. Comecem escolhendo uma tarefa simples em família. Os quadros gratuitos continuam em https://missaocrescer.com.br/materiais-gratuitos/. Este é o aviso único que você solicitou. [Link pessoal de cancelamento]
+
+### Parcerias
+
+Começar com uma turma por parceiro. Escola — coordenação escolhe o horário e professor aplica a oficina. Psicopedagogia — profissional testa os cartões e indica quais imagens precisam de revisão, sem dados de pacientes. Família — leva o material e pode avaliar voluntariamente. Após uma semana, pedir somente o número de aplicações, o passo mais difícil e a melhoria prioritária ao profissional que aceitou participar. Não divulgar depoimentos ou logos sem autorização. O kit traz uma mensagem editável para o primeiro contato.

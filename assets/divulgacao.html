@@ -1,0 +1,50 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Kit de divulgação | Missão Crescer</title>
+<link rel="stylesheet" href="site.css?v=20261222p2">
+<style>
+body{background:#f5f8ec;color:#103d34}main{max-width:1080px;margin:auto;padding:24px}h1,h2{font-family:Fredoka,sans-serif;line-height:1.08;margin:15px 0}h1{font-size:clamp(2rem,5vw,4rem)}.kit{display:grid;grid-template-columns:44% 1fr;gap:32px;margin:24px 0;align-items:start}canvas{width:100%;height:auto;border-radius:16px}article{min-width:0}textarea,select{display:block;width:100%;font:inherit;padding:10px;border:1px solid #7b9f90;border-radius:10px;background:white;color:inherit;margin:6px 0 12px}label{font-weight:800}textarea{font-weight:500}button{cursor:pointer}button,a.btn{margin:6px 4px 8px 0}summary{cursor:pointer;font-weight:800}details{padding:18px;background:white;border-radius:12px}p{margin-bottom:12px}@media(max-width:700px){.kit{grid-template-columns:100%}canvas{max-width:340px;margin:auto}}
+</style></head>
+<body><main><a href="../">Missão Crescer</a><h1>Kit de divulgação</h1><p>Escolha o tema e o canal. A arte, o texto e o link mudam juntos. Nada é enviado automaticamente.</p>
+<div class="kit"><canvas aria-label="Prévia da publicação"></canvas><article>
+<label>Tema<select id="tema"><option>Quadros de rotina</option><option>Cartões visuais</option><option>Cidade de papel</option><option>Oficina na escola</option></select></label>
+<label>Canal<select id="canal"><option value="instagram">Instagram · 1080 × 1350</option><option value="pinterest">Pinterest · 1000 × 1500</option><option value="escola">Parceria · 1080 × 1350</option></select></label>
+<p id="dica"></p>
+<label>Texto sugerido<textarea id="texto" rows="7" readonly></textarea></label>
+<label>Link da campanha<textarea id="url" rows="3" readonly></textarea></label>
+<button class="btn" id="save" disabled>Baixar PNG</button><button class="btn alt" id="copy">Copiar texto</button><output role="status"></output>
+</article></div>
+<details><summary>Como usar o kit por quatro semanas</summary><p>Cada semana, escolha um dos quatro temas na ordem sugerida. Na terça, publique o card no Instagram, ajuste o link da bio e faça um story com o link. Na quinta, use a versão vertical no Pinterest com o endereço no campo de destino. No sábado, registre visitas, cliques e pedidos de aviso por canal.</p><p>Na quarta semana, apresente a oficina à coordenação pedagógica. Combinem uma turma, um horário e uma devolutiva do educador. Não solicite nomes, fotos ou contatos de alunos.</p></details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const cards=[
+ ['De manhã, cada','passo à vista','10 quadros de rotina para imprimir','familia','materiais-gratuitos/','quadros','O que falta fazer antes de sair? Escolham três tarefas e deixem o quadro perto da porta. Há modelos por idade, em branco e para as férias. Qual tarefa costuma ficar para a última hora?','rotina_em_familia'],
+ ['Agora e depois,','uma cena por vez','100 cartões para montar uma sequência','familia','cartoes-de-rotina/','','Comecem com duas figuras. Virem o cartão ao terminar e descubram o próximo passo juntos. O kit permite escolher as cenas e imprimir em casa.','rotina_em_familia'],
+ ['Uma padaria','ou um bosque?','Monte sua cidade de papel em família','cidade','materiais-gratuitos/','brincadeiras','Com moedas de brincadeira, vocês podem construir agora ou guardar para depois. Recortem os terrenos com a ajuda de um adulto e comparem as escolhas na cidade de papel.','educacao_financeira'],
+ ['Quanto sobra','de troco?','Uma oficina de 20 minutos para a turma','cidade','educadores/','','Dez moedas, uma lojinha e uma pergunta. O que muda se guardarmos duas moedas antes de comprar? A oficina traz fichas, roteiro e uma atividade em duplas.','kit_escola']
+];
+let seq=0;
+async function draw(){
+ const n=++seq,i=$('tema').selectedIndex,channel=$('canal').value,pin=channel==='pinterest',school=channel==='escola';
+ const [a,b,sub,img,path,hash,desc,campaign]=cards[i];
+ const url='https://missaocrescer.com.br/'+path+'?utm_source='+channel+'&utm_medium='+(school?'referral':'social')+'&utm_campaign='+campaign+(hash?'#'+hash:'');
+ $('url').value=url;
+ $('texto').value=school?'Olá! Somos do Missão Crescer. Gostaríamos de propor uma experiência gratuita com sua equipe. '+desc+' Podemos combinar uma aplicação e ouvir o que funcionou? Não precisamos de dados das crianças. '+url:desc+(pin?' Abra o material gratuito e salve para experimentar depois.':' Material grátis, sem cadastro. Acesse pelo link da bio.\n\n#MissãoCrescer '+(i<2?'#RotinaInfantil #AutonomiaInfantil':'#EducaçãoFinanceiraInfantil #AprenderBrincando'));
+ $('dica').textContent=school?'Adapte a saudação para a escola ou o profissional.':pin?'Use a pergunta da arte como título e o link como destino.':'Coloque o link da campanha na bio ou no story antes de publicar.';
+ $('save').disabled=true;document.querySelector('output').textContent='';
+ const image=new Image();image.src=img+'.webp';
+ await Promise.all([image.decode(),document.fonts.load('600 88px Fredoka'),document.fonts.load('800 36px "Nunito Sans"')]);
+ if(n!==seq)return;
+ const c=document.querySelector('canvas'),ctx=c.getContext('2d');
+ c.width=pin?1000:1080;c.height=pin?1500:1350;
+ const w=c.width,h=c.height;ctx.textAlign='center';ctx.fillStyle=i%2?'#d7f2ff':'#eff7da';ctx.fillRect(0,0,w,h);
+ const line=(t,y,size,color='#103d34',face='Fredoka')=>{ctx.fillStyle=color;ctx.font=(face==='Fredoka'?'600 ':'800 ')+size+'px "'+face+'"';ctx.fillText(t,w/2,y,w-95)};
+ line('MISSÃO CRESCER',92,42);line(a,220,104);line(b,326,104);line(sub,414,43,'#185e4c','Nunito Sans');
+ const scale=Math.min((w-65)/image.width,(h-715)/image.height);
+ ctx.drawImage(image,(w-image.width*scale)/2,450+(h-715-image.height*scale)/2,image.width*scale,image.height*scale);
+ ctx.fillStyle='#103d34';ctx.fillRect(0,h-228,w,228);line('Baixe grátis e imprima',h-126,63,'#ffdc55');line('missaocrescer.com.br',h-52,46,'white','Nunito Sans');
+ $('save').disabled=false;
+ $('save').onclick=()=>{const link=document.createElement('a');link.href=c.toDataURL();link.download='missao-crescer-'+channel+'-'+(i+1)+'.png';link.click()};
+}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('texto').value);document.querySelector('output').textContent='Texto copiado.'}catch{$('texto').select();document.querySelector('output').textContent='Use a opção Copiar do seu dispositivo.'}};
+$('tema').onchange=$('canal').onchange=draw;draw();
+</script></body></html>
