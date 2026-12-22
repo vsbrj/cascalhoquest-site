@@ -54,15 +54,25 @@
     </div>
   </div>
 
-  <nav class="kit-jump" aria-label="Escolher ferramenta">
-    <a href="#kit-visual">Montar kit de cartões grátis</a><a href="#quadro-semanal">Editar quadro semanal</a>
+  <nav class="kit-jump" aria-label="Ferramentas de rotina">
+    <a href="#personalizar">Personalizar</a><a href="#kit-visual">Montar kit</a><a href="#quadro-semanal">Editar quadro semanal</a>
   </nav>
+  <div id="personalizar" class="profile" hidden>
+    <div><h2>Quem vai cumprir as missões?</h2>
+    <label>Nome ou apelido da criança (opcional)<input id="kit-child" type="text" autocomplete="off" maxlength="24" placeholder="Como a criança gosta de ser chamada?"></label>
+    <p class="q-small">Vale para o kit e o quadro semanal. O nome fica só nesta página e nos arquivos que você gerar.</p></div>
+    <fieldset id="kit-cast"><legend>Personagem das ilustrações</legend>
+      <label><input type="radio" name="personagem" value="mix" checked><canvas width="128" height="128" aria-hidden="true"></canvas>Turma</label>
+      <label><input type="radio" name="personagem" value="boy"><canvas width="128" height="128" aria-hidden="true"></canvas>Menino</label>
+      <label><input type="radio" name="personagem" value="girl"><canvas width="128" height="128" aria-hidden="true"></canvas>Menina</label>
+    </fieldset>
+  </div>
   <section class="kit-section" id="kit-visual" aria-labelledby="kit-title">
     <div class="kit-hero">
       <div><p class="kit-tag">MISSÕES FORA DA TELA</p><h2 id="kit-title">Kit de rotina visual infantil em PDF</h2>
         <p>Escolha entre 100 cartões com cenas em 3D. Imprima, recorte e monte com a criança a rotina da manhã, da tarde e da noite. O kit inclui quadro semanal, etiquetas e cartões em branco.</p>
       </div>
-      <div class="kit-samples" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="kit-samples" aria-hidden="true"><canvas width="192" height="192" data-scene="0"></canvas><canvas width="192" height="192" data-scene="51"></canvas><canvas width="192" height="192" data-scene="99"></canvas></div>
     </div>
     <noscript><p>Ative o JavaScript para escolher os cartões e baixar o PDF. O quadro semanal pronto continua disponível abaixo.</p></noscript>
     <div class="kit-body" id="kit-app" hidden>
@@ -88,7 +98,7 @@
         <canvas id="kit-preview" width="1240" height="1754" aria-label="Prévia da folha selecionada do kit"></canvas>
         <div class="kit-nav"><button id="kit-prev" type="button" aria-label="Página anterior">←</button><span id="kit-page" aria-live="polite"></span><button id="kit-next" type="button" aria-label="Próxima página">→</button></div>
         <button class="btn" id="kit-download" type="button">Baixar meu kit grátis em PDF</button>
-        <p class="kit-status" id="kit-status" role="status">O PDF inclui os painéis, etiquetas e os cartões escolhidos. Não é preciso criar conta.</p>
+        <p class="kit-status" id="kit-status" role="status">A página 2 usa as missões do editor semanal. As demais incluem o mapa do dia, as etiquetas e os cartões escolhidos.</p>
       </div>
     </div>
     <div class="kit-instructions">
@@ -98,10 +108,16 @@
     </div>
   </section>
   <h2 class="kit-week-heading" id="quadro-semanal">Editor de quadro semanal personalizado</h2>
-  <p class="kit-week-heading" style="margin:8px 0 18px">Prefere montar uma lista com até seis combinados e marcar o progresso no próprio navegador? Use o editor abaixo.</p>
+  <p class="kit-week-heading" style="margin:8px 0 18px">Monte até seis missões. Toque nas estrelas a cada conquista e salve a semana em uma folha A4.</p>
   <div class="q-columns">
     <div class="q-editor" id="q-editor" hidden>
-      <h2>Escolha as sugestões</h2>
+      <h2>Planeje a semana</h2>
+      <div class="plans">
+        <label>Início da semana (segunda-feira)<input type="date" id="q-start"></label>
+        <label>Nossa meta<input id="q-target" type="text" maxlength="42" autocomplete="off" placeholder="Ler juntos em três noites"></label>
+        <label>Recompensa combinada<input id="q-prize" type="text" maxlength="42" autocomplete="off" placeholder="Piquenique no parque"></label>
+      </div>
+      <h3>Escolha as sugestões</h3>
       <div class="q-filters">
         <label>Idade
           <select id="q-age">
@@ -129,10 +145,11 @@
         <h2>Edite os combinados</h2>
         <span id="q-count"></span>
       </div>
-      <p class="q-small">A ordem é livre. Usem frases curtas, sem nomes ou dados pessoais.</p>
+      <p class="q-small">Edite o texto ou escolha uma das 100 ilustrações para cada combinado.</p>
       <ol id="q-list"></ol>
       <template id="q-row">
         <li>
+          <label class="art-picker"><canvas width="112" height="112" aria-hidden="true"></canvas><select></select></label>
           <input type="text" maxlength="48" autocomplete="off" placeholder="Escreva o combinado" required>
           <button type="button" data-action="up" title="Mover para cima"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11l6-6 6 6M12 5v14"/></svg></button>
           <button type="button" data-action="down" title="Mover para baixo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 13l6 6 6-6M12 19V5"/></svg></button>
@@ -151,9 +168,11 @@
         <label><input id="q-weekend" type="checkbox"> Incluir sábado e domingo</label>
       </div>
       <div class="q-paper">
+        <div class="week-banner"><canvas data-scene="99" width="192" height="192" aria-hidden="true"></canvas><div>
         <div class="q-brand">Missão Crescer</div>
         <h2 id="q-name">Antes da escola</h2>
-        <p>Semana de ____ / ____ a ____ / ____</p>
+        <p id="q-dates">Semana de ____ / ____ a ____ / ____</p></div></div>
+        <div class="score"><strong id="q-score"></strong><progress id="q-progress" max="15" value="0"></progress></div>
         <table aria-labelledby="q-name">
           <thead id="q-days"><tr><th scope="col">Combinado</th><th scope="col">Seg</th><th scope="col">Ter</th><th scope="col">Qua</th><th scope="col">Qui</th><th scope="col">Sex</th></tr></thead>
           <tbody id="q-body">
@@ -162,17 +181,18 @@
             <tr><th scope="row">Encher a garrafinha</th><td></td><td></td><td></td><td></td><td></td></tr>
           </tbody>
         </table>
-        <p class="q-note">Marquem o que fizeram. Um dia em branco pode ser folga ou mudança de planos.</p>
-        <h3>No fim da semana, conversem</h3>
-        <p class="q-question">O que ficou mais fácil de lembrar?</p>
-        <p class="q-question">Em que parte ainda precisamos de ajuda?</p>
-        <p class="q-question">Qual combinado vamos manter ou mudar?</p>
+        <p class="q-note">Toque em uma estrela para marcar ou desmarcar a missão.</p>
+        <div class="rewards"><div><canvas data-scene="90" width="128" height="128" aria-hidden="true"></canvas><h3>Nossa meta</h3><p id="q-target-view"></p></div>
+        <div><canvas data-scene="93" width="128" height="128" aria-hidden="true"></canvas><h3>Recompensa</h3><p id="q-prize-view"></p></div></div>
+        <p class="q-question">Qual conquista vamos celebrar?</p>
       </div>
 
       <div class="q-actions" id="q-actions" hidden>
+        <button class="btn" type="button" id="kit-week-pdf">Baixar quadro semanal em PDF</button>
+        <p role="status" id="kit-week-status"></p>
         <button class="btn" type="button" id="q-print">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>
-          Imprimir ou salvar em PDF
+          Imprimir pelo navegador
         </button>
         <p class="q-small">Na janela de impressão, escolha papel A4. Para baixar, selecione “Salvar como PDF” se o aparelho oferecer a opção.</p>
       </div>

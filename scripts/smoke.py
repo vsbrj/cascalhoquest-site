@@ -139,6 +139,26 @@ async function exercise(frame) {
     check(artwork.length === 100 && artwork.every(el => el.width >= 180 && el.getContext('2d').getImageData(90,90,1,1).data[3] === 255), 'Faltam cenas nos cartões');
     check(new Set(artwork.map(el => el.toDataURL('image/jpeg',0.5))).size === 100, 'Cenas repetidas');
     check(all('#kit-cards input:checked').length === 18, 'Kit inicial incorreto');
+    const child = get('#kit-child');
+    child.value = 'Ana Luísa';
+    child.dispatchEvent(new Event('input'));
+    check(get('#q-name').textContent.includes(child.value), 'Nome ausente');
+    const sceneHashes = () => Array.from(all('#kit-cards canvas'), el=>el.toDataURL('image/jpeg',.45));
+    click('#kit-cast [value=girl]');
+    const girls=sceneHashes();
+    click('#kit-cast [value=boy]');
+    const boys=sceneHashes();
+    check(new Set(girls).size===100 && new Set(boys).size===100, 'Cenas personalizadas repetidas');
+    check(girls.filter((img,i)=>img!==boys[i]).length===93,'Troca de personagem incompleta');
+    check(all('#kit-cards input:checked').length===18 && get('#q-progress').value===1,'Escolhas perdidas');
+    const picker=get('#q-list select');
+    picker.value='54';
+    picker.dispatchEvent(new Event('change'));
+    check(get('#q-body canvas').dataset.scene==='54','Ilustração do quadro não mudou');
+    for(const id of ['#kit-visual','#quadro-semanal']){
+      click('.kit-jump a[href="'+id+'"]');
+      check(get('#kit-app').offsetWidth && get('.q-columns').offsetWidth,'Editor oculto');
+    }
     click('#kit-all');
     check(all('#kit-cards input:checked').length === 100, 'Seleção completa falhou');
     check(get('#kit-page').textContent.includes('de 10'), 'Número de páginas do PDF incorreto');
@@ -157,6 +177,10 @@ async function exercise(frame) {
     const original = win.URL.createObjectURL;
     win.URL.createObjectURL = blob => { saved = blob; return 'blob:test-kit'; };
     doc.addEventListener('click', event => { if (event.target.matches('a[download]')) event.preventDefault(); });
+    click('#kit-week-pdf');
+    for(let i=0;i<400 && !saved;i++)await fetch('/wait-pdf',{cache:'no-store'});
+    check(saved && new TextDecoder().decode(await saved.arrayBuffer()).includes('/Count 1 /Kids'),'PDF semanal inválido');
+    saved=undefined;
     click('#kit-download');
     // Uma requisição local mantém o relógio virtual do Chrome em espera durante canvas.toBlob.
     for (let i=0; i<400 && !saved; i++) await fetch('/wait-pdf', {cache:'no-store'});

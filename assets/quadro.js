@@ -69,9 +69,14 @@
     }
   }
 
+  // Índices das ilustrações correspondentes a cada modelo e faixa etária.
+  const illustrations={
+    rotina:{escola:[13,37,17,16,18,17,24,37,19],tarde:[16,1,84,24,42,25,95,29,92],tela:[70,72,40,77,71,67,70,71,79],noite:[40,80,84,81,0,85,97,74,89]},
+    casa:{escola:[35,80,36,35,12,46,35,37,46],tarde:[40,41,42,42,43,48,42,44,47],tela:[73,87,67,73,87,57,78,44,67],noite:[42,23,87,36,41,35,46,36,25]}
+  };
   function suggestions(moment) {
     return models[goal.value][moment][age.value].map((text, slot) => ({
-      text, moment, slot, checks: new Set()
+      text, moment, slot, art:illustrations[goal.value][moment][age.value*3+slot], checks: new Set()
     }));
   }
 
@@ -85,10 +90,36 @@
     return el;
   }
 
+  function dateRange(){
+    const d=byId('start').valueAsDate;
+    if(!d)return 'Semana de ____ / ____ a ____ / ____';
+    d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);
+    const format=()=>d.toISOString().slice(5,10).split('-').reverse().join('/');
+    const from=format();
+    d.setUTCDate(d.getUTCDate()+(byId('weekend').checked?6:4));
+    return 'Semana de '+from+' a '+format();
+  }
+  function state(){
+    const week=days.slice(0,byId('weekend').checked?7:5);
+    const rows=items.map(item=>({text:item.text.trim(),art:item.art,marks:week.map(day=>item.checks.has(day))}));
+    return {rows,week,dates:dateRange(),target:byId('target').value.trim(),prize:byId('prize').value.trim(),stars:rows.reduce((n,row)=>n+row.marks.filter(Boolean).length,0)};
+  }
+  window.weeklyRoutine=state;
+  function progress(){
+    const {rows,week,stars}=state();
+    byId('score').textContent=stars===1?'1 estrela conquistada':stars+' estrelas conquistadas';
+    byId('progress').max=rows.length*week.length||1;
+    byId('progress').value=stars;
+    window.routineArt?.refresh();
+  }
   function preview() {
     const active = moments.filter(input => input.checked);
     const single = active.length === 1 && items.every(item => item.moment === active[0].value);
-    byId('name').textContent = single ? active[0].parentElement.textContent.trim() : 'Nossa rotina';
+    const data=state();
+    byId('dates').textContent=data.dates;
+    for(const key of ['target','prize'])byId(key+'-view').textContent=data[key]||'________________';
+    const child=document.getElementById('kit-child').value.trim();
+    byId('name').textContent = child?'Semana de '+child:single ? active[0].parentElement.textContent.trim() : 'Nossa rotina';
     const week = days.slice(0, byId('weekend').checked ? 7 : 5);
     const head = document.createElement('tr');
     cell(head, 'th', 'Combinado', 'col');
@@ -99,6 +130,9 @@
       const row = document.createElement('tr');
       const text = item.text.trim() || 'Novo combinado';
       const heading = cell(row, 'th', text, 'row');
+      const icon=document.createElement('canvas');
+      icon.width=icon.height=136;icon.dataset.scene=item.art;icon.setAttribute('aria-hidden','true');
+      heading.prepend(icon);
       if (!single && item.moment) {
         const moment = active.find(input => input.value === item.moment);
         cell(heading, 'small', moment.parentElement.textContent.trim());
@@ -112,7 +146,7 @@
           if (item.checks.has(day)) item.checks.delete(day);
           else item.checks.add(day);
           mark.setAttribute('aria-pressed', item.checks.has(day));
-          markReady();
+          markReady();progress();
         });
         cell(row, 'td', '').append(mark);
       });
@@ -120,6 +154,8 @@
     });
     byId('body').replaceChildren(...rows);
     print.disabled = !items.length;
+    document.getElementById('kit-week-pdf').disabled=!items.length;
+    progress();
   }
 
   function render(message = '') {
@@ -132,6 +168,15 @@
       const row = byId('row').content.firstElementChild.cloneNode(true);
       const field = row.querySelector('input');
       field.value = item.text;
+      const art=row.querySelector('canvas'),picker=row.querySelector('select');
+      art.dataset.scene=item.art;
+      picker.setAttribute('aria-label','Ilustração do combinado '+(index+1));
+      window.routineArt?.options(picker,item.art);
+      picker.addEventListener('change',()=>{
+        item.art=Number(picker.value);item.edited=true;art.dataset.scene=item.art;
+        if(!item.text.trim())field.value=item.text=picker.selectedOptions[0].textContent.slice(7);
+        preview();
+      });
       field.setAttribute('aria-label', 'Combinado ' + (index + 1));
       field.addEventListener('input', () => {
         item.edited = true;
@@ -213,20 +258,32 @@
   }));
 
   add.addEventListener('click', () => {
-    items.push({ text: '', checks: new Set() });
+    items.push({ text: '', art:96, checks: new Set() });
     render();
     list.lastElementChild.querySelector('input').focus();
   });
 
   byId('weekend').addEventListener('change', preview);
-  print.addEventListener('click', () => {
+  for(const id of ['target','prize'])byId(id).addEventListener('input',preview);
+  byId('start').addEventListener('change',()=>{
+    const d=byId('start').valueAsDate;
+    if(d){d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);byId('start').valueAsDate=d;}
+    preview();
+  });
+  document.getElementById('kit-child').addEventListener('input',preview);
+  document.addEventListener('routine-ready',()=>render());
+  function valid(){
     const empty = items.findIndex(item => !item.text.trim());
     if (empty !== -1) {
       say('Preencha ou remova o combinado em branco antes de imprimir.');
       list.children[empty].querySelector('input').focus();
-      return;
+      return false;
     }
-    markReady();
+    markReady();return true;
+  }
+  document.getElementById('kit-week-pdf').addEventListener('click',()=>{if(valid())window.routineArt.download();});
+  print.addEventListener('click', () => {
+    if(!valid())return;
     window.cbEvent?.('impressao_solicitada');
     window.print();
   });
