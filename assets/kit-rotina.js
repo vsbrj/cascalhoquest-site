@@ -65,7 +65,9 @@
     c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();
   }
   const start = [0,1,10,12,14,16,20,21,31,40,50,60,71,73,80,85,90,91];
-  const chosen = new Set(start);
+  const params=new URLSearchParams(location.search);
+  const preset=params.get('kit');
+  const chosen = new Set(preset==='casa'?[40,42,35]:preset==='manha'?[13,0,16]:start);
   let mode = 'forest';
   const W=1240,H=1754, margin=70, gap=14, cardW=357, cardH=245;
   const dayNames=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
@@ -192,7 +194,7 @@
     ['Minha meta','Esforço','Conquista','Combinado','Recompensa','Preciso de ajuda'].forEach((d,i)=>{const x=margin+(i%3)*(cardW+gap),y=680+Math.floor(i/3)*115;dashed(c,x,y,cardW,100,p);scene(c,[90,59,99,25,93,63][i],x+6,y+10,80);text(c,d,x+cardW/2+40,y+50,24,700,p.ink,'center');});
     for(let i=0;i<6;i++){const x=margin+(i%3)*(cardW+gap),y=940+Math.floor(i/3)*(cardH+gap);dashed(c,x,y,cardW,cardH,p);text(c,'Minha missão',x+cardW/2,y+35,25,700,p.main,'center');}
   }
-  const ordered=()=>cards.filter(a=>chosen.has(a.id));
+  const ordered=()=>Array.from(chosen,id=>cards[id]);
   const countPages=()=>3+Math.ceil(chosen.size/15);
   function draw(c,num){
     if(num===0)return panel(c,1);
@@ -202,13 +204,13 @@
     const p=base(c,'Cartões de missões','Recorte as linhas tracejadas. Escolha as atividades adequadas à sua família.',num+1);
     list.forEach((a,i)=>taskCard(c,a,margin+(i%3)*(cardW+gap),295+Math.floor(i/3)*(cardH+gap),p));
   }
-  let page=0;
+  let page=preset==='casa'||preset==='manha'?3:0;
   function preview(){
     page=Math.min(page,countPages()-1);
     draw(ctxs.preview,page);
     $('page').textContent='Página '+(page+1)+' de '+countPages();
     $('prev').disabled=page===0;$('next').disabled=page===countPages()-1;
-    $('count').textContent=chosen.size+' de '+cards.length+' cartões selecionados • '+countPages()+' páginas A4';
+    $('count').textContent=(preset==='casa'||preset==='manha'?'Seleção do guia • ':'')+chosen.size+' de '+cards.length+' cartões selecionados • '+countPages()+' páginas A4';
   }
   function render(){
     const group=$('category').value, query=$('search').value.trim().toLocaleLowerCase('pt-BR');
@@ -229,7 +231,9 @@
     preview();
   }
   // PDF A4 sem dependência de servidor: imagens JPEG próprias, offsets calculados em bytes.
-  function pdf(jpegs){
+  function pdf(jpegs,wide=false){
+    const [pw,ph]=wide?[841.89,595.28]:[595.28,841.89];
+    const [iw,ih]=wide?[H,W]:[W,H];
     const encoder=new TextEncoder(),parts=[],offsets=[0];let length=0;
     const add=b=>{if(typeof b==='string')b=encoder.encode(b);parts.push(b);length+=b.byteLength;};
     const obj=(n,fn)=>{offsets[n]=length;add(n+' 0 obj\n');fn();add('\nendobj\n');};
@@ -238,9 +242,9 @@
     obj(2,()=>add('<< /Type /Pages /Count '+jpegs.length+' /Kids ['+jpegs.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>'));
     jpegs.forEach((bytes,i)=>{
       const p=3+i*3,im=p+1,co=p+2;
-      obj(p,()=>add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im '+im+' 0 R >> >> /Contents '+co+' 0 R >>'));
-      obj(im,()=>{add('<< /Type /XObject /Subtype /Image /Width '+W+' /Height '+H+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\nstream\n');add(bytes);add('\nendstream');});
-      const stream='q 595.28 0 0 841.89 0 0 cm /Im Do Q\n';
+      obj(p,()=>add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw+' '+ph+'] /Resources << /XObject << /Im '+im+' 0 R >> >> /Contents '+co+' 0 R >>'));
+      obj(im,()=>{add('<< /Type /XObject /Subtype /Image /Width '+iw+' /Height '+ih+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\nstream\n');add(bytes);add('\nendstream');});
+      const stream='q '+pw+' 0 0 '+ph+' 0 0 cm /Im Do Q\n';
       obj(co,()=>add('<< /Length '+encoder.encode(stream).length+' >>\nstream\n'+stream+'endstream'));
     });
     const xref=length;add('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
@@ -288,7 +292,140 @@
   $('none').addEventListener('click',()=>{chosen.clear();render();});
   $('prev').addEventListener('click',()=>{page--;preview();});$('next').addEventListener('click',()=>{page++;preview();});
   $('download').addEventListener('click',()=>download());
+  // As folhas horizontais têm rascunhos separados do quadro interativo.
+  const layouts={
+    pequenos:['Meu dia em pequenos passos',[10,4,13,14,0,16,40,34,2,80,0,85],['Acordar e dar bom dia','Lavar o rosto','Vestir a roupa com ajuda','Tomar café da manhã','Escovar os dentes com ajuda','Pegar a mochila','Guardar os brinquedos','Jantar em família','Tomar banho com ajuda','Vestir o pijama','Escovar os dentes com ajuda','Ouvir uma história']],
+    escola:['Meu dia de escola',[12,18,14,0,17,16,42,34,2,0,82,85]],
+    autonomia:['Organizo o meu dia',[12,13,14,0,24,17,74,34,97,81,0,89]],
+    rotina:['Minha rotina semanal',[12,14,0,16,33,21,50,40,34,80,85,89]],
+    conquistas:['Minhas conquistas',[40,60,62,63,65,66,69,64,91,99]],
+    estudos:['Minha aventura escolar',[97,21,22,27,26,28,16],['Conferir a agenda','Fazer o dever de casa','Ler por 15 minutos','Praticar matemática','Treinar a escrita','Revisar a matéria','Preparar a mochila']]
+  };
+  for(const spec of Object.values(layouts))spec[2]??=spec[1].map(id=>cards[id].name);
+  const layout=$('layout'),land=$('land'),models=document.getElementById('modelos');
+  if(Object.hasOwn(layouts,params.get('modelo')))layout.value=params.get('modelo');
+  const daily=()=>['pequenos','escola','autonomia'].includes(layout.value);
+  function drawLand(){
+    const [title,ids,labels]=layouts[layout.value];
+    const c=land.getContext('2d'),p=themes[mode],ink=mode==='ink';
+    const palette=['#aa4139','#a14c13','#896308','#147450','#00727b','#305fa5','#6e4497'];
+    const band=(x,y,w,h,color,label,size=24)=>{
+      round(c,x,y,w,h,14,ink?'#eee':color);
+      text(c,label,x+w/2,y+h/2,size,700,ink?p.ink:'#fff','center');
+    };
+    const write=(v,x,y,max,size=27)=>{
+      text(c,'',x,y,size,700,p.ink);
+      if(v.trim())c.fillText(v,x,y,max);
+      else rect(c,x,y+15,max,2,'#a8bcb4');
+    };
+    rect(c,0,0,H,W,'#fff');
+    round(c,60,55,1634,145,26,p.light);
+    scene(c,layout.value==='estudos'?22:99,78,61,132);
+    text(c,'MISSÃO CRESCER',234,96,23,700,p.main);
+    text(c,title,234,150,47,700,p.ink);
+    write(name()||'Nome  ____________________',1110,104,550,32);
+    text(c,daily()?'Dia  ____ / ____':'Semana de  ____ / ____  a  ____ / ____',1110,157,26,600,p.main);
+    if(daily()){
+      ['Manhã','Noite'].forEach((period,col)=>{
+        const x=60+col*830,tone=ink?p.main:palette[col?5:1];
+        band(x,225,804,72,tone,period,33);
+        for(let j=0;j<6;j++){
+          const y=310+j*140,i=col*6+j;
+          round(c,x,y,804,130,18,j%2?'#fff':p.light);
+          text(c,String(j+1),x+35,y+65,32,700,tone,'center');
+          scene(c,ids[i],x+72,y+7,116);
+          write(labels[i],x+210,y+65,480,30);
+          round(c,x+724,y+40,51,51,12,tone);round(c,x+728,y+44,43,43,9,'white');
+        }
+      });
+    }else{
+      const study=layout.value==='estudos',days=study?5:7,step=study?144:152;
+      const y0=study?366:300,rh=study?89:Math.floor(765/ids.length);
+      band(60,221,436,62,p.main,study?'Missões de estudo':'Minhas missões');
+      for(let d=0;d<days;d++)band(504+d*step,221,step-7,62,palette[d],dayNames[d].slice(0,3).toUpperCase());
+      if(study){
+        write('Matéria do dia',82,328,360);
+        for(let d=0;d<5;d++)rect(c,515+d*step,345,112,2,p.main);
+      }else band(1570,221,124,62,p.ink,'Total');
+      labels.forEach((label,i)=>{
+        const y=y0+i*rh;
+        const period=layout.value==='rotina'?Math.floor(i/4):-1;
+        round(c,period>=0?105:60,y,study?1155:period>=0?1589:1634,rh-4,11,i%2?'#fff':p.light);
+        if(period>=0){
+          const color=ink?p.main:palette[[1,3,5][period]];
+          round(c,60,y,10,rh-5,4,color);
+          if(i%4===0){
+            c.save();c.translate(89,y+2*rh);c.rotate(-Math.PI/2);
+            text(c,['Manhã','Tarde','Noite'][period],0,0,20,700,color,'center');c.restore();
+          }
+        }
+        scene(c,ids[i],110,y+2,rh-8);
+        write(label,110+rh,y+rh/2,375-rh,24);
+        for(let d=0;d<days;d++){
+          const x=504+d*step;
+          rect(c,x,y+4,2,rh-10,'#ccdcd4');
+          star(c,x+step/2,y+rh/2,false,p);
+        }
+        if(!study)text(c,'___ / 7',1630,y+rh/2,22,700,p.ink,'center');
+      });
+      if(study){
+        for(const [y,label] of [[221,'Provas e trabalhos'],[680,'Livros que li']]){
+          band(1240,y,454,62,y===221?palette[0]:p.main,label);
+          for(let i=0;i<4;i++)rect(c,1250,y+145+i*89,433,2,'#92ada4');
+        }
+        text(c,'Como me senti?',80,1065,27,700,p.ink);
+        for(let d=0;d<5;d++)rect(c,515+d*step,1086,112,2,p.main);
+      }else{
+        band(60,1082,525,65,p.main,'Minha meta  ______ estrelas');
+        band(600,1082,1094,65,p.ink,'Recompensa combinada  ________________________________________');
+      }
+    }
+    text(c,daily()?'Marque cada passo. Amanhã você pode começar de novo.':layout.value==='rotina'?'Quatro missões por período. Escolha as que fazem sentido hoje.':'Pinte as estrelas e comemore o que conseguiu.',60,1177,21,600,p.main);
+    text(c,'missaocrescer.com.br/quadro-de-rotina/',1694,1177,20,700,p.main,'right');
+  }
+  function editLayout(){
+    const [,ids,labels]=layouts[layout.value],box=$('edit-lines');
+    box.replaceChildren();
+    labels.forEach((value,i)=>{
+      if((daily()&&i%6===0)||(layout.value==='rotina'&&i%4===0)){
+        const title=document.createElement('strong');
+        title.textContent=daily()?(i?'Noite':'Manhã'):['Manhã','Tarde','Noite'][i/4];
+        box.append(title);
+      }
+      const label=document.createElement('label'),input=document.createElement('input');
+      const icon=document.createElement('canvas');
+      icon.width=icon.height=84;icon.dataset.scene=ids[i];icon.setAttribute('aria-hidden','true');
+      input.type='text';input.value=value;input.maxLength=36;input.autocomplete='off';
+      input.setAttribute('aria-label','Texto da missão '+(i+1));
+      input.addEventListener('input',()=>{labels[i]=input.value;drawLand();});
+      label.append(icon,input);box.append(label);
+    });
+    refresh();
+  }
+  layout.addEventListener('change',editLayout);
+  models.addEventListener('toggle',()=>{if(models.open&&!$('edit-lines').childElementCount)editLayout();});
+  if(location.hash==='#modelos'||params.has('modelo'))models.open=true;
+  document.querySelector('.kit-jump a[href="#modelos"]').addEventListener('click',()=>{models.open=true;});
+  $('land-pdf').addEventListener('click',async()=>{
+    const button=$('land-pdf'),status=$('land-status');
+    button.disabled=true;
+    try{
+      if(!await ready&&!await loadArt())throw Error();
+      drawLand();
+      const file=layout.value;
+      const jpg=await new Promise(resolve=>land.toBlob(resolve,'image/jpeg',.95));
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(pdf([new Uint8Array(await jpg.arrayBuffer())],true));
+      link.download='missao-crescer-'+file+'.pdf';
+      document.body.append(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+      status.textContent='PDF pronto. Imprima em A4 horizontal.';
+      window.cbEvent?.('kit_pdf_gerado');
+    }catch{status.textContent='Confira a conexão e tente baixar novamente.';}
+    finally{button.disabled=false;}
+  });
   function refresh(){
+    if(models.open)drawLand();
     for(const el of document.querySelectorAll('canvas[data-scene]')){
       const ctx=el.getContext('2d');
       ctx.clearRect(0,0,el.width,el.height);

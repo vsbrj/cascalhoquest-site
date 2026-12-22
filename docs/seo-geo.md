@@ -53,3 +53,11 @@ Volumes são estimativas, os termos podem se sobrepor e não devem ser somados c
 ### Kit visual gratuito — proposta de expansão de 22/12/2026
 
 Benchmark: https://quadroderotina.com.br/ apresenta um kit pago de cartões e painéis para imprimir. O Missão Crescer amplia a canônica existente, sem copiar artes, textos ou identidade desse site, com 100 atividades diferentes, cartões com motivos pixelados originais por categoria e alguns pictogramas específicos, painel de manhã/tarde/noite, quadro semanal, etiquetas e cartões em branco. O usuário pode escolher tema Vila verde, Expedição azul ou economia de tinta, selecionar cartões e gerar PDF A4 no próprio navegador. Não há cadastro ou paywall. A página mantém o editor semanal anterior e seus parâmetros. O evento consentido kit_pdf_gerado mede a geração do arquivo, não o salvamento final, impressão ou uso. A hipótese é conquistar famílias por material útil, incluindo consultas de intenção mais específica (cartões de rotina para imprimir grátis, rotina visual em PDF, quadro de manhã/tarde/noite); não há promessa de posição. Revisar qualidade de impressão na família e dados reais antes de ampliar páginas.
+
+## 22/12/2026 · Guias e modelos para imprimir
+
+A pesquisa do AnswerThePublic orientou duas mudanças. O guia por idade exemplifica tarefas aos cinco anos e oferece uma sequência supervisionada. As páginas de aplicativo, educação financeira e recompensas distinguem mesada em reais de moedas de brincadeira e levam ao simulador ou à tabela conforme a dúvida. Nenhuma promessa de ranking ou de acesso ao aplicativo.
+
+A ferramenta continua em /quadro-de-rotina/. Os parâmetros kit=casa e kit=manha selecionam três cartões. O parâmetro modelo abre pequenos, escola, autonomia, rotina, conquistas ou estudos na seção #modelos. São estados de uma ferramenta, com uma URL canônica. As referências de organização visual enviadas pela família inspiraram o formato horizontal. A arte usa os personagens próprios do projeto. O PDF horizontal é preenchido à mão após impressão. O editor semanal interativo permanece separado.
+
+Avaliar impressões e cliques por consulta e página em períodos comparáveis no Search Console. O evento consentido kit_pdf_gerado agrega downloads e não distingue esses modelos. Não enviar nomes, textos de tarefas nem escolhas de personagem à medição.
