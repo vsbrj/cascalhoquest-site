@@ -48,8 +48,57 @@
     coin:['....OOOO....','..OOYYYYOO..','.OYYYYYYYYO.','OYYYYOOYYYYO','OYYYOYYY YYO'.replace(' ', 'Y'),'OYYYYOOYYYYO','.OYYYYYYYYO.','..OOYYYYOO..','....OOOO....','............'],
     moonbook:['.....YYY....','...YYYY.....','..YYYY......','..YYYY...W..','...YYYYYY...','....YYYYY...','..OOOOOOOO..','..OWWOWWWO..','..OOOOOOOO..','............']
   });
-  const specific={0:'tooth',2:'care',10:'clock',12:'bed',13:'shirt',16:'bag',17:'bottle',18:'shirt',21:'pencil',22:'book',23:'pencil',30:'food',31:'cup',36:'cup',45:'plant',54:'blocks',58:'music',80:'shirt',85:'moonbook',87:'bed',94:'coin',97:'book'};
-  cards.forEach(c=>{if(specific[c.id])c.icon=specific[c.id];});
+  Object.assign(art,{
+    brush:['.......OO...','......OWWO..','.....OWWO...','....OWWO....','...OAAO.....','..OAAO......','.OAAO.......','OAAO........','OOO.........'],
+    hands:['..O...O.....','..YO.YO.....','..YO.YO.....','O.YO.YO.O...','OYOOOYOYO...','.OYYYYYYO...','..OYYYYO....','...OOOO.....','............'],
+    shower:['..OOOO......','..O..OO.....','..O..OAO....','..O..OOO....','......A.A...','.....A.A.A..','....A.A.A...','.....A.A....','............'],
+    comb:['............','OOOOOOOOOO..','OYYYYYYYYO..','OOOOOOOOOO..','O.O.O.O.O...','O.O.O.O.O...','............'],
+    face:['....OOOO....','..OOYYYYOO..','.OYYYYYYYYO.','.OYOYYOYYYO.','.OYYYYYYYYO.','.OYYOOOOYYO.','..OYYYYYYO..','...OOOOOO...','............'],
+    toilet:['.OOOOO......','.OWWWO......','.OWWWO......','.OWWWOOOOOO.','.OWWWWWWWWO.','..OAAAAAAO..','...OOOOOO...','....OWWO....','....OOOO....'],
+    lotion:['.....OO.....','....OOOO....','...OWWWWO...','...OYYYYO...','...OYOOYO...','...OYYYYO...','...OWWWWO...','...OOOOOO...','............'],
+    scissors:['.OO....OO...','O..O..O..O..','.OO.OO.OO...','....OO......','...O..O.....','..O....O....','.O......O...','............'],
+    towel:['..OOOOOOOO..','..OAAAAAAO..','..OAAAAAAO..','..OWWWWWWO..','..OAAAAAAO..','..OAAAAAAO..','..OOOOOOOO..','............'],
+    window:['.OOOOOOOOOO.','.OAAAAOAAAO.','.OAAAAOAAAO.','.OAAAAOAAAO.','.OOOOOOOOOO.','.OAAAAOAAAO.','.OAAAAOAAAO.','.OOOOOOOOOO.','............'],
+    shoe:['............','...OOOO.....','...OAAO.....','...OAAOO....','...OAAAAOO..','..OAAAAAAOO.','..OOOOOOOOO.','............'],
+    school:['.....OO.....','....OYYO....','...OYYYYO...','..OOOOOOOO..','..OWA AWO...'.replace(' ','A'),'..OWWWWWO...','..OWOOOWO...','..OOOOOOO...','............'],
+    notebook:['..OOOOOOOO..','..OWWWWWWO..','..OWAAAAWO..','..OWWWWWWO..','..OWAAAAWO..','..OWWWWWWO..','..OWAAAAWO..','..OOOOOOOO..','............'],
+    numbers:['............','..OO..OOO...','...O....O...','...O..OOO...','...O..O.....','..OOO.OOO...','............'],
+    plate:['....OOOO....','..OOAAAAOO..','.OAAWWWWAAO.','OAAWWWWWWAAO','OAAWWWWWWAAO','.OAAWWWWAAO.','..OOAAAAOO..','....OOOO....','............'],
+    bread:['...OOOOOO...','..OYYYYYYO..','.OYYYYYYYYO.','.OYYYYYYYYO.','.OYYYYYYYYO.','.OYYYYYYYYO.','..OOOOOOOO..','............'],
+    table:['............','OOOOOOOOOOOO','OYYYYYYYYYYO','OOOOOOOOOOOO','..O......O..','..O......O..','..O......O..','............'],
+    basket:['............','..OOOOOOOO..','.OYYYYYYYYO.','.OYOYOYOYYO.','.OYYYYYYYYO.','..OOOOOOOO..','............'],
+    broom:['........OO..','.......OO...','......OO....','.....OO.....','....OO......','...OYYO.....','..OYYYYO....','.OYYYYYYO...','OOOOOOOOOO..'],
+    tree:['....GGGG....','...GGGGGG...','..GGGGGGGG..','.GGGGGGGGGG.','..GGGGGGGG..','.....OO.....','.....OO.....','....OOOO....'],
+    recycle:['.....GG.....','....GGGG....','...GG..GG...','......GGG...','..GG........','.GGGG..GGG..','..GGGGGGG...','....GG......'],
+    ball:art.play,
+    rope:['..O......O..','..O......O..','..O......O..','...O....O...','...O....O...','....OOOO....','............'],
+    palette:['...OOOOOO...','..OYYRRRRO..','.OYYWWAAAO..','.OYYWOOOAO..','.OGGWWAAAO..','..OGGGAAO...','...OOOOO....'],
+    puzzle:['............','..OO..OO....','.OAAOOAAO...','.OAAAAAAO...','..OOAAOO....','...OAAO.....','...OOOO.....'],
+    chat:['............','..OOOOOOOO..','.OAAAAAAAAO.','.OA O O A AO.'.replaceAll(' ','A'),'.OAAAAAAAAO.','..OOOOOOOO..','...OO.......','...O........'],
+    gift:['..OO..OO....','...OOOO.....','.OOOOOOOOOO.','.ORRYYRRRRO.','.ORRYYRRRRO.','.ORRYYRRRRO.','.OOOOOOOOOO.'],
+    pause:['............','..OO..OO....','..OA..AO....','..OA..AO....','..OA..AO....','..OO..OO....','............'],
+    controller:['............','...OOOOOO...','..OAAAAAAO..','.OAOAAOAAAO.','.OOOAAAOOAO.','.OAOAAAAAAO.','..OO....OO..','............'],
+    phone:['....OOOO....','....OAAO....','....OAAO....','....OAAO....','....OAAO....','....OWWO....','....OOOO....','............'],
+    plug:['............','..O..O......','..O..O......','.OOOOOO.....','.OAAAAO.....','..OOOO......','...O........','...OOOO.....'],
+    lamp:['.....OO.....','....OYYO....','...OYYYYO...','..OYYYYYYO..','..OOOOOOOO..','.....OO.....','...OOOOOO...'],
+    check:['.OOOOOOOOOO.','.OWWWWWWWWO.','.OWWWWWGWWO.','.OWWWWGGWWO.','.OWGWGGWWWO.','.OWGGGWWWWO.','.OWWWWWWWWO.','.OOOOOOOOOO.'],
+    calendar:['..OO...OO...','.OOOOOOOOOO.','.OYYYYYYYYO.','.OOOOOOOOOO.','.OWOWOWOWWO.','.OWWWWWWWWO.','.OWOWOWOWWO.','.OOOOOOOOOO.'],
+    flag:['..OOOOOOOO..','..ORRRRRRO..','..ORRRRRO...','..ORRRRO....','..O.........','..O.........','..O.........','..O.........'],
+    trophy:['..OOOOOOOO..','.OYYYYYYYYO.','OOYYYYYYYYOO','O.OYYYYYYO.O','OO.OYYYYO.OO','....OOOO....','.....OO.....','...OOOOOO...'],
+  });
+  const specific=[
+    'tooth','hands','shower','comb','face','toilet','lotion','scissors','brush','towel',
+    'clock','window','bed','shirt','bread','shoe','bag','bottle','shirt','home',
+    'school','notebook','book','pencil','bag','notebook','pencil','numbers','book','pause',
+    'food','cup','bread','plate','plate','table','cup','basket','bread','food',
+    'blocks','book','basket','towel','home','plant','plate','broom','controller','recycle',
+    'tree','ball','rope','palette','blocks','puzzle','star','controller','music','music',
+    'hands','heart','chat','chat','chat','clock','blocks','play','gift','heart',
+    'clock','controller','screen','controller','phone','play','pause','clock','plug','flag',
+    'shirt','shirt','bag','shoe','moonbook','moonbook','lamp','bed','trophy','moon',
+    'flag','check','home','gift','coin','calendar','star','notebook','calendar','trophy'
+  ];
+  cards.forEach(c=>{c.icon=specific[c.id]||c.icon;});
   const start = [0,1,10,12,14,16,20,21,31,40,50,60,71,73,80,85,90,91];
   const chosen = new Set(start);
   let mode = 'forest';
@@ -76,6 +125,7 @@
     const p=themes[mode];
     rect(c,0,0,W,H,'#fff');
     rect(c,margin,margin,W-2*margin,148,p.light,p.main);
+    if(mode!=='ink'){rect(c,W-margin-126,margin,126,148,p.main);rect(c,W-margin-126,margin+100,126,48,p.accent);}
     rect(c,margin,margin,18,148,p.main);
     for(let i=0;i<7;i++) rect(c,W-margin-30-i*18,margin+16+(i%3)*14,12,12,i%2?p.accent:p.main);
     text(c,'MISSÃO CRESCER',margin+44,margin+30,23,800,p.main);
@@ -90,7 +140,8 @@
     rect(c,x,y,cardW,cardH,'#fff');dashed(c,x,y,cardW,cardH,p);
     rect(c,x+10,y+10,cardW-20,34,p.light);
     text(c,item.group,x+cardW/2,y+27,20,700,p.main,'center');
-    pixel(c,item.icon,x+cardW/2-55,y+51,120,p);
+    rect(c,x+cardW/2-68,y+49,136,124,p.light);
+    pixel(c,item.icon,x+cardW/2-55,y+54,120,p);
     wrap(c,item.name,x+cardW/2,y+202,cardW-32,28,p);
   }
   function panel(c,page){
