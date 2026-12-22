@@ -6,6 +6,7 @@ from shutil import which
 from subprocess import run
 from tempfile import TemporaryDirectory
 from threading import Thread
+from time import sleep
 from urllib.parse import urlsplit
 import re
 import sys
@@ -157,7 +158,8 @@ async function exercise(frame) {
     win.URL.createObjectURL = blob => { saved = blob; return 'blob:test-kit'; };
     doc.addEventListener('click', event => { if (event.target.matches('a[download]')) event.preventDefault(); });
     click('#kit-download');
-    for (let i=0; i<200 && !saved; i++) await new Promise(resolve=>setTimeout(resolve,50));
+    // Uma requisição local mantém o relógio virtual do Chrome em espera durante canvas.toBlob.
+    for (let i=0; i<400 && !saved; i++) await fetch('/wait-pdf', {cache:'no-store'});
     win.URL.createObjectURL = original;
     check(saved && saved.type === 'application/pdf', 'PDF gratuito não gerado');
     const bytes = new Uint8Array(await saved.arrayBuffer());
@@ -210,6 +212,11 @@ window.addEventListener('load', async () => {
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
+        if path == "/wait-pdf":
+            sleep(0.025)
+            self.send_response(204)
+            self.end_headers()
+            return
         if path == "/test":
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
