@@ -18,3 +18,33 @@ Referência de 21/12/2026. As consultas são hipóteses de procura no Brasil, se
 2. No GA4, filtrar tráfego orgânico por página de entrada. Conferir clique_quadro, impressao_solicitada, recompensa_escolhida e conclusao_demo. A impressão solicitada não comprova download. A medição depende de consentimento.
 3. Repetir as perguntas em sessões novas, em português do Brasil, sem sugerir a marca. Registrar data, serviço, pergunta, URL citada e se a descrição distingue demonstração e piloto. Separar menção de citação com link.
 4. Se duas páginas se alternarem na mesma busca, comparar a intenção antes de mudar títulos. Revisar a página de entrada quando houver cliques sem uso da ferramenta e testar uma mudança por vez.
+
+
+## Primeira auditoria Semrush — 21/12/2026
+
+[Diagnóstico Semrush](https://www.semrush.com/siteaudit/campaign/32454470/review/overview), 14 URLs rastreadas, mobile sem renderização JS: saúde técnica 96%, AI Search Health 89%, rastreabilidade 100%, HTTPS 98%, performance 97%, links internos 100%, marcações 92%. Dois itens de dados estruturados não elegíveis, 24 avisos de CSS/JS não minificados e duas páginas com pouco texto (avatar 59 palavras e guias 160). Avisos adicionais: ausência de HSTS (infraestrutura Pages), llms.txt ausente (404) e link gov.br retornando 403 ao crawler. Um 403 não comprova que o link esteja indisponível para visitantes. AI Search Health é diagnóstico técnico e não mede citações reais.
+
+Ajustes: retirar tipos SoftwareApplication/WebApplication enquanto não houver avaliações autênticas e oferta aplicável; manter WebPage, WebSite, Organization e trilhas; corrigir título duplicado do quadro; enriquecer textos de guias e avatar; adicionar llms.txt como catálogo opcional (Google não usa o arquivo como fator de ranking). Minificação e infraestrutura HSTS ficam para revisão com testes. Referências: [Google Software App](https://developers.google.com/search/docs/appearance/structured-data/software-app) e [Google AI optimization](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+
+### Volume estimado mensal no Brasil (Semrush, 21/12)
+
+| Consulta | Volume | KD | Página prioritária |
+| --- | ---: | ---: | --- |
+| quadro de rotina infantil | 2900 | 30 | /quadro-de-rotina/ |
+| rotina infantil | 1300 | 25 | /guias/ |
+| rotina diaria infantil para imprimir | 1000 | 28 | /quadro-de-rotina/ |
+| educação financeira infantil | 320 | 24 | /educacao-financeira-infantil/ |
+| para imprimir grátis quadro de rotina infantil pdf | 210 | 28 | /quadro-de-rotina/ |
+| como fazer um quadro de rotina infantil | 70 | n/d | /quadro-de-rotina/ |
+| tabela de recompensas infantil | 70 | n/d | /recompensas-para-criancas/ |
+| tarefas domésticas para crianças | 30 | n/d | /tarefas-infantis-por-idade/ |
+| app rotina infantil | 20 | n/d | / |
+
+Volumes são estimativas, os termos podem se sobrepor e não devem ser somados como tráfego potencial. Position Tracking bloqueado pela cota de sites do plano atual. Acompanhar consultas no GSC e repetir auditoria após publicação. 
+
+### Concorrência orgânica preliminar (resultados públicos, sem ranking/volume de domínio comprovado pelo Semrush)
+
+- MiniMissões: gerador visual e categorias por momento do dia, https://minimissoes.com.br/quadro-de-rotina-para-imprimir
+- Momsnet: PDF pronto, em branco e editor, https://www.momsnet.com.br/quadro-de-rotina-infantil
+- Houtine: materiais por momento do dia e ferramenta com etapas, https://houtine.com/pt-BR/free-tools/visual-routine-maker
+- Oportunidade: oferecer PDF pronto e em branco, versão editável e guias originais por idade, além de conexão com missões, recompensas e escolhas financeiras. Medir entrada orgânica e impressão solicitada, não confundir com download concluído.

@@ -16,7 +16,7 @@ def prepare(host, folder):
     if host:
         raise ValueError("Domínio inesperado no Pages")
     print("Pages sem domínio próprio. Manter URLs do projeto até a associação.")
-    for path in [*folder.rglob("index.html"), folder/"robots.txt", folder/"sitemap.xml"]:
+    for path in [*folder.rglob("index.html"), folder/"robots.txt", folder/"sitemap.xml", folder/"llms.txt"]:
         path.write_text(path.read_text().replace(BASE, LEGACY))
 
 

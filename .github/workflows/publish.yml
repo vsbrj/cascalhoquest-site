@@ -41,7 +41,7 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           mkdir -p site
-          cp index.html sitemap.xml robots.txt site/
+          cp index.html sitemap.xml robots.txt llms.txt site/
           cp -R assets guias tarefas-infantis-por-idade recompensas-para-criancas aplicativo-de-tarefas-infantis avatar quadro-de-rotina rotina-antes-da-escola tempo-de-tela educacao-financeira-infantil site/
           touch site/.nojekyll
           python3 scripts/publication.py prepare "$DOMAIN"

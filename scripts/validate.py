@@ -141,3 +141,13 @@ for path, parser in pages.items():
         assert trail[-1]["item"] == parser.canonical
         assert all(item["item"] in locations for item in trail)
 print("Todas as páginas têm links internos e dados estruturados coerentes.")
+
+# O catálogo llms.txt deve apontar apenas para URLs canônicas publicadas.
+llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+assert sorted(re.findall(r"\]\((https://[^)]+)\)", llms)) == sorted(locations)
+assert "em desenvolvimento" in llms and "dados fictícios" in llms
+for path in ("index.html", "quadro-de-rotina/index.html"):
+    content = (ROOT / path).read_text(encoding="utf-8")
+    assert "grátis grátis" not in content
+    assert not re.search(r'"@type"\s*:\s*"(?:SoftwareApplication|WebApplication)"', content)
+print("Catálogo llms.txt e marcações de demonstração validados.")

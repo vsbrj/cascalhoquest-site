@@ -1,0 +1,16 @@
+# Missão Crescer
+
+> Projeto brasileiro de rotina infantil, hábitos, autonomia e educação financeira em família. O site oferece guias e ferramentas gratuitas sem cadastro. O aplicativo está em desenvolvimento, e sua demonstração utiliza dados fictícios.
+
+## Recursos principais
+
+- [Missão Crescer](https://missaocrescer.com.br/): apresentação e demonstração de missões.
+- [Quadro de rotina infantil](https://missaocrescer.com.br/quadro-de-rotina/): editor de quadro semanal gratuito, impressão A4 ou salvamento em PDF pelo navegador.
+- [Guias para famílias](https://missaocrescer.com.br/guias/): índice dos recursos educativos.
+- [Tarefas domésticas por idade](https://missaocrescer.com.br/tarefas-infantis-por-idade/): sugestões de tarefas adequadas a diferentes idades.
+- [Recompensas para crianças](https://missaocrescer.com.br/recompensas-para-criancas/): experiências e combinados para famílias.
+- [Rotina antes da escola](https://missaocrescer.com.br/rotina-antes-da-escola/): ideias para organizar a manhã.
+- [Educação financeira infantil](https://missaocrescer.com.br/educacao-financeira-infantil/): atividades e exemplos de escolhas financeiras.
+- [Tempo de tela](https://missaocrescer.com.br/tempo-de-tela/): orientações para combinados em família.
+- [Comparativo de aplicativos de tarefas infantis](https://missaocrescer.com.br/aplicativo-de-tarefas-infantis/): guia de avaliação de alternativas.
+- [Criar avatar 3D](https://missaocrescer.com.br/avatar/): demonstração de personalização de personagem.
