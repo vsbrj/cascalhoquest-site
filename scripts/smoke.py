@@ -134,6 +134,9 @@ async function exercise(frame) {
     click('#q-print');
     check(prints === 1, 'A impressão não foi solicitada uma única vez');
     check(all('#kit-cards input').length === 100, 'Catálogo visual incompleto');
+    const artwork = Array.from(all('#kit-cards canvas'));
+    check(artwork.length === 100 && artwork.every(el => el.width >= 180 && el.getContext('2d').getImageData(90,90,1,1).data[3] === 255), 'Faltam cenas nos cartões');
+    check(new Set(artwork.map(el => el.toDataURL('image/jpeg',0.5))).size === 100, 'Cenas repetidas');
     check(all('#kit-cards input:checked').length === 18, 'Kit inicial incorreto');
     click('#kit-all');
     check(all('#kit-cards input:checked').length === 100, 'Seleção completa falhou');
@@ -280,4 +283,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
