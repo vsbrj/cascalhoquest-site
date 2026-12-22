@@ -10,7 +10,7 @@ body{background:#f5f8ec;color:#103d34}main{max-width:1080px;margin:auto;padding:
 <p id="dica"></p>
 <label>Texto sugerido<textarea id="texto" rows="7" readonly></textarea></label>
 <label>Link da campanha<textarea id="url" rows="3" readonly></textarea></label>
-<button class="btn" id="save" disabled>Baixar PNG</button><button class="btn alt" id="copy">Copiar texto</button><output role="status"></output>
+<a class="btn" id="save" download>Preparando PNG…</a><button class="btn alt" id="copy">Copiar texto</button><output role="status"></output>
 </article></div>
 <details><summary>Como usar o kit por quatro semanas</summary><p>Cada semana, escolha um dos quatro temas na ordem sugerida. Na terça, publique o card no Instagram, ajuste o link da bio e faça um story com o link. Na quinta, use a versão vertical no Pinterest com o endereço no campo de destino. No sábado, registre visitas, cliques e pedidos de aviso por canal.</p><p>Na quarta semana, apresente a oficina à coordenação pedagógica. Combinem uma turma, um horário e uma devolutiva do educador. Não solicite nomes, fotos ou contatos de alunos.</p></details>
 </main>
@@ -30,7 +30,10 @@ async function draw(){
  $('url').value=url;
  $('texto').value=school?'Olá! Somos do Missão Crescer. Gostaríamos de propor uma experiência gratuita com sua equipe. '+desc+' Podemos combinar uma aplicação e ouvir o que funcionou? Não precisamos de dados das crianças. '+url:desc+(pin?' Abra o material gratuito e salve para experimentar depois.':' Material grátis, sem cadastro. Acesse pelo link da bio.\n\n#MissãoCrescer '+(i<2?'#RotinaInfantil #AutonomiaInfantil':'#EducaçãoFinanceiraInfantil #AprenderBrincando'));
  $('dica').textContent=school?'Adapte a saudação para a escola ou o profissional.':pin?'Use a pergunta da arte como título e o link como destino.':'Coloque o link da campanha na bio ou no story antes de publicar.';
- $('save').disabled=true;document.querySelector('output').textContent='';
+ const save=$('save');
+ if(save.hasAttribute('href'))URL.revokeObjectURL(save.href);
+ save.removeAttribute('href');save.textContent='Preparando PNG…';
+ document.querySelector('output').textContent='';
  const image=new Image();image.src=img+'.webp';
  await Promise.all([image.decode(),document.fonts.load('600 88px Fredoka'),document.fonts.load('800 36px "Nunito Sans"')]);
  if(n!==seq)return;
@@ -42,8 +45,14 @@ async function draw(){
  const scale=Math.min((w-65)/image.width,(h-715)/image.height);
  ctx.drawImage(image,(w-image.width*scale)/2,450+(h-715-image.height*scale)/2,image.width*scale,image.height*scale);
  ctx.fillStyle='#103d34';ctx.fillRect(0,h-228,w,228);line('Baixe grátis e imprima',h-126,63,'#ffdc55');line('missaocrescer.com.br',h-52,46,'white','Nunito Sans');
- $('save').disabled=false;
- $('save').onclick=()=>{const link=document.createElement('a');link.href=c.toDataURL();link.download='missao-crescer-'+channel+'-'+(i+1)+'.png';link.click()};
+ c.toBlob(file=>{
+  if(n!==seq)return;
+  if(!file){save.textContent='Falha ao preparar PNG';return;}
+  save.download='missao-crescer-'+channel+'-'+(i+1)+'.png';
+  save.href=URL.createObjectURL(file);
+  save.textContent='Baixar PNG';
+ },'image/png');
+
 }
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('texto').value);document.querySelector('output').textContent='Texto copiado.'}catch{$('texto').select();document.querySelector('output').textContent='Use a opção Copiar do seu dispositivo.'}};
 $('tema').onchange=$('canal').onchange=draw;draw();
