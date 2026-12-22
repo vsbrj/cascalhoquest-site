@@ -47,14 +47,14 @@
   backdrop.onload=()=>preview();
   if(!backdrop.naturalWidth)backdrop.src=new URL("aventura.webp",source).href;
   const colors=['#087a92','#ad570c','#395fbc','#b54125','#237149','#8542aa','#bb3759','#4456a5','#523f99','#167053'];
-  function scene(c,id,x,y,size,character=cast){
+  function scene(c,id,x,y,size,character=cast,gray=mode==='ink'){
     id=indexFor(id,character);
     const sheet=sheets[Math.floor(id/10)];
     if(!sheet.naturalWidth)return;
     c.save();
     c.imageSmoothingQuality='high';
     c.drawImage(sheet,id%5*224,Math.floor(id%10/5)*224,224,224,x,y,size,size);
-    if(mode==='ink'){
+    if(gray){
       const frame=c.getImageData(x,y,size,size),d=frame.data;
       for(let i=0;i<d.length;i+=4)d[i]=d[i+1]=d[i+2]=.299*d[i]+.587*d[i+1]+.114*d[i+2];
       c.putImageData(frame,x,y);
@@ -435,6 +435,7 @@
   }
   window.routineArt={
     refresh,download:()=>download(true),
+    visual:{cards,scene,round,text,rect,pdf,name,ready,loadArt,character:()=>cast},
     options(select,id){
       for(const card of cards)select.add(new Option("Cena · "+card.name,card.id,false,card.id===id));
     }
