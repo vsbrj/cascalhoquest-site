@@ -61,3 +61,9 @@ A pesquisa do AnswerThePublic orientou duas mudanças. O guia por idade exemplif
 A ferramenta continua em /quadro-de-rotina/. Os parâmetros kit=casa e kit=manha selecionam três cartões. O parâmetro modelo abre pequenos, escola, autonomia, rotina, conquistas ou estudos na seção #modelos. São estados de uma ferramenta, com uma URL canônica. As referências de organização visual enviadas pela família inspiraram o formato horizontal. A arte usa os personagens próprios do projeto. O PDF horizontal é preenchido à mão após impressão. O editor semanal interativo permanece separado.
 
 Avaliar impressões e cliques por consulta e página em períodos comparáveis no Search Console. O evento consentido kit_pdf_gerado agrega downloads e não distingue esses modelos. Não enviar nomes, textos de tarefas nem escolhas de personagem à medição.
+
+## P2 · Rotina visual reutilizável
+
+A seção /quadro-de-rotina/#rotina-visual atende à intenção de montar uma sequência curta. O guia por idade aponta para ?idade=3#rotina-visual. Não há uma nova URL canônica. Acompanhar consultas sobre cartões, primeira infância e impressão no Search Console antes de decidir sobre uma página própria.
+
+O painel tem 12 sugestões (quatro faixas, três períodos), com dois a seis passos. A família pode mudar a sequência e usar apenas uma imagem por vez. O contraste de tela e a impressão em preto e branco são independentes. As escolhas existem somente na página aberta. O evento consentido kit_pdf_gerado continua agregado. O arquivo é um PDF de impressão com imagens rasterizadas. Usar os controles de texto no site para consultar a sequência com tecnologia assistiva. Não há promessa de efeito clínico.

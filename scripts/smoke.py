@@ -177,6 +177,37 @@ async function exercise(frame) {
     const original = win.URL.createObjectURL;
     win.URL.createObjectURL = blob => { saved = blob; return 'blob:test-kit'; };
     doc.addEventListener('click', event => { if (event.target.matches('a[download]')) event.preventDefault(); });
+    const visual=get('#rotina-visual');
+    visual.open=true;
+    visual.dispatchEvent(new Event('toggle'));
+    const age=get('#rv-age'),period=get('#rv-period');
+    for(const a of ['0','1','2','3'])for(const t of ['0','1','2']){
+      age.value=a;period.value=t;
+      age.dispatchEvent(new Event('change'));
+      const n=all('#rv-steps select').length;
+      check(n>=2 && n<=6 && all('#rv-cards canvas').length===2,'Sequência visual inválida');
+    }
+    age.value='0';period.value='1';period.dispatchEvent(new Event('change'));
+    get('#rv-edit').open=true;
+    click('#rv-add');
+    const custom=get('#rv-steps li:last-child input');
+    custom.value='Escolher o livro';custom.dispatchEvent(new Event('input'));
+    click('#rv-steps li:last-child button');
+    check(get('#rv-steps li:nth-child(2) input').value==='Escolher o livro','Ordem incorreta');
+    click('#rv-steps li:last-child button:last-child');
+    check(all('#rv-steps li').length===2,'Remoção incorreta');
+    click('#rv-focus');click('#rv-contrast');
+    check(all('#rv-cards canvas').length===1 && visual.classList.contains('rv-contrast'),'Foco ou contraste incorreto');
+    click('#rv-next');click('#rv-next');
+    check(get('#rv-next').disabled && doc.activeElement===get('#rv-reset'),'Foco final perdido');
+    click('#rv-back');click('#rv-reset');
+    check(doc.activeElement===get('#rv-next') && get('#rv-back').disabled,'Reinício incorreto');
+    fits();
+    click('#rv-ink');click('#rv-pdf');
+    for(let i=0;i<400 && !saved;i++)await fetch('/wait-pdf',{cache:'no-store'});
+    check(saved && new TextDecoder().decode(await saved.arrayBuffer()).includes('/Count 2 /Kids'),'PDF do painel inválido');
+    saved=undefined;
+    visual.open=false;
     const models=get('#modelos'),layout=get('#kit-layout');
     models.open=true;
     for(const id of ['pequenos','escola','autonomia','rotina','conquistas','estudos']){

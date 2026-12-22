@@ -32,6 +32,7 @@
 <script defer src="../assets/site.js"></script>
 <script defer src="../assets/quadro.js"></script>
 <script defer src="../assets/kit-rotina.js"></script>
+<script defer src="../assets/rotina-visual.js"></script>
 <script defer src="../assets/metricas.js"></script>
 </head>
 <body id="inicio">
@@ -98,6 +99,46 @@
       <div class="kit-samples" aria-hidden="true"><canvas width="192" height="192" data-scene="0"></canvas><canvas width="192" height="192" data-scene="51"></canvas><canvas width="192" height="192" data-scene="99"></canvas></div>
     </div>
     <noscript><p>Ative o JavaScript para escolher os cartões e baixar o PDF. O quadro semanal pronto continua disponível abaixo.</p></noscript>
+    <details id="rotina-visual" class="rv">
+      <summary>Rotina visual com cartões grandes para recortar</summary>
+      <p>Escolha de dois a seis passos. A criança vê o que fazer agora e o que vem depois. Cada cartão concluído passa para “Feito”.</p>
+      <div id="rv-interactive" hidden>
+        <div class="rv-options">
+          <label>Sugestões por idade<select id="rv-age"><option value="0">3 a 4 anos</option><option selected value="1">5 a 7 anos</option><option value="2">8 a 11 anos</option><option value="3">12 anos ou mais</option></select></label>
+          <label>Momento do dia<select id="rv-period"><option value="0">Manhã</option><option value="1">Tarde</option><option value="2">Noite</option></select></label>
+        </div>
+        <p id="rv-tip"></p>
+        <details id="rv-edit">
+          <summary>Trocar imagens, textos e ordem</summary>
+          <p>Escolha a cena de cada passo e ajuste a legenda. Deixe a legenda vazia para usar o texto original. Cada sequência fica separada enquanto esta página estiver aberta.</p>
+          <ol id="rv-steps"></ol><button type="button" id="rv-add">Adicionar passo</button>
+        </details>
+        <div class="rv-board" id="rv-board">
+          <h3 id="rv-title">Minha rotina</h3>
+          <div id="rv-cards"></div>
+          <p id="rv-progress" role="status" aria-atomic="true"></p>
+          <div class="rv-tools">
+            <button id="rv-next" type="button">Concluí este passo</button>
+            <button id="rv-back" type="button">Desfazer</button>
+            <button id="rv-reset" type="button">Recomeçar</button>
+          </div>
+        </div>
+        <div class="rv-tools">
+          <label><input id="rv-focus" type="checkbox"> Mostrar só o passo atual</label>
+          <label><input id="rv-contrast" type="checkbox"> Alto contraste</label>
+          <label><input id="rv-ink" type="checkbox"> PDF em preto e branco</label>
+        </div>
+        <p>Para trocar o nome e o personagem, use <a href="#personalizar">Personalizar</a>. As opções de exibição valem para a tela. O PDF sempre traz três espaços e seis cartões, incluindo os que sobrarem em branco.</p>
+        <button type="button" id="rv-pdf">Baixar painel e cartões em PDF</button>
+        <p id="rv-status" role="status"></p>
+      </div>
+      <noscript>Ative o JavaScript para editar as etapas e gerar o PDF.</noscript>
+      <h3>Como criar uma rotina visual para uma criança de 3 anos?</h3>
+      <p>Comece com duas ações conhecidas, como guardar os brinquedos e escolher uma história. Mostre a primeira figura, façam a tarefa juntos e movam o cartão para “Feito”. Se a criança preferir uma única imagem, cubra os outros espaços.</p>
+      <h3>Como reutilizar os cartões?</h3>
+      <p>Imprima as duas folhas em A4 horizontal, em tamanho real. Um adulto deve recortar os cartões. Coloque o painel numa capa transparente e prenda os cartões com fita removível. Troque a sequência quando a rotina mudar.</p>
+      <p>Se uma figura não fizer sentido para a criança, escolha outra ou desenhe o objeto da casa em um cartão em branco. Veja também <a href="../tarefas-infantis-por-idade/">tarefas por idade</a> e <a href="../rotina-antes-da-escola/">a rotina antes da escola</a>.</p>
+    </details>
     <div class="kit-body" id="kit-app" hidden>
       <div class="kit-controls">
         <h3>Monte seu kit</h3>
