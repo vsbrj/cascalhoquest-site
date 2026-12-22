@@ -67,3 +67,9 @@ Avaliar impressões e cliques por consulta e página em períodos comparáveis n
 A seção /quadro-de-rotina/#rotina-visual atende à intenção de montar uma sequência curta. O guia por idade aponta para ?idade=3#rotina-visual. Não há uma nova URL canônica. Acompanhar consultas sobre cartões, primeira infância e impressão no Search Console antes de decidir sobre uma página própria.
 
 O painel tem 12 sugestões (quatro faixas, três períodos), com dois a seis passos. A família pode mudar a sequência e usar apenas uma imagem por vez. O contraste de tela e a impressão em preto e branco são independentes. As escolhas existem somente na página aberta. O evento consentido kit_pdf_gerado continua agregado. O arquivo é um PDF de impressão com imagens rasterizadas. Usar os controles de texto no site para consultar a sequência com tecnologia assistiva. Não há promessa de efeito clínico.
+
+## P0 de 22/12/2026
+
+A página inicial apresenta o aplicativo em desenvolvimento. A biblioteca /materiais-gratuitos/ organiza os dez PDFs, a coleção e ferramentas sem cadastro. /quadro-de-rotina/ permanece o destino dos editores. /aplicativo/ descreve o projeto, /cidade-virtual/ ilustra escolhas futuras e /aplicativo-de-tarefas-infantis/ mantém a comparação. A cidade é uma proposta. O simulador e a demonstração já funcionam com moedas fictícias.
+
+Com consentimento, acompanhar abrir_materiais, abrir_aplicativo, ver_cidade, simular_meta, avatar_salvar_clique, avatar_imagem_clique, quadro_personalizar_clique, modelo_a4_clique, rotina_visual_clique, semanal_pdf_clique e quadro_pdf_clique (parâmetro modelo com lista fixa de identificadores públicos). Registrar modelo como dimensão de evento no GA4 para relatórios por arquivo. Cliques indicam intenção. Evitar somar file_download ou kit_pdf_gerado aos cliques. Não registrar nomes, saldos ou escolhas de avatar.

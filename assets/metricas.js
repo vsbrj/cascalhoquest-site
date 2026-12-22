@@ -7,7 +7,9 @@
   const canonical = document.querySelector('link[rel=canonical]')?.href;
   if (location.origin !== origin || canonical !== origin + location.pathname || self !== top) return;
   const allowed = new Set(['clique_demonstracao','clique_quadro','inicio_demo_escola','inicio_demo_tela',
-    'aprovacao_demo','conclusao_demo','quadro_pronto','impressao_solicitada','recompensa_escolhida','kit_pdf_gerado']);
+    'aprovacao_demo','conclusao_demo','quadro_pronto','impressao_solicitada','recompensa_escolhida','kit_pdf_gerado',
+    'abrir_materiais','abrir_aplicativo','ver_cidade','simular_meta','avatar_salvar_clique',
+    'avatar_imagem_clique','quadro_personalizar_clique','modelo_a4_clique','rotina_visual_clique','semanal_pdf_clique']);
   const sources = ['instagram','facebook','whatsapp','google','youtube','pinterest','tiktok','bing'];
   const params = new URLSearchParams(location.search);
   const source = params.get('utm_source')?.toLowerCase();
@@ -63,6 +65,7 @@
     }
     tag('config',id,options);
     tag('event','page_view',{send_to:id});
+    recordPage();
     const script = document.createElement('script');
     script.async = true;
     script.referrerPolicy = 'no-referrer';
@@ -77,6 +80,39 @@
   document.addEventListener('cb:acao', e => {
     if (enabled && allowed.has(e.detail?.name)) tag('event',e.detail.name,{send_to:id});
   });
+  // Somente IDs públicos fixos. Não ler texto, nome, saldo ou configurações da família.
+  const models = new Set(["rotina-infantil-3-a-4-anos", "rotina-infantil-5-a-7-anos", "rotina-infantil-8-a-11-anos", "rotina-infantil-12-anos-ou-mais", "rotina-matinal-infantil", "rotina-noturna-infantil", "rotina-infantil-de-ferias", "quadro-semanal-infantil-em-branco", "quadro-diario-infantil-em-branco", "quadro-semanal-economia-de-tinta", "colecao-quadros-de-rotina"]);
+  const actions = {'kit-land-pdf':'modelo_a4_clique','rv-pdf':'rotina_visual_clique','kit-week-pdf':'semanal_pdf_clique'};
+  document.addEventListener('click', e => {
+    if (!enabled) return;
+    const button = e.target.closest('button');
+    if (button && Object.hasOwn(actions,button.id)) window.cbEvent(actions[button.id]);
+    const a = e.target.closest('a[href]');
+    if (!a || a.origin !== origin) return;
+    const model = a.pathname.match(/^\/materiais-gratuitos\/pdfs\/missao-crescer-([a-z0-9-]+)\.pdf$/)?.[1];
+    if (models.has(model)) tag('event','quadro_pdf_clique',{send_to:id,modelo:model});
+    if (a.pathname==='/quadro-de-rotina/' && ['#personalizar','#quadro-semanal'].includes(a.hash)) window.cbEvent('quadro_personalizar_clique');
+  });
+  document.getElementById('simulador')?.addEventListener('change',()=>window.cbEvent('simular_meta'));
+  const studio=document.getElementById('estudio');
+  if (studio) {
+    const connect = () => {
+      const doc=studio.contentDocument;
+      if (!doc || doc.documentElement.dataset.mcConnected) return;
+      doc.documentElement.dataset.mcConnected='1';
+      doc.addEventListener('click',e=>{
+        if(e.target.closest('#save')) window.cbEvent('avatar_salvar_clique');
+        if(e.target.closest('#download')) window.cbEvent('avatar_imagem_clique');
+      });
+    };
+    studio.addEventListener('load',connect);
+    connect();
+  }
+  let viewed=false;
+  function recordPage() {
+    const event = {'/materiais-gratuitos/':'abrir_materiais','/aplicativo/':'abrir_aplicativo','/cidade-virtual/':'ver_cidade'}[location.pathname];
+    if (enabled && event && !viewed) {window.cbEvent(event);viewed=true;}
+  }
   apply(read());
 })();
 
