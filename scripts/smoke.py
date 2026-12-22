@@ -27,7 +27,7 @@ function check(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-function exercise(frame) {
+async function exercise(frame) {
   const doc = frame.contentDocument;
   const all = selector => doc.querySelectorAll(selector);
   const get = selector => {
@@ -133,6 +133,34 @@ function exercise(frame) {
     click('#q-list li:last-child [data-action=remove]');
     click('#q-print');
     check(prints === 1, 'A impressão não foi solicitada uma única vez');
+    check(all('#kit-cards input').length === 100, 'Catálogo visual incompleto');
+    check(all('#kit-cards input:checked').length === 18, 'Kit inicial incorreto');
+    click('#kit-all');
+    check(all('#kit-cards input:checked').length === 100, 'Seleção completa falhou');
+    check(get('#kit-page').textContent.includes('de 10'), 'Número de páginas do PDF incorreto');
+    const category = get('#kit-category');
+    category.selectedIndex = 1;
+    category.dispatchEvent(new Event('change'));
+    check(all('#kit-cards input').length === 10, 'Filtro de categoria incorreto');
+    click('#kit-none');
+    check(all('#kit-cards input:checked').length === 0, 'Limpar seleção falhou');
+    click('#kit-all-filtered');
+    check(all('#kit-cards input:checked').length === 10, 'Seleção filtrada falhou');
+    click('#kit-next');
+    check(get('#kit-page').textContent.includes('2 de 4'), 'Navegação da prévia falhou');
+    let saved;
+    const win = frame.contentWindow;
+    const original = win.URL.createObjectURL;
+    win.URL.createObjectURL = blob => { saved = blob; return 'blob:test-kit'; };
+    doc.addEventListener('click', event => { if (event.target.matches('a[download]')) event.preventDefault(); });
+    click('#kit-download');
+    for (let i=0; i<200 && !saved; i++) await new Promise(resolve=>setTimeout(resolve,50));
+    win.URL.createObjectURL = original;
+    check(saved && saved.type === 'application/pdf', 'PDF gratuito não gerado');
+    const bytes = new Uint8Array(await saved.arrayBuffer());
+    check(new TextDecoder().decode(bytes.slice(0,8)) === '%PDF-1.4', 'Cabeçalho PDF inválido');
+    check(new TextDecoder().decode(bytes).includes('/Count 4 /Kids'), 'PDF sem quatro folhas');
+
   } else if (frame.dataset.page.startsWith('educacao-financeira')) {
     const select = get('[name=saldo]');
     select.value = '0';
@@ -163,8 +191,9 @@ for (const width of [360, 1280]) {
 window.addEventListener('load', async () => {
   for (const frame of document.querySelectorAll('iframe')) {
     try {
+      output.textContent = 'Verificando ' + frame.width + 'px ' + frame.dataset.page;
       await frame.contentDocument.fonts.ready;
-      exercise(frame);
+      await exercise(frame);
     } catch (error) {
       output.textContent = frame.width + 'px ' + frame.src + ' — ' + error.message;
       return;
@@ -222,9 +251,9 @@ def main():
         try:
             result = run([
                 chrome, "--headless", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
-                f"--user-data-dir={profile}", "--virtual-time-budget=6000", "--dump-dom",
+                f"--user-data-dir={profile}", "--virtual-time-budget=30000", "--dump-dom",
                 f"http://127.0.0.1:{server.server_port}/test",
-            ], capture_output=True, text=True, timeout=60, cwd=ROOT)
+            ], capture_output=True, text=True, timeout=90, cwd=ROOT)
             status = re.search(r"<output>(.*?)</output>", result.stdout, re.S)
             if result.returncode or not status or status[1] != "OK":
                 raise SystemExit(status[1] if status else result.stderr[-1500:] or "Chrome sem resposta")
@@ -251,3 +280,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

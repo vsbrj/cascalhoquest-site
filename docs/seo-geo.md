@@ -48,3 +48,8 @@ Volumes são estimativas, os termos podem se sobrepor e não devem ser somados c
 - Momsnet: PDF pronto, em branco e editor, https://www.momsnet.com.br/quadro-de-rotina-infantil
 - Houtine: materiais por momento do dia e ferramenta com etapas, https://houtine.com/pt-BR/free-tools/visual-routine-maker
 - Oportunidade: oferecer PDF pronto e em branco, versão editável e guias originais por idade, além de conexão com missões, recompensas e escolhas financeiras. Medir entrada orgânica e impressão solicitada, não confundir com download concluído.
+
+
+### Kit visual gratuito — proposta de expansão de 22/12/2026
+
+Benchmark: https://quadroderotina.com.br/ apresenta um kit pago de cartões e painéis para imprimir. O Missão Crescer amplia a canônica existente, sem copiar artes, textos ou identidade desse site, com 100 atividades diferentes, cartões com motivos pixelados originais por categoria e alguns pictogramas específicos, painel de manhã/tarde/noite, quadro semanal, etiquetas e cartões em branco. O usuário pode escolher tema Vila verde, Expedição azul ou economia de tinta, selecionar cartões e gerar PDF A4 no próprio navegador. Não há cadastro ou paywall. A página mantém o editor semanal anterior e seus parâmetros. O evento consentido kit_pdf_gerado mede a geração do arquivo, não o salvamento final, impressão ou uso. A hipótese é conquistar famílias por material útil, incluindo consultas de intenção mais específica (cartões de rotina para imprimir grátis, rotina visual em PDF, quadro de manhã/tarde/noite); não há promessa de posição. Revisar qualidade de impressão na família e dados reais antes de ampliar páginas.
