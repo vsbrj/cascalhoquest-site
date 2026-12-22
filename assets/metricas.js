@@ -8,7 +8,7 @@
   if (location.origin !== origin || canonical !== origin + location.pathname || self !== top) return;
   const allowed = new Set(['clique_demonstracao','clique_quadro','inicio_demo_escola','inicio_demo_tela',
     'aprovacao_demo','conclusao_demo','quadro_pronto','impressao_solicitada','recompensa_escolhida','kit_pdf_gerado',
-    'abrir_materiais','abrir_aplicativo','ver_cidade','simular_meta','avatar_salvar_clique',
+    'cidade_construir','cidade_rodada','abrir_materiais','abrir_aplicativo','ver_cidade','simular_meta','avatar_salvar_clique',
     'avatar_imagem_clique','quadro_personalizar_clique','modelo_a4_clique','rotina_visual_clique','semanal_pdf_clique']);
   const sources = ['instagram','facebook','whatsapp','google','youtube','pinterest','tiktok','bing'];
   const params = new URLSearchParams(location.search);
@@ -81,12 +81,14 @@
     if (enabled && allowed.has(e.detail?.name)) tag('event',e.detail.name,{send_to:id});
   });
   // Somente IDs públicos fixos. Não ler texto, nome, saldo ou configurações da família.
-  const models = new Set(["rotina-infantil-3-a-4-anos", "rotina-infantil-5-a-7-anos", "rotina-infantil-8-a-11-anos", "rotina-infantil-12-anos-ou-mais", "rotina-matinal-infantil", "rotina-noturna-infantil", "rotina-infantil-de-ferias", "quadro-semanal-infantil-em-branco", "quadro-diario-infantil-em-branco", "quadro-semanal-economia-de-tinta", "colecao-quadros-de-rotina","meu-primeiro-cofrinho","metas-financeiras","tabela-de-mesada"]);
+  const models = new Set(["rotina-infantil-3-a-4-anos", "rotina-infantil-5-a-7-anos", "rotina-infantil-8-a-11-anos", "rotina-infantil-12-anos-ou-mais", "rotina-matinal-infantil", "rotina-noturna-infantil", "rotina-infantil-de-ferias", "quadro-semanal-infantil-em-branco", "quadro-diario-infantil-em-branco", "quadro-semanal-economia-de-tinta", "colecao-quadros-de-rotina","meu-primeiro-cofrinho","metas-financeiras","tabela-de-mesada", "fichas","lojinha","minhas-moedas","padaria","cidade-de-papel"]);
   const actions = {'kit-land-pdf':'modelo_a4_clique','rv-pdf':'rotina_visual_clique','kit-week-pdf':'semanal_pdf_clique'};
   document.addEventListener('click', e => {
     if (!enabled) return;
     const button = e.target.closest('button');
     if (button && Object.hasOwn(actions,button.id)) window.cbEvent(actions[button.id]);
+    if (button?.hasAttribute('data-comprar')) window.cbEvent('cidade_construir');
+    if (button?.hasAttribute('data-turno')) window.cbEvent('cidade_rodada');
     const a = e.target.closest('a[href]');
     if (!a || a.origin !== origin) return;
     const model = a.pathname.match(/^\/materiais-gratuitos\/pdfs\/missao-crescer-([a-z0-9-]+)\.pdf$/)?.[1];

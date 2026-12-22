@@ -73,3 +73,9 @@ O painel tem 12 sugestões (quatro faixas, três períodos), com dois a seis pas
 A página inicial apresenta o aplicativo em desenvolvimento. A biblioteca /materiais-gratuitos/ organiza os dez PDFs, a coleção e ferramentas sem cadastro. /quadro-de-rotina/ permanece o destino dos editores. /aplicativo/ descreve o projeto, /cidade-virtual/ ilustra escolhas futuras e /aplicativo-de-tarefas-infantis/ mantém a comparação. A cidade é uma proposta. O simulador e a demonstração já funcionam com moedas fictícias.
 
 Com consentimento, acompanhar abrir_materiais, abrir_aplicativo, ver_cidade, simular_meta, avatar_salvar_clique, avatar_imagem_clique, quadro_personalizar_clique, modelo_a4_clique, rotina_visual_clique, semanal_pdf_clique e quadro_pdf_clique (parâmetro modelo com lista fixa de identificadores públicos). Registrar modelo como dimensão de evento no GA4 para relatórios por arquivo. Cliques indicam intenção. Evitar somar file_download ou kit_pdf_gerado aos cliques. Não registrar nomes, saldos ou escolhas de avatar.
+
+## P1 · 22/12/2026
+
+As páginas de mesada infantil, cofrinho infantil, jogos de educação financeira e atividades de educação financeira infantil levam às ferramentas e aos PDFs gratuitos. Avaliar no Search Console consultas e cliques por página. Nas sessões com consentimento, acompanhar downloads por modelo, personalização do quadro e as ações cidade_construir e cidade_rodada. Cliques não comprovam impressão ou uso pela família.
+
+A cidade é uma demonstração local com moedas fictícias. A lista de lançamento é opcional e exclusiva para adultos. O formulário usa a função mc-lancamento do Supabase. A inscrição não dispara e-mails. O cancelamento usa o código privado do navegador ou do link pessoal. Não enviar esse código ou endereços ao Analytics.

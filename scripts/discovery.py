@@ -119,7 +119,7 @@ def verify_query():
 
 def main():
     urls = locations((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
-    assert len(urls) == 13 and all(url.startswith(BASE) for url in urls)
+    assert len(urls) == 17 and all(url.startswith(BASE) for url in urls)
     with ThreadPoolExecutor(max_workers=6) as pool:
         found = sum(pool.map(lambda u: retry(verify_page, u), urls))
         root_ok = retry(verify_root, urls)

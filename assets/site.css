@@ -310,3 +310,20 @@ iframe {display:block;width:100%;border:none}
 @media(max-width:760px){.hero.mc-home{padding-top:0}.hero .mc-cover{grid-template-columns:100%;justify-items:center;padding-top:24px;gap:22px}.mc-cover h1{font-size:clamp(2rem,9vw,3.6rem)}.mc-island{max-width:400px}.mc-cover .hero-copy{max-width:500px}.mc-cover p{margin:auto;padding-block:15px}}
 @media(max-width:600px){.mc-tools,.mc-pdfs{grid-template-columns:100%}}
 @media print{.mc-next{display:none!important}}
+#aviso,#construir{background:#eaf5eb;border-radius:20px;margin-block:36px;padding:clamp(16px,3vw,32px);scroll-margin-top:25px}
+#aviso input[type=email],#q-preset{padding:12px;border-radius:10px;border:1px solid #719b89;background:white;width:100%;max-width:520px;display:block;margin:10px 0 18px}
+#aviso label{display:block;max-width:65ch;margin:15px 0}
+#aviso output,#construir output{display:block;font-weight:800;margin:15px 0}
+#aviso button,#construir button{white-space:normal;max-width:100%;padding:12px 15px}
+#construir .actions{gap:12px}
+.mc-lots{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#78c6da;border:6px solid #b1e5e9;border-radius:18px;padding:18px;max-width:610px;margin-block:22px}
+.mc-lots button{background:#c8ed91;color:#16442d;border:3px solid #5d953b;border-radius:8px;box-shadow:0 5px #745135;min-height:100px;font-weight:800}
+.mc-lots button[aria-pressed=true]{outline:4px solid #144e43;background:#ffe681}
+.mc-lots button:disabled{opacity:1;background:#e2ffc8}
+.mc-lots button:disabled:before{content:"";display:block;width:66px;height:60px;margin:auto;background:linear-gradient(#ce6435 0 27%,transparent 27%),linear-gradient(90deg,#ffd67c 35%,#855427 35% 65%,#ffd67c 65%);clip-path:polygon(50% 0,100% 26%,90% 26%,90% 100%,10% 100%,10% 26%,0 26%)}
+.mc-lots .loja:disabled:before{background:repeating-linear-gradient(90deg,#f86a49 0 11px,#fff 11px 22px) top/100% 40% no-repeat,linear-gradient(90deg,#1c9886 36%,#163d56 36% 64%,#1c9886 64%);clip-path:polygon(10% 0,90% 0,100% 40%,90% 40%,90% 100%,10% 100%,10% 40%,0 40%)}
+.mc-lots .mata:disabled:before{background:linear-gradient(#167245 0 65%,#804923 65%);clip-path:polygon(50% 0,90% 34%,76% 34%,100% 65%,60% 65%,60% 100%,40% 100%,40% 65%,0 65%,24% 34%,10% 34%)}
+#construir .btn:disabled{color:#38554d;opacity:1}
+@media print{#construir,#aviso{display:none}}
+
+#aviso [hidden],#aviso[hidden]{display:none!important}

@@ -26,14 +26,14 @@
 <meta name="twitter:image:alt" content="Aventureiros com mochilas a caminho de uma cidade de blocos">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://missaocrescer.com.br/#organizacao","name":"Missão Crescer","url":"https://missaocrescer.com.br/","logo":"https://missaocrescer.com.br/assets/icon.png"},{"@type":"WebPage","url":"https://missaocrescer.com.br/quadro-de-rotina/","name":"Quadro de rotina infantil para imprimir grátis | Missão Crescer","description":"Baixe 10 quadros de rotina em PDF ou personalize modelos semanais e 100 cartões 3D. Sem cadastro, com opções por idade e por momento do dia.","inLanguage":"pt-BR","publisher":{"@id":"https://missaocrescer.com.br/#organizacao"},"image":"https://missaocrescer.com.br/assets/capa.jpg","@id":"https://missaocrescer.com.br/quadro-de-rotina/#conteudo","isPartOf":{"@id":"https://missaocrescer.com.br/#site"},"isAccessibleForFree":true},{"@type":"WebSite","name":"Missão Crescer","url":"https://missaocrescer.com.br/","@id":"https://missaocrescer.com.br/#site","inLanguage":"pt-BR","publisher":{"@id":"https://missaocrescer.com.br/#organizacao"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Missão Crescer","item":"https://missaocrescer.com.br/"},{"@type":"ListItem","position":2,"name":"Quadro de rotina","item":"https://missaocrescer.com.br/quadro-de-rotina/"}]}]}</script>
 <link rel="preload" href="../assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261222p0">
+<link rel="stylesheet" href="../assets/site.css?v=20261222p1">
 <link rel="stylesheet" href="../assets/quadro.css">
 <link rel="stylesheet" href="../assets/kit-rotina.css">
 <script defer src="../assets/site.js"></script>
-<script defer src="../assets/quadro.js"></script>
+<script defer src="../assets/quadro.js?v=p1"></script>
 <script defer src="../assets/kit-rotina.js"></script>
 <script defer src="../assets/rotina-visual.js"></script>
-<script defer src="../assets/metricas.js?v=20261222p0"></script>
+<script defer src="../assets/metricas.js?v=20261222p1"></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -175,7 +175,7 @@
   <p class="kit-week-heading" style="margin:8px 0 18px">Monte até seis missões. Toque nas estrelas a cada conquista e salve a semana em uma folha A4.</p>
   <div class="q-columns">
     <div class="q-editor" id="q-editor" hidden>
-      <h2>Planeje a semana</h2>
+      <h2>Planeje a semana</h2><label>Começar com um modelo<select id="q-preset"><option value="">Sugestões por idade e horário</option><option value="rotina-infantil-3-a-4-anos">Quadro de rotina infantil de 3 a 4 anos</option><option value="rotina-infantil-5-a-7-anos">Quadro de rotina infantil de 5 a 7 anos</option><option value="rotina-infantil-8-a-11-anos">Quadro de rotina infantil de 8 a 11 anos</option><option value="rotina-infantil-12-anos-ou-mais">Quadro de rotina para 12 anos ou mais</option><option value="rotina-matinal-infantil">Rotina matinal infantil</option><option value="rotina-noturna-infantil">Rotina noturna infantil</option><option value="rotina-infantil-de-ferias">Rotina infantil de férias</option><option value="quadro-semanal-infantil-em-branco">Quadro semanal infantil em branco</option><option value="quadro-diario-infantil-em-branco">Quadro diário infantil em branco</option><option value="quadro-semanal-economia-de-tinta">Quadro semanal econômico em preto e branco</option></select></label><p class="q-small">Os modelos diários viram listas semanais. Edite as linhas abaixo. Em folhas em branco, escreva ou remova cada linha antes de gerar o PDF. <a href="#personalizar">Alterar nome e personagem</a></p>
       <div class="plans">
         <label>Início da semana (segunda-feira)<input type="date" id="q-start"></label>
         <label>Nossa meta<input id="q-target" type="text" maxlength="42" autocomplete="off" placeholder="Ler juntos em três noites"></label>

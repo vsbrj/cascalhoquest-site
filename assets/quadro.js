@@ -219,6 +219,285 @@
     items = items.filter((item, index) => mask[index] === '1');
   }
 
+  const presets={
+ "rotina-infantil-3-a-4-anos": [
+  [
+   0,
+   "Escovar os dentes com ajuda"
+  ],
+  [
+   13,
+   "Vestir a roupa com ajuda"
+  ],
+  [
+   40,
+   "Guardar os brinquedos"
+  ],
+  [
+   2,
+   "Tomar banho com ajuda"
+  ],
+  [
+   84,
+   "Escolher uma história"
+  ]
+ ],
+ "rotina-infantil-5-a-7-anos": [
+  [
+   0,
+   "Escovar os dentes"
+  ],
+  [
+   14,
+   "Tomar café da manhã"
+  ],
+  [
+   16,
+   "Preparar a mochila com ajuda"
+  ],
+  [
+   40,
+   "Guardar os brinquedos"
+  ],
+  [
+   80,
+   "Vestir o pijama"
+  ],
+  [
+   84,
+   "Escolher uma história"
+  ]
+ ],
+ "rotina-infantil-8-a-11-anos": [
+  [
+   12,
+   "Arrumar a cama"
+  ],
+  [
+   16,
+   "Conferir a mochila"
+  ],
+  [
+   21,
+   "Fazer o dever de casa"
+  ],
+  [
+   44,
+   "Organizar meu quarto"
+  ],
+  [
+   81,
+   "Separar a roupa de amanhã"
+  ],
+  [
+   85,
+   "Ler antes de dormir"
+  ]
+ ],
+ "rotina-infantil-12-anos-ou-mais": [
+  [
+   97,
+   "Rever a agenda do dia"
+  ],
+  [
+   24,
+   "Conferir o material"
+  ],
+  [
+   29,
+   "Fazer uma pausa nos estudos"
+  ],
+  [
+   46,
+   "Ajudar a recolher a mesa"
+  ],
+  [
+   74,
+   "Deixar o celular de lado"
+  ],
+  [
+   82,
+   "Preparar o material de amanhã"
+  ]
+ ],
+ "rotina-matinal-infantil": [
+  [
+   10,
+   "Acordar"
+  ],
+  [
+   5,
+   "Usar o banheiro"
+  ],
+  [
+   13,
+   "Vestir a roupa"
+  ],
+  [
+   14,
+   "Tomar café da manhã"
+  ],
+  [
+   0,
+   "Escovar os dentes"
+  ],
+  [
+   16,
+   "Conferir a mochila"
+  ]
+ ],
+ "rotina-noturna-infantil": [
+  [
+   40,
+   "Guardar os brinquedos"
+  ],
+  [
+   2,
+   "Tomar banho"
+  ],
+  [
+   80,
+   "Vestir o pijama"
+  ],
+  [
+   0,
+   "Escovar os dentes"
+  ],
+  [
+   84,
+   "Escolher uma história"
+  ],
+  [
+   89,
+   "Dormir no horário combinado"
+  ]
+ ],
+ "rotina-infantil-de-ferias": [
+  [
+   0,
+   "Escovar os dentes"
+  ],
+  [
+   50,
+   "Brincar ao ar livre"
+  ],
+  [
+   53,
+   "Ler ou desenhar"
+  ],
+  [
+   60,
+   "Ajudar em casa"
+  ],
+  [
+   76,
+   "Fazer uma pausa tranquila"
+  ],
+  [
+   89,
+   "Dormir no horário combinado"
+  ]
+ ],
+ "quadro-semanal-infantil-em-branco": [
+  [
+   96,
+   ""
+  ],
+  [
+   96,
+   ""
+  ],
+  [
+   96,
+   ""
+  ],
+  [
+   96,
+   ""
+  ],
+  [
+   96,
+   ""
+  ],
+  [
+   96,
+   ""
+  ]
+ ],
+ "quadro-diario-infantil-em-branco": [
+  [
+   96,
+   ""
+  ],
+  [
+   96,
+   ""
+  ],
+  [
+   96,
+   ""
+  ],
+  [
+   96,
+   ""
+  ],
+  [
+   96,
+   ""
+  ],
+  [
+   96,
+   ""
+  ]
+ ],
+ "quadro-semanal-economia-de-tinta": [
+  [
+   96,
+   ""
+  ],
+  [
+   96,
+   ""
+  ],
+  [
+   96,
+   ""
+  ],
+  [
+   96,
+   ""
+  ],
+  [
+   96,
+   ""
+  ],
+  [
+   96,
+   ""
+  ]
+ ]
+};
+  const presetField=byId('preset');
+  function selectPlan(key) {
+    presetField.value=key;
+    const index=Object.keys(presets).indexOf(key);
+    byId('weekend').checked=index>=0;
+    if(index>0 && index<4) age.value=String(index-1);
+    items=index<0?suggestions(routine):presets[key].map(([art,text])=>({art,text,checks:new Set()}));
+    const theme=document.getElementById('kit-theme');
+    if(index===9 || theme.value==='ink') {
+      theme.value=index===9?'ink':'forest';theme.dispatchEvent(new Event('change'));
+    }
+    render(index<0?'Sugestões restauradas.':'Modelo carregado. Edite as missões ou volte às sugestões para trocar idade e horário.');
+    for(const el of [age,goal,...moments])el.disabled=index>=0;
+  }
+  let activePlan=params.get('plano');
+  if(!Object.hasOwn(presets,activePlan))activePlan='';
+  presetField.onchange=()=>{
+    if(items.some(hasChanges)&&!confirm('Substituir as missões editadas e as marcações pelo modelo escolhido?')){presetField.value=activePlan;return;}
+    activePlan=presetField.value;selectPlan(activePlan);
+  };
+  if(activePlan)document.addEventListener('DOMContentLoaded',()=>selectPlan(activePlan),{once:true});
   for (const filter of [age, goal]) {
     let previous = filter.value;
     filter.addEventListener('change', () => {
