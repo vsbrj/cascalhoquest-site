@@ -129,7 +129,7 @@
       (help ? '<p>' + current().tasks[selected.indexOf(true)] + ' · ' + help + '</p>' : '') +
       '<p>' + current().advice + '</p></div>' +
       '<a class="btn" href="' + board() + '">Criar meu quadro grátis →</a>' +
-      '<a class="textlink" href="#familias">Ver exemplo de resumo semanal ↓</a>');
+      '<a class="textlink" href="#familias">Ver exemplo de resumo semanal ↓</a><p>Quer experimentar outro jeito de usar as moedas? A cidade começa com um novo saldo fictício de 100 moedas.</p><a class="btn alt" href="cidade-virtual/#construir">Construir na cidade →</a><a class="textlink" href="materiais-gratuitos/#avaliar">Dar minha opinião como responsável</a>');
     window.cbEvent('conclusao_demo');
   }
   byId('cenarios').hidden = false;

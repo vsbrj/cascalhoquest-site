@@ -10,7 +10,7 @@ LEGACY = "https://vsbrj.github.io/cascalhoquest-site/"
 
 def prepare(host, folder):
     # Incluir conteúdo e downloads na pasta temporária do Pages.
-    for section in ("materiais-gratuitos", "aplicativo", "cidade-virtual", "mesada-infantil", "cofrinho-infantil", "jogos-de-educacao-financeira", "atividades-educacao-financeira-infantil"):
+    for section in ("materiais-gratuitos", "aplicativo", "cidade-virtual", "mesada-infantil", "cofrinho-infantil", "jogos-de-educacao-financeira", "atividades-educacao-financeira-infantil", "educadores", "rotina-diaria-infantil", "cartoes-de-rotina"):
         copytree(Path(__file__).resolve().parents[1] / section, folder / section, dirs_exist_ok=True)
     if host == "missaocrescer.com.br":
         with urlopen(BASE, timeout=15) as response:

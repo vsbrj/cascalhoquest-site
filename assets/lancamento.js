@@ -31,6 +31,7 @@
     body:JSON.stringify(remove?{action:'cancel',token:code}:{action:'join',email:form.elements.email.value,consent:form.elements.adulto.checked,website:form.elements.website.value,token:code})
    });
    if(response.status!==204)throw Error();
+   if(!remove)window.cbEvent?.('pedido_aviso');
    token=remove?'':code;
    try{if(remove)localStorage.removeItem(storage);else localStorage.setItem(storage,token);}catch{}
    form.reset();refresh();

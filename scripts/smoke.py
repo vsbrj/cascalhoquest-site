@@ -19,7 +19,7 @@ TEST = r"""<!doctype html><meta charset="utf-8"><body><output>Pendente</output>
 const output = document.querySelector('output');
 const prefix = '__SITE_PREFIX__';
 const base = 'https://missaocrescer.com.br/';
-const pages = ['','mesada-infantil/','cofrinho-infantil/','jogos-de-educacao-financeira/','atividades-educacao-financeira-infantil/','materiais-gratuitos/', 'cidade-virtual/', 'aplicativo/', '?utm_source=instagram', 'quadro-de-rotina/?rotina=tela&itens=101', 'rotina-antes-da-escola/',
+const pages = ['','educadores/','rotina-diaria-infantil/','cartoes-de-rotina/','mesada-infantil/','cofrinho-infantil/','jogos-de-educacao-financeira/','atividades-educacao-financeira-infantil/','materiais-gratuitos/', 'cidade-virtual/', 'aplicativo/', '?utm_source=instagram', 'quadro-de-rotina/?rotina=tela&itens=101', 'rotina-antes-da-escola/',
                'tempo-de-tela/', 'educacao-financeira-infantil/', 'avatar/', 'guias/', 'tarefas-infantis-por-idade/',
                'recompensas-para-criancas/', 'aplicativo-de-tarefas-infantis/',
                'quadro-de-rotina/?rotina=noite&faixa=0&objetivo=casa'];
@@ -244,6 +244,7 @@ async function exercise(frame) {
     click('[data-reset]');
     check(get('#construir output').textContent.includes('100 moedas'), 'Falha ao recomeçar');
   } else if (frame.dataset.page === 'materiais-gratuitos/') {
+    check(all('#avaliar select').length===7 && get('[data-whats]').href.includes('whatsapp'), 'Avaliação ou compartilhamento ausente');
     check(all('a[download]').length===19, 'Faltam PDFs');
     check(all('a[href*="plano="]').length===10, 'Faltam modelos');
   } else if (frame.dataset.page.startsWith('educacao-financeira')) {

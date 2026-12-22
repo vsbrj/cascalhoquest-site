@@ -8,14 +8,62 @@
   if (location.origin !== origin || canonical !== origin + location.pathname || self !== top) return;
   const allowed = new Set(['clique_demonstracao','clique_quadro','inicio_demo_escola','inicio_demo_tela',
     'aprovacao_demo','conclusao_demo','quadro_pronto','impressao_solicitada','recompensa_escolhida','kit_pdf_gerado',
-    'cidade_construir','cidade_rodada','abrir_materiais','abrir_aplicativo','ver_cidade','simular_meta','avatar_salvar_clique',
+    'pedido_aviso','whatsapp_clique','cidade_construir','cidade_rodada','abrir_materiais','abrir_aplicativo','ver_cidade','simular_meta','avatar_salvar_clique',
     'avatar_imagem_clique','quadro_personalizar_clique','modelo_a4_clique','rotina_visual_clique','semanal_pdf_clique']);
-  const sources = ['instagram','facebook','whatsapp','google','youtube','pinterest','tiktok','bing'];
+  const sources = ['escola','instagram','facebook','whatsapp','google','youtube','pinterest','tiktok','bing'];
   const params = new URLSearchParams(location.search);
   const source = params.get('utm_source')?.toLowerCase();
   const medium = params.get('utm_medium')?.toLowerCase();
   const campaign = params.get('utm_campaign')?.toLowerCase();
+ const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNlZ3pmcmZ2bGxsanF0a2duaXFsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NzgwMzcsImV4cCI6MjExMTI1NDAzN30.RlQnck1AjXMsG3x5C4KkB3laoM1k2_GOQU0vd82NdVk';
+  async function sendCounts(canal,eventos) {
+    const r=await fetch('https://cegzfrfvllljqtkgniql.supabase.co/functions/v1/mc-indicadores',{
+      method:'POST',keepalive:true,referrerPolicy:'no-referrer',
+      headers:{'Content-Type':'application/json',apikey:anon,Authorization:'Bearer '+anon},
+      body:JSON.stringify({canal,eventos})
+    });
+    if(r.status!==204)throw Error('indicadores');
+  }
+  const survey=document.getElementById('mc-opiniao');
+  if(survey){
+    survey.hidden=false;
+    const btn=survey.querySelector('button'),status=survey.querySelector('output');
+    survey.onsubmit=async e=>{
+      e.preventDefault();
+      if(btn.disabled)return;
+      btn.disabled=true;
+      status.textContent='Enviando…';
+      try{
+        await sendCounts('pesquisa',[...survey.querySelectorAll('select')].map(el=>el.value).filter(Boolean));
+        survey.reset();status.textContent='Obrigado! Sua avaliação foi registrada.';btn.hidden=true;
+        survey.querySelector('fieldset').hidden=true;
+      }catch{status.textContent='Não conseguimos registrar. Tente outra vez.';btn.disabled=false;}
+    };
+  }
   let enabled = false;
+  const cacheKey='mc.canal.v1';
+  let session;
+  function count(event){
+    if(!enabled)return;
+    try{
+      if(!session){
+        session=JSON.parse(sessionStorage.getItem(cacheKey)||'null');
+        if(!session || Date.now()-session.at>1800000 || (sources.includes(source)&&source!==session.channel)){
+          const host=document.referrer?new URL(document.referrer).hostname:'';
+          const ref=sources.find(x=>[x+'.com','www.'+x+'.com',x+'.com.br','www.'+x+'.com.br'].includes(host));
+          session={channel:sources.includes(source)?source:ref||'direto_outros',seen:[]};
+        }
+      }
+      session.at=Date.now();
+      if(!session.seen.includes(event)){
+        session.seen.push(event);
+        sendCounts(session.channel,[event]).catch(()=>{session && (session.seen=session.seen.filter(x=>x!==event));});
+      }
+      sessionStorage.setItem(cacheKey,JSON.stringify(session));
+    }catch{}
+  }
+  const mapping={conclusao_demo:'demo',cidade_construir:'cidade',whatsapp_clique:'compartilhar',pedido_aviso:'aviso',kit_pdf_gerado:'pdf'};
+
   let loaded = false;
   const read = () => {
     try {
@@ -26,7 +74,7 @@
   const panel = document.createElement('section');
   panel.className = 'mc-consent';
   panel.setAttribute('aria-label','Privacidade e estatísticas');
-  panel.innerHTML = '<strong>Para os responsáveis</strong><p>Podemos usar cookies do Google Analytics para medir visitas e uso das ferramentas? Tudo funciona se você recusar. <a href="/#privacidade">Saiba mais</a></p><button type="button">Recusar</button> <button type="button">Permitir estatísticas</button>';
+  panel.innerHTML = '<strong>Para os responsáveis</strong><p>Podemos medir visitas e ações com cookies do Google Analytics e contagens por canal no Supabase? Tudo funciona se você recusar. <a href="/#privacidade">Saiba mais</a></p><button type="button">Recusar</button> <button type="button">Permitir estatísticas</button>';
   const settings = document.createElement('button');
   settings.type = 'button';
   settings.className = 'mc-settings';
@@ -42,6 +90,7 @@
     enabled = choice === 'yes';
     window['ga-disable-' + id] = !enabled;
     if (!enabled) {
+      session=null;try{sessionStorage.removeItem(cacheKey);}catch{}
       if (loaded) tag('consent','update',{analytics_storage:'denied'});
       for (const name of ['_ga','_ga_' + id.slice(2)]) {
         for (const scope of ['', '; Domain=missaocrescer.com.br']) {
@@ -50,6 +99,7 @@
       }
       return;
     }
+    count('visita');
     if (loaded) { tag('consent','update',{analytics_storage:'granted'}); return; }
     loaded = true;
     window.dataLayer = window.dataLayer || [];
@@ -61,7 +111,7 @@
     if (sources.includes(source)) {
       options.campaign_source = source;
       if (['social','organic','cpc','referral','email','paid_social'].includes(medium)) options.campaign_medium = medium;
-      if (['rotina_em_familia','volta_as_aulas','educacao_financeira'].includes(campaign)) options.campaign_name = campaign;
+      if (['kit_escola','rotina_em_familia','volta_as_aulas','educacao_financeira'].includes(campaign)) options.campaign_name = campaign;
     }
     tag('config',id,options);
     tag('event','page_view',{send_to:id});
@@ -78,6 +128,7 @@
   };
   window.addEventListener('storage', e => { if (e.key === key || !e.key) apply(read()); });
   document.addEventListener('cb:acao', e => {
+    if(enabled && Object.hasOwn(mapping,e.detail?.name))count(mapping[e.detail.name]);
     if (enabled && allowed.has(e.detail?.name)) tag('event',e.detail.name,{send_to:id});
   });
   // Somente IDs públicos fixos. Não ler texto, nome, saldo ou configurações da família.
@@ -90,8 +141,10 @@
     if (button?.hasAttribute('data-comprar')) window.cbEvent('cidade_construir');
     if (button?.hasAttribute('data-turno')) window.cbEvent('cidade_rodada');
     const a = e.target.closest('a[href]');
+    if(a?.hasAttribute?.('data-whats'))window.cbEvent('whatsapp_clique');
     if (!a || a.origin !== origin) return;
     const model = a.pathname.match(/^\/materiais-gratuitos\/pdfs\/missao-crescer-([a-z0-9-]+)\.pdf$/)?.[1];
+    if(models.has(model))count('pdf');
     if (models.has(model)) tag('event','quadro_pdf_clique',{send_to:id,modelo:model});
     if (a.pathname==='/quadro-de-rotina/' && ['#personalizar','#quadro-semanal'].includes(a.hash)) window.cbEvent('quadro_personalizar_clique');
   });
