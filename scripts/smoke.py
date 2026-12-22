@@ -19,7 +19,7 @@ TEST = r"""<!doctype html><meta charset="utf-8"><body><output>Pendente</output>
 const output = document.querySelector('output');
 const prefix = '__SITE_PREFIX__';
 const base = 'https://missaocrescer.com.br/';
-const pages = ['', '?utm_source=instagram', 'quadro-de-rotina/?rotina=tela&itens=101', 'rotina-antes-da-escola/',
+const pages = ['','materiais-gratuitos/', 'cidade-virtual/', 'aplicativo/', '?utm_source=instagram', 'quadro-de-rotina/?rotina=tela&itens=101', 'rotina-antes-da-escola/',
                'tempo-de-tela/', 'educacao-financeira-infantil/', 'avatar/', 'guias/', 'tarefas-infantis-por-idade/',
                'recompensas-para-criancas/', 'aplicativo-de-tarefas-infantis/',
                'quadro-de-rotina/?rotina=noite&faixa=0&objetivo=casa'];

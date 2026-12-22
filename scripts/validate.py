@@ -99,7 +99,7 @@ for css in (ROOT / "assets").glob("*.css"):
 
 locations = [n.text for n in ElementTree.parse(ROOT/"sitemap.xml").findall(".//{*}loc")]
 assert sorted(locations) == sorted(p.canonical for p in pages.values() if p.canonical)
-assert len(locations) == 10 and len(set(locations)) == 10, locations
+assert len(locations) == 13 and len(set(locations)) == 13, locations
 assert all(url.startswith(BASE) for url in locations)
 assert (ROOT/"robots.txt").read_text().strip() == "User-agent: *\nAllow: /\nSitemap: " + BASE + "sitemap.xml"
 assert OLD_URL not in (ROOT/"sitemap.xml").read_text()

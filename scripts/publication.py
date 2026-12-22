@@ -1,6 +1,7 @@
 """Publicar com URLs da origem realmente associada ao projeto no Pages."""
 from pathlib import Path
 import sys
+from shutil import copytree
 from urllib.request import urlopen
 
 BASE = "https://missaocrescer.com.br/"
@@ -8,6 +9,9 @@ LEGACY = "https://vsbrj.github.io/cascalhoquest-site/"
 
 
 def prepare(host, folder):
+    # Incluir conteúdo e downloads na pasta temporária do Pages.
+    for section in ("materiais-gratuitos", "aplicativo", "cidade-virtual"):
+        copytree(Path(__file__).resolve().parents[1] / section, folder / section, dirs_exist_ok=True)
     if host == "missaocrescer.com.br":
         with urlopen(BASE, timeout=15) as response:
             if response.status != 200 or response.geturl() != BASE or b'id="demonstracao"' not in response.read():
