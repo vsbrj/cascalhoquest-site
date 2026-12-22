@@ -1,0 +1,32 @@
+/* Kit visual original Missão Crescer; independente do editor semanal. */
+.kit-jump{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 26px}
+.kit-jump a{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:12px;font-weight:850;text-decoration:none;border:1px solid var(--green)}
+.kit-jump a:first-child{background:var(--green);color:#fff}.kit-jump a:last-child{background:#fff;color:var(--green)}
+.kit-section{margin:0 0 44px;border-radius:22px;background:#eef6ed;border:1px solid var(--line);overflow:hidden}
+.kit-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);align-items:center;gap:20px;padding:clamp(20px,3vw,36px);background:#154b3d;color:white}
+.kit-hero h2{font:650 clamp(1.6rem,3vw,2.6rem)/1.08 var(--round);color:white}
+.kit-hero p{color:#e4f5e6;max-width:50ch;margin-top:12px}.kit-hero img{width:100%;height:auto;border-radius:12px;object-fit:cover}
+.kit-hero .kit-tag{display:inline-block;color:#ffda67;font:700 1.05rem var(--pixel);margin-bottom:10px}
+.kit-body{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:start;gap:18px;padding:clamp(12px,2.5vw,28px)}
+.kit-controls,.kit-sheet{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.kit-controls h3,.kit-sheet h3{font-size:1.3rem;line-height:1.2}.kit-controls fieldset{border:0;padding:0;margin:12px 0;min-width:0}
+.kit-filter{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kit-filter label:last-child{grid-column:1/-1}
+.kit-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.kit-toolbar button,.kit-nav button{border:1px solid #aac7b9;color:var(--green);background:white;padding:9px 12px;min-height:42px;border-radius:8px;font-weight:800}
+.kit-status{font-size:.9rem;color:var(--muted);margin:8px 0;line-height:1.4}
+.kit-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:440px;overflow:auto;padding:4px;margin-top:12px}
+.kit-card{position:relative;display:flex;align-items:center;flex-direction:column;gap:4px;text-align:center;min-width:0;min-height:116px;border:1px solid #d2e1d9;border-radius:10px;background:#fff;padding:8px 4px;font-size:.76rem!important;overflow-wrap:anywhere;cursor:pointer}
+.kit-card:has(:checked){background:#e8f6ed;border-color:#0b704e;box-shadow:inset 0 -3px #9dd1ac}
+.kit-card input{position:absolute;top:6px;left:6px}
+.kit-card canvas{width:48px;height:48px;image-rendering:pixelated;margin-top:7px}
+.kit-sheet{background:#dcece5;text-align:center}
+.kit-sheet canvas{width:100%;height:auto;display:block;max-width:420px;margin:12px auto;background:white;border:1px solid #b7c7c0;box-shadow:0 5px 13px #123d3623}
+.kit-nav{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:.85rem;font-weight:800}
+.kit-sheet #kit-download{width:100%;justify-content:center;margin-top:12px;border:0;font-weight:900;color:var(--ink);white-space:normal}
+.kit-instructions{padding:0 clamp(18px,3vw,34px) 24px}.kit-instructions h3{margin-bottom:8px}.kit-instructions ol{padding-left:22px;color:var(--muted);font-size:.95rem}
+.kit-instructions li{margin:8px 0}.kit-section [hidden]{display:none!important}
+.kit-section p{line-height:1.45}
+.kit-section h3{margin-bottom:6px}
+@media(max-width:960px){.kit-body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.kit-hero{grid-template-columns:minmax(0,1fr)}.kit-hero img{display:none}.kit-body{padding:10px;gap:10px}.kit-controls,.kit-sheet{padding:12px}.kit-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.kit-filter{grid-template-columns:1fr}.kit-jump a{font-size:.88rem}.kit-nav button{padding:8px}}
+@media print{.kit-section,.kit-jump,.kit-week-heading{display:none!important}}

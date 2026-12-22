@@ -7,7 +7,7 @@
   const canonical = document.querySelector('link[rel=canonical]')?.href;
   if (location.origin !== origin || canonical !== origin + location.pathname || self !== top) return;
   const allowed = new Set(['clique_demonstracao','clique_quadro','inicio_demo_escola','inicio_demo_tela',
-    'aprovacao_demo','conclusao_demo','quadro_pronto','impressao_solicitada','recompensa_escolhida']);
+    'aprovacao_demo','conclusao_demo','quadro_pronto','impressao_solicitada','recompensa_escolhida','kit_pdf_gerado']);
   const sources = ['instagram','facebook','whatsapp','google','youtube','pinterest','tiktok','bing'];
   const params = new URLSearchParams(location.search);
   const source = params.get('utm_source')?.toLowerCase();
@@ -79,3 +79,4 @@
   });
   apply(read());
 })();
+
