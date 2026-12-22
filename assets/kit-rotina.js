@@ -1,104 +1,53 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById('kit-' + id);
-  // Dez categorias com dez atividades diferentes. Ícones desenhados em pixels, sem arte de terceiros.
+  // A ordem de cada grupo corresponde à sua folha de ilustrações (5 × 2).
   const groups = [
-    ['Higiene','care','Escovar os dentes|Lavar as mãos|Tomar banho|Pentear o cabelo|Lavar o rosto|Usar o banheiro|Passar protetor solar com adulto|Cortar as unhas com adulto|Usar fio dental com ajuda|Guardar a toalha'],
-    ['Manhã','sun','Acordar|Abrir a janela com adulto|Arrumar a cama|Vestir a roupa|Tomar café da manhã|Calçar os sapatos|Preparar a mochila|Encher a garrafinha|Conferir o uniforme|Sair de casa'],
-    ['Escola','book','Ir à escola|Fazer o dever de casa|Ler um livro|Organizar o estojo|Revisar o material|Anotar os combinados|Praticar escrita|Praticar matemática|Estudar para uma prova|Fazer uma pausa nos estudos'],
-    ['Alimentação','food','Comer uma fruta|Beber água|Preparar um lanche com adulto|Almoçar|Jantar|Ajudar a pôr a mesa|Levar o copo à pia|Guardar o lanche|Escolher o lanche de amanhã|Experimentar um alimento'],
-    ['Casa','home','Guardar os brinquedos|Guardar os livros|Separar roupa para lavar|Dobrar uma toalha|Organizar o quarto|Regar as plantas com adulto|Recolher a mesa|Varrer com ajuda|Guardar os jogos|Separar materiais para reciclagem'],
-    ['Brincadeira','play','Brincar ao ar livre|Jogar bola|Pular corda|Desenhar|Montar blocos|Fazer um quebra-cabeça|Brincar de faz de conta|Jogar um jogo de mesa|Ouvir música|Dançar'],
-    ['Convivência','heart','Ajudar alguém|Cumprimentar a família|Agradecer|Pedir ajuda|Conversar sobre o dia|Esperar a sua vez|Compartilhar um brinquedo|Combinar uma brincadeira|Guardar algo emprestado|Fazer uma gentileza'],
-    ['Fim de tela','screen','Combinar o tempo de tela|Salvar o jogo|Desligar a televisão|Guardar o controle|Deixar o celular de lado|Escolher um jogo sem tela|Fazer uma pausa da tela|Combinar a última rodada|Organizar os acessórios|Iniciar outra atividade'],
-    ['Noite','moon','Vestir o pijama|Separar a roupa de amanhã|Preparar o material de amanhã|Guardar os sapatos|Escolher uma história|Ler antes de dormir|Diminuir as luzes|Arrumar o travesseiro|Conversar sobre uma conquista|Dormir no horário combinado'],
-    ['Autonomia','star','Escolher uma pequena meta|Marcar uma tarefa feita|Organizar o próprio espaço|Escolher uma recompensa em família|Guardar moedas de brincadeira|Rever a semana|Escolher a próxima missão|Preparar a agenda|Planejar uma atividade|Celebrar o esforço']
+    ['Higiene','Escovar os dentes|Lavar as mãos|Tomar banho|Pentear o cabelo|Lavar o rosto|Usar o banheiro|Passar protetor solar com adulto|Cortar as unhas com adulto|Usar fio dental com ajuda|Guardar a toalha'],
+    ['Manhã','Acordar|Abrir a janela com adulto|Arrumar a cama|Vestir a roupa|Tomar café da manhã|Calçar os sapatos|Preparar a mochila|Encher a garrafinha|Conferir o uniforme|Sair de casa'],
+    ['Escola','Ir à escola|Fazer o dever de casa|Ler um livro|Organizar o estojo|Revisar o material|Anotar os combinados|Praticar escrita|Praticar matemática|Estudar para uma prova|Fazer uma pausa nos estudos'],
+    ['Alimentação','Comer uma fruta|Beber água|Preparar um lanche com adulto|Almoçar|Jantar|Ajudar a pôr a mesa|Levar o copo à pia|Guardar o lanche|Escolher o lanche de amanhã|Experimentar um alimento'],
+    ['Casa','Guardar os brinquedos|Guardar os livros|Separar roupa para lavar|Dobrar uma toalha|Organizar o quarto|Regar as plantas com adulto|Recolher a mesa|Varrer com ajuda|Guardar os jogos|Separar materiais para reciclagem'],
+    ['Brincadeira','Brincar ao ar livre|Jogar bola|Pular corda|Desenhar|Montar blocos|Fazer um quebra-cabeça|Brincar de faz de conta|Jogar um jogo de mesa|Ouvir música|Dançar'],
+    ['Convivência','Ajudar alguém|Cumprimentar a família|Agradecer|Pedir ajuda|Conversar sobre o dia|Esperar a sua vez|Compartilhar um brinquedo|Combinar uma brincadeira|Guardar algo emprestado|Fazer uma gentileza'],
+    ['Fim de tela','Combinar o tempo de tela|Salvar o jogo|Desligar a televisão|Guardar o controle|Deixar o celular de lado|Escolher um jogo sem tela|Fazer uma pausa da tela|Combinar a última rodada|Organizar os acessórios|Iniciar outra atividade'],
+    ['Noite','Vestir o pijama|Separar a roupa de amanhã|Preparar o material de amanhã|Guardar os sapatos|Escolher uma história|Ler antes de dormir|Diminuir as luzes|Arrumar o travesseiro|Conversar sobre uma conquista|Dormir no horário combinado'],
+    ['Autonomia','Escolher uma pequena meta|Marcar uma tarefa feita|Organizar o próprio espaço|Escolher uma recompensa em família|Guardar moedas de brincadeira|Rever a semana|Escolher a próxima missão|Preparar a agenda|Planejar uma atividade|Celebrar o esforço']
   ];
-  const cards = groups.flatMap(([group, icon, words], g) => words.split('|').map((name, i) => ({id:g*10+i,group,icon,name})));
+  const cards = groups.flatMap(([group, words], g) => words.split('|').map((name, i) => ({id:g*10+i,group,name})));
   const themes = {
     forest:{ ink:'#163f35', main:'#176c51', accent:'#efb52d', light:'#e8f4e7', sky:'#d1e7e3' },
     galaxy:{ ink:'#26395a', main:'#355899', accent:'#edb63c', light:'#eaf0ff', sky:'#cdddf7' },
     ink:{ ink:'#222222', main:'#333333', accent:'#999999', light:'#ffffff', sky:'#ffffff' }
   };
-  // Pixel art autoral, com contornos escuros e motivos por categoria.
-  const art = {
-    care:['...OO.......','..OWWO......','..OWWO......','..OWWO......','..OWWO......','..OWWO......','..OWWO......','..OAAAOO....','..OAAAAAO...','..OAAAAAO...','..OOOOOOO...','............'],
-    sun:['.....Y......','..Y..Y..Y...','...YYYY.....','..YYYYYY....','..YYOYYY....','.YYYYYYYY...','..YYYYYY....','..YYYYYY....','...YYYY.....','..Y..Y..Y...','.....Y......','............'],
-    book:['............','.OOOOOOOOOO.','.OWWWOWWWWO.','.OWAWOWAWOW.','.OWWWOWWWWO.','.OWAWOWAWOW.','.OWWWOWWWWO.','.OWWWOWWWWO.','.OAAA OAAAO.'.replace(' ', 'A'),'.OOOOOOOOOO.','............','............'],
-    food:['.....GG.....','....GG......','..RRRRRR....','.RRRRRRRR...','.RRRWRRRRR..','.RRRRRRRRR..','.RRRRRRRRR..','..RRRRRRR...','..RRRRRRR...','...RRRRR....','....RRR.....','............'],
-    home:['.....O......','....OYO.....','...OYYYO....','..OYYYYYO...','.OYYYYYYYO..','OOO O O OOO.'.replaceAll(' ','O'),'..OWWWWO....','..OWOOWO....','..OWOOWO....','..OWOOWO....','..OOOOOO....','............'],
-    play:['....OOOO....','..OOWWWWOO..','.OWWWOOWWWO.','.OWWOOOOWWO.','OWWWOOOOWWWO','OWWWWOOWWWWO','OWWOWWWWOWWO','OWOOWWWWOOWO','.OWWWWWWWWO.','.OOWWWWWOO..','...OOOOOO...','............'],
-    heart:['............','..RR..RR....','.RRRRRRRR...','RRRRRRRRRR..','RRRRRRRRRR..','.RRRRRRRR...','..RRRRRR....','...RRRR.....','....RR......','............','............','............'],
-    screen:['............','.OOOOOOOOOO.','.OAAAAAAAAO.','.OAWWAAAAAO.','.OAAWWAAAAO.','.OAAAWWAAAO.','.OAAAAAAAAO.','.OOOOOOOOOO.','.....OO.....','...OOOOOO...','............','............'],
-    moon:['......YY....','....YYYY....','...YYYY.....','..YYYY......','..YYYY...W..','..YYYY......','..YYYYY.....','...YYYYYY...','....YYYYYY..','.....YYYY...','............','............'],
-    star:['.....YY.....','.....YY.....','....YYYY....','YYYYYYYYYYYY','.YYYYYYYYYY.','..YYYYYYYY..','...YYYYYY...','..YYYYYYYY..','..YYY..YYY..','.YY......YY.','............','............']
-  };
-  Object.assign(art,{
-    tooth:['..OOOO..OOOO','..OWWOOOOOWO','..OWWWWWWWWO','..OWWWWWWWWO','...OWWWWWWO.','...OWWWWWWO.','...OWWOOWWO.','...OWWOOWWO.','....OO..OO..','............'],
-    bed:['............','OO..........','OWOOOOOOOO..','OWWAAAAAAAO.','OWWAAAAAAAO.','OOOOOOOOOOOO','O..........O','O..........O','............'],
-    bag:['....OOOO....','...OWWWWO...','..OOOOOOOO..','..OAAAAAAO..','..OAAAAAAO..','..OAAWWAAO..','..OAAWWAAO..','..OAAAAAAO..','..OOOOOOOO..','............'],
-    bottle:['.....OO.....','....OOOO....','....OWWO....','...OAAAAO...','...OAAAAO...','...OWAAAO...','...OWAAAO...','...OAAAAO...','...OOOOOO...','............'],
-    clock:['....OOOO....','..OOYYYYOO..','.OYYYYYYYYO.','OYYYYOYYYYYO','OYYYYOYYYYYO','OYYYYOOOYYYO','OYYYYYYYYYYO','.OYYYYYYYYO.','..OOOOOOOO..','............'],
-    shirt:['...OO..OO...','..OAAOOAAO..','.OAAAAAAAAO.','OAAOAAAAOAAO','OO.OAAAAO.OO','...OAAAAO...','...OAAAAO...','...OOOOOO...','............'],
-    pencil:['........OO..','.......OYYO.','......OYYO..','.....OYYO...','....OYYO....','...OYYO.....','..OWYO......','.OWWO.......','OOO.........','............'],
-    cup:['............','..OOOOOOO...','..OAAAAAOOO.','..OAAAAAO.O.','..OAAAAAOOO.','..OAAAAAO...','...OOOOO....','............'],
-    plant:['....G..G....','...GGGGGG...','....GGGG....','..GG.GG.GG..','.....GG.....','..OOOOOOOO..','..ORRRRRRO..','...ORRRRO...','...OOOOOO...','............'],
-    blocks:['............','.....OOOO...','.....OYYO...','.....OOOO...','..OOOOOOOO..','..OAAROYYO..','..OAAROYYO..','..OOOOOOOO..','............'],
-    music:['.........OO.','....OOOOOOO.','....O.....O.','....O.....O.','....O.....O.','..OOO...OOO.','.OOOO..OOOO.','..OO....OO..','............'],
-    coin:['....OOOO....','..OOYYYYOO..','.OYYYYYYYYO.','OYYYYOOYYYYO','OYYYOYYY YYO'.replace(' ', 'Y'),'OYYYYOOYYYYO','.OYYYYYYYYO.','..OOYYYYOO..','....OOOO....','............'],
-    moonbook:['.....YYY....','...YYYY.....','..YYYY......','..YYYY...W..','...YYYYYY...','....YYYYY...','..OOOOOOOO..','..OWWOWWWO..','..OOOOOOOO..','............']
-  });
-  Object.assign(art,{
-    brush:['.......OO...','......OWWO..','.....OWWO...','....OWWO....','...OAAO.....','..OAAO......','.OAAO.......','OAAO........','OOO.........'],
-    hands:['..O...O.....','..YO.YO.....','..YO.YO.....','O.YO.YO.O...','OYOOOYOYO...','.OYYYYYYO...','..OYYYYO....','...OOOO.....','............'],
-    shower:['..OOOO......','..O..OO.....','..O..OAO....','..O..OOO....','......A.A...','.....A.A.A..','....A.A.A...','.....A.A....','............'],
-    comb:['............','OOOOOOOOOO..','OYYYYYYYYO..','OOOOOOOOOO..','O.O.O.O.O...','O.O.O.O.O...','............'],
-    face:['....OOOO....','..OOYYYYOO..','.OYYYYYYYYO.','.OYOYYOYYYO.','.OYYYYYYYYO.','.OYYOOOOYYO.','..OYYYYYYO..','...OOOOOO...','............'],
-    toilet:['.OOOOO......','.OWWWO......','.OWWWO......','.OWWWOOOOOO.','.OWWWWWWWWO.','..OAAAAAAO..','...OOOOOO...','....OWWO....','....OOOO....'],
-    lotion:['.....OO.....','....OOOO....','...OWWWWO...','...OYYYYO...','...OYOOYO...','...OYYYYO...','...OWWWWO...','...OOOOOO...','............'],
-    scissors:['.OO....OO...','O..O..O..O..','.OO.OO.OO...','....OO......','...O..O.....','..O....O....','.O......O...','............'],
-    towel:['..OOOOOOOO..','..OAAAAAAO..','..OAAAAAAO..','..OWWWWWWO..','..OAAAAAAO..','..OAAAAAAO..','..OOOOOOOO..','............'],
-    window:['.OOOOOOOOOO.','.OAAAAOAAAO.','.OAAAAOAAAO.','.OAAAAOAAAO.','.OOOOOOOOOO.','.OAAAAOAAAO.','.OAAAAOAAAO.','.OOOOOOOOOO.','............'],
-    shoe:['............','...OOOO.....','...OAAO.....','...OAAOO....','...OAAAAOO..','..OAAAAAAOO.','..OOOOOOOOO.','............'],
-    school:['.....OO.....','....OYYO....','...OYYYYO...','..OOOOOOOO..','..OWA AWO...'.replace(' ','A'),'..OWWWWWO...','..OWOOOWO...','..OOOOOOO...','............'],
-    notebook:['..OOOOOOOO..','..OWWWWWWO..','..OWAAAAWO..','..OWWWWWWO..','..OWAAAAWO..','..OWWWWWWO..','..OWAAAAWO..','..OOOOOOOO..','............'],
-    numbers:['............','..OO..OOO...','...O....O...','...O..OOO...','...O..O.....','..OOO.OOO...','............'],
-    plate:['....OOOO....','..OOAAAAOO..','.OAAWWWWAAO.','OAAWWWWWWAAO','OAAWWWWWWAAO','.OAAWWWWAAO.','..OOAAAAOO..','....OOOO....','............'],
-    bread:['...OOOOOO...','..OYYYYYYO..','.OYYYYYYYYO.','.OYYYYYYYYO.','.OYYYYYYYYO.','.OYYYYYYYYO.','..OOOOOOOO..','............'],
-    table:['............','OOOOOOOOOOOO','OYYYYYYYYYYO','OOOOOOOOOOOO','..O......O..','..O......O..','..O......O..','............'],
-    basket:['............','..OOOOOOOO..','.OYYYYYYYYO.','.OYOYOYOYYO.','.OYYYYYYYYO.','..OOOOOOOO..','............'],
-    broom:['........OO..','.......OO...','......OO....','.....OO.....','....OO......','...OYYO.....','..OYYYYO....','.OYYYYYYO...','OOOOOOOOOO..'],
-    tree:['....GGGG....','...GGGGGG...','..GGGGGGGG..','.GGGGGGGGGG.','..GGGGGGGG..','.....OO.....','.....OO.....','....OOOO....'],
-    recycle:['.....GG.....','....GGGG....','...GG..GG...','......GGG...','..GG........','.GGGG..GGG..','..GGGGGGG...','....GG......'],
-    ball:art.play,
-    rope:['..O......O..','..O......O..','..O......O..','...O....O...','...O....O...','....OOOO....','............'],
-    palette:['...OOOOOO...','..OYYRRRRO..','.OYYWWAAAO..','.OYYWOOOAO..','.OGGWWAAAO..','..OGGGAAO...','...OOOOO....'],
-    puzzle:['............','..OO..OO....','.OAAOOAAO...','.OAAAAAAO...','..OOAAOO....','...OAAO.....','...OOOO.....'],
-    chat:['............','..OOOOOOOO..','.OAAAAAAAAO.','.OA O O A AO.'.replaceAll(' ','A'),'.OAAAAAAAAO.','..OOOOOOOO..','...OO.......','...O........'],
-    gift:['..OO..OO....','...OOOO.....','.OOOOOOOOOO.','.ORRYYRRRRO.','.ORRYYRRRRO.','.ORRYYRRRRO.','.OOOOOOOOOO.'],
-    pause:['............','..OO..OO....','..OA..AO....','..OA..AO....','..OA..AO....','..OO..OO....','............'],
-    controller:['............','...OOOOOO...','..OAAAAAAO..','.OAOAAOAAAO.','.OOOAAAOOAO.','.OAOAAAAAAO.','..OO....OO..','............'],
-    phone:['....OOOO....','....OAAO....','....OAAO....','....OAAO....','....OAAO....','....OWWO....','....OOOO....','............'],
-    plug:['............','..O..O......','..O..O......','.OOOOOO.....','.OAAAAO.....','..OOOO......','...O........','...OOOO.....'],
-    lamp:['.....OO.....','....OYYO....','...OYYYYO...','..OYYYYYYO..','..OOOOOOOO..','.....OO.....','...OOOOOO...'],
-    check:['.OOOOOOOOOO.','.OWWWWWWWWO.','.OWWWWWGWWO.','.OWWWWGGWWO.','.OWGWGGWWWO.','.OWGGGWWWWO.','.OWWWWWWWWO.','.OOOOOOOOOO.'],
-    calendar:['..OO...OO...','.OOOOOOOOOO.','.OYYYYYYYYO.','.OOOOOOOOOO.','.OWOWOWOWWO.','.OWWWWWWWWO.','.OWOWOWOWWO.','.OOOOOOOOOO.'],
-    flag:['..OOOOOOOO..','..ORRRRRRO..','..ORRRRRO...','..ORRRRO....','..O.........','..O.........','..O.........','..O.........'],
-    trophy:['..OOOOOOOO..','.OYYYYYYYYO.','OOYYYYYYYYOO','O.OYYYYYYO.O','OO.OYYYYO.OO','....OOOO....','.....OO.....','...OOOOOO...'],
-  });
-  const specific=[
-    'tooth','hands','shower','comb','face','toilet','lotion','scissors','brush','towel',
-    'clock','window','bed','shirt','bread','shoe','bag','bottle','shirt','home',
-    'school','notebook','book','pencil','bag','notebook','pencil','numbers','book','pause',
-    'food','cup','bread','plate','plate','table','cup','basket','bread','food',
-    'blocks','book','basket','towel','home','plant','plate','broom','controller','recycle',
-    'tree','ball','rope','palette','blocks','puzzle','star','controller','music','music',
-    'hands','heart','chat','chat','chat','clock','blocks','play','gift','heart',
-    'clock','controller','screen','controller','phone','play','pause','clock','plug','flag',
-    'shirt','shirt','bag','shoe','moonbook','moonbook','lamp','bed','trophy','moon',
-    'flag','check','home','gift','coin','calendar','star','notebook','calendar','trophy'
-  ];
-  cards.forEach(c=>{c.icon=specific[c.id]||c.icon;});
+  const source=document.currentScript.src;
+  const sheets=groups.map(()=>new Image());
+  function loadArt(){
+    return Promise.all(sheets.map((img,i)=>new Promise((resolve,reject)=>{
+      if(img.naturalWidth===1120 && img.naturalHeight===448)return resolve();
+      img.onload=()=>img.naturalWidth===1120 && img.naturalHeight===448 ? resolve() : reject();
+      img.onerror=reject;
+      img.src=new URL('rotina-3d-'+i+'.webp',source).href;
+    }))).then(()=>true,()=>false);
+  }
+  const ready=loadArt();
+  const colors=['#087a92','#ad570c','#395fbc','#b54125','#237149','#8542aa','#bb3759','#4456a5','#523f99','#167053'];
+  function scene(c,id,x,y,size){
+    const sheet=sheets[Math.floor(id/10)];
+    if(!sheet.naturalWidth)return;
+    c.save();
+    c.imageSmoothingQuality='high';
+    c.drawImage(sheet,id%5*224,Math.floor(id%10/5)*224,224,224,x,y,size,size);
+    if(mode==='ink'){
+      const frame=c.getImageData(x,y,size,size),d=frame.data;
+      for(let i=0;i<d.length;i+=4)d[i]=d[i+1]=d[i+2]=.299*d[i]+.587*d[i+1]+.114*d[i+2];
+      c.putImageData(frame,x,y);
+    }
+    c.restore();
+  }
+  function round(c,x,y,w,h,r,fill){
+    c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();
+  }
   const start = [0,1,10,12,14,16,20,21,31,40,50,60,71,73,80,85,90,91];
   const chosen = new Set(start);
   let mode = 'forest';
@@ -109,11 +58,6 @@
     c.font=weight+' '+size+'px Arial, sans-serif'; c.fillStyle=color; c.textAlign=align; c.textBaseline='middle'; c.fillText(t,x,y);
   };
   const rect=(c,x,y,w,h,fill,stroke)=>{c.fillStyle=fill;c.fillRect(x,y,w,h);if(stroke){c.strokeStyle=stroke;c.lineWidth=3;c.strokeRect(x,y,w,h);}};
-  const pixel=(c,icon,x,y,size,p)=>{
-    const palette={O:p.ink,W:'#ffffff',A:mode==='ink'?'#bbbbbb':'#58b6ca',G:mode==='ink'?'#777777':'#399765',R:mode==='ink'?'#777777':'#d85d60',Y:p.accent};
-    const data=art[icon]||art.star, d=Math.floor(size/12);
-    data.forEach((row,j)=>[...row].forEach((v,i)=>{if(palette[v])rect(c,x+i*d,y+j*d,d,d,palette[v]);}));
-  };
   function wrap(c,t,x,y,width,size,p){
     c.font='700 '+size+'px Arial, sans-serif';
     const lines=[];let line='';
@@ -124,10 +68,10 @@
   function base(c,heading,sub,page){
     const p=themes[mode];
     rect(c,0,0,W,H,'#fff');
-    rect(c,margin,margin,W-2*margin,148,p.light,p.main);
-    if(mode!=='ink'){rect(c,W-margin-126,margin,126,148,p.main);rect(c,W-margin-126,margin+100,126,48,p.accent);}
-    rect(c,margin,margin,18,148,p.main);
-    for(let i=0;i<7;i++) rect(c,W-margin-30-i*18,margin+16+(i%3)*14,12,12,i%2?p.accent:p.main);
+    round(c,margin,margin,W-2*margin,148,24,p.light);
+    round(c,margin+14,margin+14,10,120,5,p.accent);
+    round(c,W-margin-174,margin,174,148,22,'#fff');
+    scene(c,[96,95,99][page-1]??91,W-margin-162,margin,148);
     text(c,'MISSÃO CRESCER',margin+44,margin+30,23,800,p.main);
     text(c,heading,margin+44,margin+80,48,800,p.ink);
     text(c,sub,margin,margin+183,25,400,p.ink);
@@ -138,19 +82,20 @@
   const dashed=(c,x,y,w,h,p)=>{c.save();c.strokeStyle=p.main;c.lineWidth=2;c.setLineDash([12,9]);c.strokeRect(x,y,w,h);c.restore();};
   function taskCard(c,item,x,y,p){
     rect(c,x,y,cardW,cardH,'#fff');dashed(c,x,y,cardW,cardH,p);
-    rect(c,x+10,y+10,cardW-20,34,p.light);
-    text(c,item.group,x+cardW/2,y+27,20,700,p.main,'center');
-    rect(c,x+cardW/2-68,y+49,136,124,p.light);
-    pixel(c,item.icon,x+cardW/2-55,y+54,120,p);
-    wrap(c,item.name,x+cardW/2,y+202,cardW-32,28,p);
+    const tone=mode==='ink'?p.ink:colors[Math.floor(item.id/10)];
+    scene(c,item.id,x+95,y+7,166);
+    round(c,x+9,y+9,7,34,3,tone);
+    c.save();c.translate(x+34,y+160);c.rotate(-Math.PI/2);text(c,item.group,0,0,18,700,tone);c.restore();
+    round(c,x+8,y+175,cardW-16,62,14,p.light);
+    wrap(c,item.name,x+cardW/2,y+206,cardW-30,26,p);
   }
   function panel(c,page){
     const p=base(c,'Meu mapa do dia','Escolha até quatro missões por momento. Encaixe os cartões recortados.',page);
-    const moments=[['Manhã','sun'],['Tarde','play'],['Noite','moon']];
+    const moments=[['Manhã',10],['Tarde',50],['Noite',89]];
     moments.forEach(([label,icon],i)=>{
       const x=margin+i*(cardW+gap);
-      rect(c,x,290,cardW,90,p.light,p.main);pixel(c,icon,x+16,300,62,p);
-      text(c,label,x+cardW/2+20,335,38,800,p.ink,'center');
+      round(c,x,290,cardW,98,16,p.light);scene(c,icon,x,290,98);
+      text(c,label,x+cardW/2+40,339,38,800,p.ink,'center');
       for(let j=0;j<4;j++){
         const y=400+j*(cardH+gap);
         dashed(c,x,y,cardW,cardH,p);
@@ -173,7 +118,7 @@
   function tags(c,page){
     const p=base(c,'Dias e pequenas conquistas','Recorte as etiquetas. Use os espaços em branco para criar suas próprias missões.',page);
     dayNames.forEach((d,i)=>{const x=margin+(i%3)*(cardW+gap),y=300+Math.floor(i/3)*115;dashed(c,x,y,cardW,100,p);text(c,d,x+cardW/2,y+50,35,700,p.ink,'center');});
-    ['Minha meta','Esforço','Conquista','Combinado','Recompensa','Preciso de ajuda'].forEach((d,i)=>{const x=margin+(i%3)*(cardW+gap),y=680+Math.floor(i/3)*115;dashed(c,x,y,cardW,100,p);pixel(c,'star',x+15,y+20,60,p);text(c,d,x+cardW/2+30,y+50,25,700,p.ink,'center');});
+    ['Minha meta','Esforço','Conquista','Combinado','Recompensa','Preciso de ajuda'].forEach((d,i)=>{const x=margin+(i%3)*(cardW+gap),y=680+Math.floor(i/3)*115;dashed(c,x,y,cardW,100,p);scene(c,[90,59,99,25,93,63][i],x+6,y+10,80);text(c,d,x+cardW/2+40,y+50,24,700,p.ink,'center');});
     for(let i=0;i<6;i++){const x=margin+(i%3)*(cardW+gap),y=940+Math.floor(i/3)*(cardH+gap);dashed(c,x,y,cardW,cardH,p);text(c,'Minha missão',x+cardW/2,y+35,25,700,p.main,'center');}
   }
   const ordered=()=>cards.filter(a=>chosen.has(a.id));
@@ -200,8 +145,8 @@
     const nodes=list.map(a=>{
       const label=document.createElement('label');label.className='kit-card';
       const inp=document.createElement('input');inp.type='checkbox';inp.checked=chosen.has(a.id);inp.dataset.card=a.id;
-      const canvas=document.createElement('canvas');canvas.width=72;canvas.height=72;canvas.setAttribute('aria-hidden','true');
-      pixel(canvas.getContext('2d'),a.icon,6,6,60,themes[mode]);
+      const canvas=document.createElement('canvas');canvas.width=192;canvas.height=192;canvas.setAttribute('aria-hidden','true');
+      scene(canvas.getContext('2d'),a.id,0,0,192);
       const span=document.createElement('span');span.textContent=a.name;
       inp.addEventListener('change',()=>{inp.checked?chosen.add(a.id):chosen.delete(a.id);preview();});
       label.append(inp,canvas,span);return label;
@@ -240,6 +185,13 @@
       const total=countPages();
       // Trava as escolhas enquanto gera para manter todas as folhas consistentes.
       $('controls').disabled=true;$('cards').inert=true;
+      if(!await ready){
+        if(!await loadArt()){
+          $('status').textContent='Faltam ilustrações. Confira a conexão e tente baixar novamente.';
+          return;
+        }
+        render();
+      }
       for(let n=0;n<total;n++){
         draw(c,n);
         const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.94));
@@ -262,5 +214,14 @@
   $('none').addEventListener('click',()=>{chosen.clear();render();});
   $('prev').addEventListener('click',()=>{page--;preview();});$('next').addEventListener('click',()=>{page++;preview();});
   $('download').addEventListener('click',download);
-  $('app').hidden=false;render();
+  $('app').hidden=false;
+  render();
+  ready.then(ok=>{
+    for(const el of $('cards').children){
+      const [input,canvas]=el.children;
+      scene(canvas.getContext('2d'),Number(input.dataset.card),0,0,192);
+    }
+    preview();
+    if(!ok)$('status').textContent='Algumas ilustrações não carregaram. Ao baixar, vamos tentar novamente.';
+  });
 })();
