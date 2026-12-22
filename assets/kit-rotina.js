@@ -21,18 +21,34 @@
     ink:{ ink:'#222222', main:'#333333', accent:'#999999', light:'#ffffff', sky:'#ffffff' }
   };
   const source=document.currentScript.src;
-  const sheets=groups.map(()=>new Image());
+  const sheets=Array.from({length:21},()=>new Image());
+  let cast='mix';
+  const name=()=>$('child').value.trim();
+  // As primeiras dez folhas contêm a turma original. As próximas dez
+  // complementam cenas individuais. A última traz os grupos de meninos.
+  const girlSwap=new Set([0,4,9,10,13,15,18,19,21,24,26,28,30,32,34,35,37,39,41,43,45,47,49,50,52,54,56,59,60,62,64,68,72,74,76,79,81,83,85,87,89,91,93,94,95,97]);
+  const both=[57,66,77,99,65,67];
+  const objects=[2,5,7,8,17,23,71];
+  function indexFor(id,character){
+    if(character==='mix'||objects.includes(id))return id;
+    if(both.includes(id))return character==='boy'?200+both.indexOf(id):100+id;
+    return girlSwap.has(id)===(character==='girl')?100+id:id;
+  }
   function loadArt(){
     return Promise.all(sheets.map((img,i)=>new Promise((resolve,reject)=>{
       if(img.naturalWidth===1120 && img.naturalHeight===448)return resolve();
       img.onload=()=>img.naturalWidth===1120 && img.naturalHeight===448 ? resolve() : reject();
       img.onerror=reject;
-      img.src=new URL('rotina-3d-'+i+'.webp',source).href;
+      img.src=new URL((i<10?'rotina-3d-'+i:'par-'+(i-10))+'.webp',source).href;
     }))).then(()=>true,()=>false);
   }
   const ready=loadArt();
+  const backdrop=new Image();
+  backdrop.onload=()=>preview();
+  if(!backdrop.naturalWidth)backdrop.src=new URL("aventura.webp",source).href;
   const colors=['#087a92','#ad570c','#395fbc','#b54125','#237149','#8542aa','#bb3759','#4456a5','#523f99','#167053'];
-  function scene(c,id,x,y,size){
+  function scene(c,id,x,y,size,character=cast){
+    id=indexFor(id,character);
     const sheet=sheets[Math.floor(id/10)];
     if(!sheet.naturalWidth)return;
     c.save();
@@ -59,6 +75,8 @@
   };
   const rect=(c,x,y,w,h,fill,stroke)=>{c.fillStyle=fill;c.fillRect(x,y,w,h);if(stroke){c.strokeStyle=stroke;c.lineWidth=3;c.strokeRect(x,y,w,h);}};
   function wrap(c,t,x,y,width,size,p){
+    c.font="700 "+size+"px Arial, sans-serif";
+    t=t.split(" ").map(word=>{let out="",part="";for(const ch of word){if(c.measureText(part+ch).width>width){out+=part+" ";part="";}part+=ch;}return out+part;}).join(" ");
     c.font='700 '+size+'px Arial, sans-serif';
     const lines=[];let line='';
     for(const word of t.split(' ')){const next=line?line+' '+word:word;if(c.measureText(next).width>width&&line){lines.push(line);line=word;}else line=next;}
@@ -73,6 +91,7 @@
     round(c,W-margin-174,margin,174,148,22,'#fff');
     scene(c,[96,95,99][page-1]??91,W-margin-162,margin,148);
     text(c,'MISSÃO CRESCER',margin+44,margin+30,23,800,p.main);
+    c.textAlign='right';c.fillText(name(),W-margin-199,margin+30,548);
     text(c,heading,margin+44,margin+80,48,800,p.ink);
     text(c,sub,margin,margin+183,25,400,p.ink);
     text(c,'Pequenas missões. Grandes mundos.',margin,H-62,22,700,p.main);
@@ -87,6 +106,11 @@
     round(c,x+9,y+9,7,34,3,tone);
     c.save();c.translate(x+34,y+160);c.rotate(-Math.PI/2);text(c,item.group,0,0,18,700,tone);c.restore();
     round(c,x+8,y+175,cardW-16,62,14,p.light);
+    if(name()){
+      c.save();c.translate(x+cardW-28,y+88);c.rotate(-Math.PI/2);
+      c.font='bold 17px Arial';c.textAlign='center';c.fillStyle=p.main;
+      c.fillText(name(),0,0,150);c.restore();
+    }
     wrap(c,item.name,x+cardW/2,y+206,cardW-30,26,p);
   }
   function panel(c,page){
@@ -105,15 +129,62 @@
     text(c,'Dia escolhido: _____________________',margin,1510,31,700,p.ink);
     text(c,'Combinado da família: ___________________________________________',margin,1583,28,400,p.ink);
   }
+  function star(c,x,y,on,p){
+    c.beginPath();
+    for(let i=0;i<10;i++){
+      const angle=i*Math.PI/5-Math.PI/2,r=i%2?14:29;
+      c.lineTo(x+Math.cos(angle)*r,y+Math.sin(angle)*r);
+    }
+    c.closePath();c.lineWidth=3;c.lineJoin='round';
+    c.fillStyle=on?(mode==='ink'?p.ink:p.accent):'#fff';
+    c.fill();c.strokeStyle=on?p.ink:'#8d9c97';c.stroke();
+  }
   function week(c,page){
-    const p=base(c,'Minha aventura semanal','Escreva as missões, marque o que fez e conversem sobre o progresso.',page);
-    const x=margin,y=320,side=317,dw=111,rh=118;
-    rect(c,x,y,side,76,p.light,p.main);text(c,'Missão da semana',x+17,y+38,28,700,p.ink);
-    dayNames.forEach((d,i)=>{rect(c,x+side+i*dw,y,dw,76,p.light,p.main);text(c,d.slice(0,3),x+side+i*dw+dw/2,y+38,28,700,p.ink,'center');});
-    for(let j=0;j<8;j++){const yy=y+76+j*rh;rect(c,x,yy,side,rh,'#fff',p.main);for(let i=0;i<7;i++){rect(c,x+side+i*dw,yy,dw,rh,'#fff',p.main);rect(c,x+side+i*dw+38,yy+41,35,35,'#fff',p.main);}}
-    text(c,'Nossa meta: _______________________________________________',margin,1405,29,700,p.ink);
-    text(c,'O que ficou mais fácil? ______________________________________',margin,1487,29,700,p.ink);
-    text(c,'Recompensa combinada: ______________________________________',margin,1569,29,700,p.ink);
+    const {rows,week,dates,target,prize,stars}=window.weeklyRoutine();
+    const p=base(c,'Minha aventura semanal',dates,page);
+    const landscape=backdrop;
+    if(mode!=='ink' && landscape.naturalWidth){
+      c.save();
+      round(c,margin,margin,1100,195,22,p.main);c.clip();
+      c.drawImage(landscape,0,60,1200,213,margin,margin,1100,195);
+      const shade=c.createLinearGradient(70,0,790,0);
+      shade.addColorStop(0,mode==='forest'?'#06382cbf':'#132c66ee');
+      shade.addColorStop(.72,mode==='forest'?'#06382c91':'#132c66b0');
+      shade.addColorStop(1,'transparent');
+      rect(c,margin,margin,1100,195,shade);
+      text(c,'MISSÃO CRESCER',110,110,22,700,'#ffdd66');
+      c.font='bold 44px Arial';c.fillStyle='#fff';
+      c.fillText(name()?'Semana de '+name():'Minha aventura semanal',110,168,550);
+      text(c,dates,110,223,24,600,'#fff');
+      c.restore();
+    }
+    if(mode==="ink"||!landscape.naturalWidth)text(c,stars+(stars===1?' estrela conquistada':' estrelas conquistadas'),W-margin,253,25,700,p.main,'right');
+    const side=448,dw=(1100-side)/week.length;
+    round(c,margin,300,1100,78,18,mode==='ink'?'#fff':p.main);
+    const head=mode==='ink'?p.main:'#fff';
+    text(c,'Minhas missões',margin+24,339,32,700,head);
+    week.forEach((d,i)=>text(c,d.slice(0,3),margin+side+(i+.5)*dw,339,26,700,head,'center'));
+    for(let n=0;n<6;n++){
+      const y=391+n*146,row=rows[n];
+      round(c,margin,y,1100,136,18,n%2?'#fff':p.light);
+      if(row?.text){
+        scene(c,row.art,margin+10,y+7,122);
+        const label=row.text;
+        wrap(c,label,margin+287,y+68,286,22,p);
+      }else rect(c,margin+20,y+95,400,2,'#b5c9bf');
+      week.forEach((d,i)=>star(c,margin+side+(i+.5)*dw,y+68,row?.marks[i],p));
+    }
+    [[90,'Nossa meta',target],[93,'Recompensa combinada',prize]].forEach(([id,title,body],i)=>{
+      const x=margin+559*i;
+      round(c,x,1290,541,190,22,p.light);
+      scene(c,id,x+12,1325,118);
+      text(c,title,x+146,1334,26,700,p.main);
+      if(body)wrap(c,body,x+334,1412,365,23,p);
+      else rect(c,x+148,1435,360,2,p.main);
+    });
+    scene(c,99,margin,1502,136);
+    text(c,(stars===1?'1 estrela':stars+' estrelas')+' • Qual conquista vamos celebrar?',margin+160,1542,29,700,p.ink);
+    rect(c,margin+160,1612,925,2,p.main);
   }
   function tags(c,page){
     const p=base(c,'Dias e pequenas conquistas','Recorte as etiquetas. Use os espaços em branco para criar suas próprias missões.',page);
@@ -177,43 +248,69 @@
     add('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
     return new Blob(parts,{type:'application/pdf'});
   }
-  async function download(){
-    const btn=$('download');btn.disabled=true;$('status').textContent='Preparando seu PDF…';
+  async function download(onlyWeek=false){
+    const status=$(onlyWeek?'week-status':'status');
+    const locks=[document.getElementById('personalizar'),document.querySelector('.q-columns'),$('app')];
+    locks.forEach(el=>el.inert=true);
+    const btn=$('download');btn.disabled=true;status.textContent='Preparando seu PDF…';
     try{
       const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
       const c=canvas.getContext('2d'),images=[];
-      const total=countPages();
+      const total=onlyWeek?1:countPages();
       // Trava as escolhas enquanto gera para manter todas as folhas consistentes.
       $('controls').disabled=true;$('cards').inert=true;
       if(!await ready){
         if(!await loadArt()){
-          $('status').textContent='Faltam ilustrações. Confira a conexão e tente baixar novamente.';
+          status.textContent='Faltam ilustrações. Confira a conexão e tente baixar novamente.';
           return;
         }
         render();
       }
       for(let n=0;n<total;n++){
-        draw(c,n);
+        if(onlyWeek)week(c,1);else draw(c,n);
         const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.94));
         if(!blob)throw Error('imagem indisponível');
         images.push(new Uint8Array(await blob.arrayBuffer()));
       }
       const url=URL.createObjectURL(pdf(images));const a=document.createElement('a');
-      a.href=url;a.download='missao-crescer-kit-rotina-'+mode+'.pdf';document.body.append(a);a.click();a.remove();
+      a.href=url;a.download=onlyWeek?'missao-crescer-semana.pdf':'missao-crescer-kit-rotina-'+mode+'.pdf';document.body.append(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),60000);
-      $('status').textContent='PDF preparado. Confira os downloads do navegador.';
+      status.textContent='PDF preparado. Confira os downloads do navegador.';
       window.cbEvent?.('kit_pdf_gerado');
-    }catch(e){$('status').textContent='Não foi possível preparar o PDF. Tente novamente ou selecione menos cartões.';}
-    finally{btn.disabled=false;$('controls').disabled=false;$('cards').inert=false;}
+    }catch(e){status.textContent='Não foi possível preparar o PDF. Tente novamente ou selecione menos cartões.';}
+    finally{locks.forEach(el=>el.inert=false);btn.disabled=false;$('controls').disabled=false;$('cards').inert=false;}
   }
   groups.forEach(([group])=>{const opt=document.createElement('option');opt.value=group;opt.textContent=group;$('category').append(opt);});
-  $('theme').addEventListener('change',()=>{mode=$('theme').value;render();});
+  $('theme').addEventListener('change',()=>{mode=$('theme').value;render();refresh();});
   $('category').addEventListener('change',render);$('search').addEventListener('input',render);
   $('all').addEventListener('click',()=>{cards.forEach(a=>chosen.add(a.id));render();});
   $('starter').addEventListener('click',()=>{chosen.clear();start.forEach(id=>chosen.add(id));render();});
   $('none').addEventListener('click',()=>{chosen.clear();render();});
   $('prev').addEventListener('click',()=>{page--;preview();});$('next').addEventListener('click',()=>{page++;preview();});
-  $('download').addEventListener('click',download);
+  $('download').addEventListener('click',()=>download());
+  function refresh(){
+    for(const el of document.querySelectorAll('canvas[data-scene]')){
+      const ctx=el.getContext('2d');
+      ctx.clearRect(0,0,el.width,el.height);
+      scene(ctx,Number(el.dataset.scene),0,0,el.width);
+    }
+    preview();
+  }
+  window.routineArt={
+    refresh,download:()=>download(true),
+    options(select,id){
+      for(const card of cards)select.add(new Option("Cena · "+card.name,card.id,false,card.id===id));
+    }
+  };
+  document.getElementById('personalizar').hidden=false;
+  $('cast').addEventListener('change',e=>{cast=e.target.value;render();refresh();});
+  const links=[...document.querySelectorAll(".kit-jump a")];
+  function indicate(){
+    const current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<135).pop()||links[0];
+    for(const link of links)if(link===current)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");
+  }
+  window.addEventListener("scroll",indicate,{passive:true});indicate();
+  document.dispatchEvent(new Event('routine-ready'));
   $('app').hidden=false;
   render();
   ready.then(ok=>{
@@ -221,7 +318,8 @@
       const [input,canvas]=el.children;
       scene(canvas.getContext('2d'),Number(input.dataset.card),0,0,192);
     }
-    preview();
+    $('cast').querySelectorAll('canvas').forEach((el,i)=>scene(el.getContext('2d'),[99,59,59][i],0,0,128,['mix','boy','girl'][i]));
+    refresh();
     if(!ok)$('status').textContent='Algumas ilustrações não carregaram. Ao baixar, vamos tentar novamente.';
   });
 })();
