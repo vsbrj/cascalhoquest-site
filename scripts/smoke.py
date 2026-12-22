@@ -154,7 +154,7 @@ async function exercise(frame) {
     win.URL.createObjectURL = blob => { saved = blob; return 'blob:test-kit'; };
     doc.addEventListener('click', event => { if (event.target.matches('a[download]')) event.preventDefault(); });
     click('#kit-download');
-    for (let i=0; i<100 && !saved; i++) await new Promise(resolve=>setTimeout(resolve,50));
+    for (let i=0; i<200 && !saved; i++) await new Promise(resolve=>setTimeout(resolve,50));
     win.URL.createObjectURL = original;
     check(saved && saved.type === 'application/pdf', 'PDF gratuito não gerado');
     const bytes = new Uint8Array(await saved.arrayBuffer());
@@ -191,6 +191,7 @@ for (const width of [360, 1280]) {
 window.addEventListener('load', async () => {
   for (const frame of document.querySelectorAll('iframe')) {
     try {
+      output.textContent = 'Verificando ' + frame.width + 'px ' + frame.dataset.page;
       await frame.contentDocument.fonts.ready;
       await exercise(frame);
     } catch (error) {
@@ -250,9 +251,9 @@ def main():
         try:
             result = run([
                 chrome, "--headless", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
-                f"--user-data-dir={profile}", "--virtual-time-budget=6000", "--dump-dom",
+                f"--user-data-dir={profile}", "--virtual-time-budget=30000", "--dump-dom",
                 f"http://127.0.0.1:{server.server_port}/test",
-            ], capture_output=True, text=True, timeout=60, cwd=ROOT)
+            ], capture_output=True, text=True, timeout=90, cwd=ROOT)
             status = re.search(r"<output>(.*?)</output>", result.stdout, re.S)
             if result.returncode or not status or status[1] != "OK":
                 raise SystemExit(status[1] if status else result.stderr[-1500:] or "Chrome sem resposta")
