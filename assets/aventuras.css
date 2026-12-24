@@ -1,0 +1,18 @@
+.hunt{max-width:960px;padding-block:32px 64px}
+.hunt h1{font-size:clamp(2rem,5vw,3.4rem);max-width:23ch}
+.hunt h2{font-size:clamp(1.65rem,4vw,2.3rem);margin:32px 0 14px}
+.hunt p{margin:12px 0;max-width:68ch;font-size:1.08rem}
+.hunt .cover{background:#103c36;border-radius:24px;padding:clamp(20px,4vw,42px);color:white;margin:20px 0;box-shadow:0 6px #062a24}
+.cover p{color:#effff8}.cover strong,.tagline{font:700 1.12rem var(--pixel);color:#ffda68}
+.cover svg{float:right;width:clamp(76px,17vw,158px);margin-left:12px}
+.hunt .btn{margin:8px 6px 8px 0;white-space:normal;text-align:center}
+.cover .btn{background:#ffd34e;color:#123832;box-shadow:0 4px #bd8322}
+.hunt .pieces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.hunt article,.hunt form,.hunt .finish{background:white;border:2px solid #cfe4da;border-radius:16px;padding:20px}
+.hunt article h3{font-size:1.36rem}.hunt details{margin:12px 0;background:#edf7f3;border-radius:12px;padding:14px}
+.hunt summary{color:#10533e}.hunt label{display:block;font-weight:800;margin-bottom:18px}
+.hunt select{display:block;width:100%;max-width:410px;padding:12px;background:white;border:1px solid #568676;border-radius:10px;margin-top:5px}
+.hunt .tagline{color:#13614b}.hunt .finish{background:#fff3bd}.hunt .finish h2{margin-top:0}
+.hunt :focus-visible{outline:3px solid #3484db;outline-offset:3px}
+@media(max-width:550px){.cover svg{float:none;display:block;margin:0 0 12px}.hunt .btn{width:100%}}
+@media print{.site-header,.site-footer,.skip,.hunt .btn,.hunt nav,.hunt form,.hunt svg{display:none!important}.hunt .cover,.cover strong,.cover p{background:white;color:black;box-shadow:none}.hunt article{break-inside:avoid}}

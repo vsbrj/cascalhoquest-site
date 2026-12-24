@@ -6,7 +6,7 @@
   const origin = 'https://missaocrescer.com.br';
   const canonical = document.querySelector('link[rel=canonical]')?.href;
   if (location.origin !== origin || canonical !== origin + location.pathname || self !== top) return;
-  const allowed = new Set(['clique_demonstracao','clique_quadro','inicio_demo_escola','inicio_demo_tela',
+  const allowed = new Set(['iniciar_caso_moedas','concluir_caso_moedas','clique_demonstracao','clique_quadro','inicio_demo_escola','inicio_demo_tela',
     'aprovacao_demo','conclusao_demo','quadro_pronto','impressao_solicitada','recompensa_escolhida','kit_pdf_gerado',
     'pedido_aviso','whatsapp_clique','cidade_construir','cidade_rodada','abrir_materiais','abrir_aplicativo','ver_cidade','simular_meta','avatar_salvar_clique',
     'avatar_imagem_clique','quadro_personalizar_clique','modelo_a4_clique','rotina_visual_clique','semanal_pdf_clique']);
@@ -132,7 +132,7 @@
     if (enabled && allowed.has(e.detail?.name)) tag('event',e.detail.name,{send_to:id});
   });
   // Somente IDs públicos fixos. Não ler texto, nome, saldo ou configurações da família.
-  const models = new Set(["rotina-infantil-3-a-4-anos", "rotina-infantil-5-a-7-anos", "rotina-infantil-8-a-11-anos", "rotina-infantil-12-anos-ou-mais", "rotina-matinal-infantil", "rotina-noturna-infantil", "rotina-infantil-de-ferias", "quadro-semanal-infantil-em-branco", "quadro-diario-infantil-em-branco", "quadro-semanal-economia-de-tinta", "colecao-quadros-de-rotina","meu-primeiro-cofrinho","metas-financeiras","tabela-de-mesada", "fichas","lojinha","minhas-moedas","padaria","cidade-de-papel"]);
+  const models = new Set(["caca-ao-tesouro-para-imprimir","enigmas-para-criancas","jogo-de-detetive-para-imprimir","rotina-infantil-3-a-4-anos", "rotina-infantil-5-a-7-anos", "rotina-infantil-8-a-11-anos", "rotina-infantil-12-anos-ou-mais", "rotina-matinal-infantil", "rotina-noturna-infantil", "rotina-infantil-de-ferias", "quadro-semanal-infantil-em-branco", "quadro-diario-infantil-em-branco", "quadro-semanal-economia-de-tinta", "colecao-quadros-de-rotina","meu-primeiro-cofrinho","metas-financeiras","tabela-de-mesada", "fichas","lojinha","minhas-moedas","padaria","cidade-de-papel"]);
   const actions = {'kit-land-pdf':'modelo_a4_clique','rv-pdf':'rotina_visual_clique','kit-week-pdf':'semanal_pdf_clique'};
   document.addEventListener('click', e => {
     if (!enabled) return;
