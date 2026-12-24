@@ -19,7 +19,7 @@ TEST = r"""<!doctype html><meta charset="utf-8"><body><output>Pendente</output>
 const output = document.querySelector('output');
 const prefix = '__SITE_PREFIX__';
 const base = 'https://missaocrescer.com.br/';
-const pages = ['','educadores/','rotina-diaria-infantil/','cartoes-de-rotina/','mesada-infantil/','cofrinho-infantil/','jogos-de-educacao-financeira/','atividades-educacao-financeira-infantil/','materiais-gratuitos/', 'cidade-virtual/', 'aplicativo/', '?utm_source=instagram', 'quadro-de-rotina/?rotina=tela&itens=101', 'rotina-antes-da-escola/',
+const pages = ['','caca-ao-tesouro-para-imprimir/','enigmas-para-criancas/','jogo-de-detetive-para-imprimir/','educadores/','rotina-diaria-infantil/','cartoes-de-rotina/','mesada-infantil/','cofrinho-infantil/','jogos-de-educacao-financeira/','atividades-educacao-financeira-infantil/','materiais-gratuitos/', 'cidade-virtual/', 'aplicativo/', '?utm_source=instagram', 'quadro-de-rotina/?rotina=tela&itens=101', 'rotina-antes-da-escola/',
                'tempo-de-tela/', 'educacao-financeira-infantil/', 'avatar/', 'guias/', 'tarefas-infantis-por-idade/',
                'recompensas-para-criancas/', 'aplicativo-de-tarefas-infantis/',
                'quadro-de-rotina/?rotina=noite&faixa=0&objetivo=casa'];
@@ -237,6 +237,37 @@ async function exercise(frame) {
     check(new TextDecoder().decode(bytes.slice(0,8)) === '%PDF-1.4', 'Cabeçalho PDF inválido');
     check(new TextDecoder().decode(bytes).includes('/Count 4 /Kids'), 'PDF sem quatro folhas');
 
+  } else if (frame.dataset.page === 'jogo-de-detetive-para-imprimir/') {
+    check(get('#dossie').hidden && get('#segunda-etapa').hidden && get('#fim').hidden, 'Caso liberado antes do início');
+    click('#iniciar');
+    check(!get('#dossie').hidden && get('#segunda-etapa').hidden, 'Prova F liberada cedo demais');
+    const answers = (selector, values) => {
+      const fields = all(selector + ' select');
+      values.forEach((value, i) => fields[i].value = value);
+      click(selector + ' button[type=submit]');
+    };
+    for (const who of ['tom','lia','ivo']) for (const evidence of ['ae','bc','cd']) {
+      if (who === 'lia' && evidence === 'bc') continue;
+      answers('#contradicao', [who,evidence]);
+      check(get('#segunda-etapa').hidden && !get('#contradicao').hidden, 'Combinação incorreta liberou F');
+    }
+    answers('#contradicao',['lia','bc']);
+    check(!get('#segunda-etapa').hidden && get('#contradicao').hidden && get('#fim').hidden, 'Dedução correta não liberou F');
+    fits();
+    for (const dest of ['livros','jogos','luz']) for (const receipt of ['14','34','24']) {
+      if (dest === 'luz' && receipt === '24') continue;
+      answers('#palpite',[dest,receipt]);
+      check(get('#fim').hidden, 'Combinação incorreta concluiu caso');
+    }
+    answers('#palpite',['luz','24']);
+    check(!get('#fim').hidden && get('#palpite').hidden, 'Gabarito não liberado');
+    click('#recomecar'); 
+    check(get('#dossie').hidden && get('#segunda-etapa').hidden && get('#fim').hidden && all('#contradicao select')[0].value === '', 'Reinício incompleto');
+    const pdf = await fetch(get('a[download]').href);
+    check(pdf.ok && (await pdf.text()).startsWith('%PDF-'), 'PDF do caso ausente');
+  } else if (['caca-ao-tesouro-para-imprimir/','enigmas-para-criancas/'].includes(frame.dataset.page)) {
+    const pdf = await fetch(get('a[download]').href);
+    check(pdf.ok && (await pdf.text()).startsWith('%PDF-'), 'PDF da aventura ausente');
   } else if (frame.dataset.page === 'cidade-virtual/') {
     click('[data-comprar]:nth-child(2)');
     click('[data-turno]');

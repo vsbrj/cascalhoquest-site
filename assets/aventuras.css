@@ -16,3 +16,4 @@
 .hunt :focus-visible{outline:3px solid #3484db;outline-offset:3px}
 @media(max-width:550px){.cover svg{float:none;display:block;margin:0 0 12px}.hunt .btn{width:100%}}
 @media print{.site-header,.site-footer,.skip,.hunt .btn,.hunt nav,.hunt form,.hunt svg{display:none!important}.hunt .cover,.cover strong,.cover p{background:white;color:black;box-shadow:none}.hunt article{break-inside:avoid}}
+.hunt [hidden]{display:none!important}.hunt form{margin:22px 0}.hunt #segunda-etapa{margin-top:26px}.hunt #segunda-etapa article{max-width:680px}.hunt select{box-sizing:border-box}.hunt .finish{margin-top:22px}.hunt #fim [role=status],.hunt form [role=status]{font-weight:700;color:#10533e}

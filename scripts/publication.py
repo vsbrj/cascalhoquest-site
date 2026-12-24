@@ -10,8 +10,14 @@ LEGACY = "https://vsbrj.github.io/cascalhoquest-site/"
 
 def prepare(host, folder):
     # Incluir conteúdo e downloads na pasta temporária do Pages.
-    for section in ("materiais-gratuitos", "aplicativo", "cidade-virtual", "mesada-infantil", "cofrinho-infantil", "jogos-de-educacao-financeira", "atividades-educacao-financeira-infantil", "educadores", "rotina-diaria-infantil", "cartoes-de-rotina"):
+    for section in ("materiais-gratuitos", "aplicativo", "cidade-virtual", "mesada-infantil", "cofrinho-infantil", "jogos-de-educacao-financeira", "atividades-educacao-financeira-infantil", "educadores", "rotina-diaria-infantil", "cartoes-de-rotina", "caca-ao-tesouro-para-imprimir", "enigmas-para-criancas", "jogo-de-detetive-para-imprimir"):
         copytree(Path(__file__).resolve().parents[1] / section, folder / section, dirs_exist_ok=True)
+    from discovery import locations
+    for url in locations((folder / "sitemap.xml").read_text()):
+        path = url.removeprefix(BASE)
+        assert (folder / path / "index.html").is_file(), f"Página ausente no artefato: {url}"
+    for slug in ("caca-ao-tesouro-para-imprimir", "enigmas-para-criancas", "jogo-de-detetive-para-imprimir"):
+        assert (folder / "materiais-gratuitos" / "pdfs" / f"missao-crescer-{slug}.pdf").is_file(), slug
     if host == "missaocrescer.com.br":
         with urlopen(BASE, timeout=15) as response:
             if response.status != 200 or response.geturl() != BASE or b'id="demonstracao"' not in response.read():
