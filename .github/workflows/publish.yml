@@ -42,6 +42,9 @@ jobs:
         run: |
           mkdir -p site
           cp index.html sitemap.xml robots.txt llms.txt site/
+          if [ "$DOMAIN" = "missaocrescer.com.br" ]; then
+            cp 6840c4ef948d42e29414cf21a89b3e27.txt site/
+          fi
           cp -R assets guias tarefas-infantis-por-idade recompensas-para-criancas aplicativo-de-tarefas-infantis avatar quadro-de-rotina rotina-antes-da-escola tempo-de-tela educacao-financeira-infantil site/
           touch site/.nojekyll
           python3 scripts/publication.py prepare "$DOMAIN"
@@ -70,9 +73,11 @@ jobs:
   discovery:
     needs: [validate, publish]
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Conferir URLs públicas e regras de rastreamento da raiz
         env:
           DOMAIN: ${{ needs.validate.outputs.domain }}
@@ -82,3 +87,8 @@ jobs:
           else
             python3 scripts/publication.py verify-legacy
           fi
+      - name: Notificar IndexNow após publicação
+        if: needs.validate.outputs.domain == 'missaocrescer.com.br'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 .github/scripts/indexnow.py --host missaocrescer.com.br --key-file 6840c4ef948d42e29414cf21a89b3e27.txt --before "$BEFORE"
